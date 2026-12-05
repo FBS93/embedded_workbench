@@ -7,7 +7,9 @@
       "generator": "Unix Makefiles",
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
+        "ECF_TEST_UTILITIES": "ON",
         "ECF_TEST": "ON",
+        "EDF_EXAMPLE_FUZZ": "OFF",
         "EW_ENABLE_CLANG_TIDY": "OFF",
         "CMAKE_C_FLAGS": "-Wall -Wextra -Wconversion -Werror",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
@@ -58,8 +60,9 @@
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_C_FLAGS": "",
         "CMAKE_C_FLAGS_DEBUG": "-O0 -g3",
-        "EDF_EXAMPLE_FUZZ": "ON",
+        "ECF_TEST_UTILITIES": "OFF",
         "ECF_TEST": "OFF",
+        "EDF_EXAMPLE_FUZZ": "ON",
         "EBF_CORE": "EBF_CORE_OS",
         "EBF_PORT": "EBF_PORT_POSIX_NON_PREEMPTIVE_FUZZ"
       }
@@ -74,8 +77,9 @@
         "CMAKE_C_FLAGS": "",
         "CMAKE_C_FLAGS_DEBUG": "-O0 -g3 -fprofile-instr-generate -fcoverage-mapping",
         "CMAKE_EXE_LINKER_FLAGS": "-fprofile-instr-generate -fcoverage-mapping",
-        "EDF_EXAMPLE_FUZZ": "ON",
+        "ECF_TEST_UTILITIES": "OFF",
         "ECF_TEST": "OFF",
+        "EDF_EXAMPLE_FUZZ": "ON",
         "EBF_CORE": "EBF_CORE_OS",
         "EBF_PORT": "EBF_PORT_POSIX_NON_PREEMPTIVE_FUZZ"
       }

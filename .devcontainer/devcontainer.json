@@ -28,7 +28,7 @@
     "RELEASE_REMOTE": "origin", // Git remote used by release operations.
     "KICAD_CONFIG_HOME": "/kicad-runtime/config", // Persistent KiCad config root stored in the devcontainer volume.
     "KICAD_DOCUMENTS_HOME": "/kicad-runtime/documents", // Persistent KiCad documents root stored in the devcontainer volume.
-    "KICAD10_3RD_PARTY": "${containerWorkspaceFolder}/tools/kicad_state/3rdparty" // Project-local KiCad third party content tracked in the
+    "KICAD10_3RD_PARTY": "${containerWorkspaceFolder}/tools/kicad_state/3rdparty" // Project-local KiCad third-party content.
   },
   // Enable the Git hooks located in the .githooks folder.
   "postCreateCommand": "git config --local core.hooksPath .githooks",

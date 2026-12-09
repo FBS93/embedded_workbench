@@ -33,7 +33,7 @@ add_link_options(
 # Add custom cmake function to add executable.
 include(tools/cmake/functions/ew_add_executable.cmake)
 
-# Set ECF test suites to OFF if not defined.
+# Set ECF test and mock utilities to OFF if not defined.
 option(ECF_TEST_UTILITIES "Enable shared ECF test and mock utilities" OFF)
 
 # Set ECF test suites to OFF if not defined.

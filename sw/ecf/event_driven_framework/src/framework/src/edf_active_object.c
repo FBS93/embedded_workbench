@@ -402,7 +402,7 @@ void EDF_activeObject_register(EDF_activeObject_t* me)
   EAF_ASSERT_IN_CRITICAL_SECTION(prev_thre <= me->pthre);
   EAF_ASSERT_IN_CRITICAL_SECTION(me->pthre <= next_thre);
 
-  // Register the AO at the QF-prio.
+  // Register the AO at its priority.
   EDF_framework.ao_registry[me->prio] = me;
 
   EBF_CRITICAL_SECTION_EXIT();
@@ -569,7 +569,7 @@ const EDF_event_t* EDF_activeObject_get(EDF_activeObject_t* me)
   {
     me->e_queue.front_e = NULL;  // Queue becomes empty.
 
-    // All entries in the queue must be free (+1 for fronEvt).
+    // All entries in the queue must be free (+1 for front_e).
     EAF_ASSERT_IN_CRITICAL_SECTION(me->e_queue.n_free ==
                                    (me->e_queue.end + 1U));
   }

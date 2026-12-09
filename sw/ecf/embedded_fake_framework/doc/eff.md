@@ -12,6 +12,8 @@ This framework is a derivative work based on:
 - fff (c) Meekrosoft.
 - fff-mock-gen (c) Amcolex.
 
+See [THIRD_PARTY_NOTICES.md](../../../../THIRD_PARTY_NOTICES.md) for the original copyright and license notices.
+
 # Glossary
 
 | Term | Definition |

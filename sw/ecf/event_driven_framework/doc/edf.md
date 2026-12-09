@@ -16,6 +16,8 @@ Core-specific notes currently documented:
 This framework is a derivative work based on:
 - QP/C (c) Quantum Leaps, LLC.
 
+See [THIRD_PARTY_NOTICES.md](../../../../THIRD_PARTY_NOTICES.md) for the original copyright and license notices.
+
 # Glossary
 
 | Term | Definition |

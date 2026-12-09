@@ -9,6 +9,8 @@ ECF provides CMake functions that encapsulate test executable creation and regis
 This framework is a derivative work based on:
 - Embedded-Test (c) Quantum Leaps, LLC.
 
+See [THIRD_PARTY_NOTICES.md](../../../../THIRD_PARTY_NOTICES.md) for the original copyright and license notices.
+
 # Glossary
 
 | Term | Definition |

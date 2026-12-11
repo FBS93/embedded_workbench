@@ -288,7 +288,7 @@ static void EDF_hsm_getTransitionPath(EDF_hsm_t* me,
      * Case 4: Check is lowest common ancestor transition and trim paths
      * accordingly.
      */
-    for (int_fast8_t x_i = *x_idx; (x_i >= 0) && !t_found; x_i--)
+    for (int_fast8_t x_i = 0; (x_i <= *x_idx) && !t_found; x_i++)
     {
       for (int_fast8_t e_i = *e_idx; e_i >= 0; e_i--)
       {

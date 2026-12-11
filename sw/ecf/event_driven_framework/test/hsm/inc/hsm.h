@@ -54,6 +54,11 @@ typedef struct
    * or a child-to-parent transition followed by parent's init to child.
    */
   bool self_transition;
+  /**
+   * Indicates whether S211 has executed its exit action. Used to verify that
+   * the lowest common ancestor is not exited in a transition between siblings.
+   */
+  bool s211_exited;
 } hsm_t;
 
 /**

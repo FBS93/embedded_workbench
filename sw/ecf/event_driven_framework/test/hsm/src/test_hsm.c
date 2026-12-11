@@ -99,6 +99,7 @@ EDF_TEST_CASE_VERIFY(transition_1, e)
 EDF_TEST_CASE(transition_2, TRANSITION)
 EDF_TEST_CASE_INIT(transition_2)
 {
+  hsm.s211_exited = false;
   EDF_activeObject_publish(&transitionEvent);
 }
 EDF_TEST_CASE_VERIFY(transition_2, e)
@@ -107,6 +108,7 @@ EDF_TEST_CASE_VERIFY(transition_2, e)
 
   EDF_TEST_VERIFY(EDF_HSM_UPCAST(&hsm)->current_state ==
                   (EDF_hsm_stateHandler_t)S2112);
+  EDF_TEST_VERIFY(!hsm.s211_exited);
 }
 
 EDF_TEST_CASE(transition_3, TRANSITION)

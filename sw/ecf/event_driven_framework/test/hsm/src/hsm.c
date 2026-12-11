@@ -330,6 +330,12 @@ EDF_hsm_stateReturn_t S211(hsm_t* me, const EDF_event_t* e)
       state = EDF_HSM_RET_TRAN(S2111);
       break;
     }
+    case EDF_HSM_EXIT_SIGNAL:
+    {
+      me->s211_exited = true;
+      state = EDF_HSM_RET_HANDLED();
+      break;
+    }
     default:
     {
       state = EDF_HSM_RET_SUPER(S21);

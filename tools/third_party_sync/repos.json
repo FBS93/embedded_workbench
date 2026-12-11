@@ -1,12 +1,4 @@
 {
   "$schema": "repos.schema.json",
-  "repositories": [
-    {
-      "id": "aflplusplus",
-      "url": "https://github.com/AFLplusplus/AFLplusplus",
-      "path": "third_party/AFLplusplus/AFLplusplus",
-      "ref_type": "auto",
-      "ref": ""
-    }
-  ]
+  "repositories": []
 }

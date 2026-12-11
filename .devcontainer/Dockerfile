@@ -72,7 +72,7 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Download and install AFL++ from the GitHub release tarball
-ARG AFLPP_VERSION=4.40c
+ARG AFLPP_VERSION=5.03c
 RUN set -eux; \
     cd /tmp; \
     curl -fsSLO "https://github.com/AFLplusplus/AFLplusplus/archive/refs/tags/v${AFLPP_VERSION}.tar.gz"; \

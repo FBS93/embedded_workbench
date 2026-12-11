@@ -30,4 +30,4 @@ The host environment shall provide the following:
 ## Template conventions
 
 - `build/` folders contain non-versioned outputs from builds, tests, analysis and documentation generation.
-- `third_party/` folder contains snapshots of external repositories. Its contents shall be excluded from the repository's own formatting, linting and documentation generation.
+- `third_party/` folder, if present, contains snapshots of external repositories synchronized by `third_party_sync`. Its contents shall be excluded from the repository's own formatting, linting and documentation generation.

@@ -1,0 +1,242 @@
+/*******************************************************************************
+ * @brief Style of the EDF MBSE viewer.
+ *
+ * @copyright
+ * Copyright (c) 2026 FBS93.
+ * See the LICENSE file of this project for license details.
+ * This notice shall be retained in all copies or substantial portions
+ * of the software.
+ *
+ * @warning
+ * This software is provided "as is", without any express or implied warranty.
+ * The user assumes all responsibility for its use and any consequences.
+ ******************************************************************************/
+
+/* -----------------------------------------------------------------------------
+ * Page layout
+ * -------------------------------------------------------------------------- */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font: 13px system-ui, sans-serif;
+  color: #1f2328;
+  background: #f6f8fa;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+  background: #fff;
+  border-bottom: 1px solid #d0d7de;
+}
+
+.controls { display: flex; gap: 4px; }
+
+/* Separators between the header groups. */
+body > header > label,
+body > header > .controls ~ .controls {
+  padding-left: 16px;
+  border-left: 1px solid #d0d7de;
+}
+
+button, select, input { font: inherit; }
+
+button {
+  padding: 3px 8px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background: #f6f8fa;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { background: #eaeef2; }
+
+button:disabled { cursor: default; opacity: 0.4; }
+
+button.selected { background: #ddf4ff; border-color: #54aeff; }
+
+/* Execution controls: colored icons, filled while their mode is on. */
+button.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+}
+
+button.icon svg { width: 15px; height: 15px; }
+
+button.reset { color: #57606a; }
+
+button.play { color: #1a7f37; }
+
+button.pause { color: #9a6700; }
+
+button.step { color: #0969da; }
+
+button.play.pressed { color: #fff; background: #1f883d; border-color: #1a7f37; }
+
+button.pause.pressed { color: #fff; background: #bf8700; border-color: #9a6700; }
+
+#status { color: #57606a; }
+
+#error { color: #cf222e; }
+
+main { flex: 1; display: flex; min-height: 0; }
+
+nav, aside {
+  overflow: auto;
+  background: #fff;
+}
+
+nav { width: 200px; border-right: 1px solid #d0d7de; padding: 8px 0; }
+
+aside { width: 340px; border-left: 1px solid #d0d7de; }
+
+.aside-hidden aside { display: none; }
+
+#toggle-aside { margin-left: auto; }
+
+/* -----------------------------------------------------------------------------
+ * Diagram list and panels
+ * -------------------------------------------------------------------------- */
+
+nav button {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+nav button.activity { padding-left: 24px; }
+
+nav button.open { background: #ddf4ff; }
+
+#panels {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  overflow: auto;
+}
+
+.panel {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  max-height: 100%;
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+}
+
+.panel > header { padding: 4px 8px; gap: 8px; }
+
+.panel > header span { flex: 1; font-weight: 600; }
+
+.panel > header button { border: 0; background: none; }
+
+.panel-body { overflow: auto; }
+
+.panel-body svg { display: block; height: auto; }
+
+/* -----------------------------------------------------------------------------
+ * Sidebar
+ * -------------------------------------------------------------------------- */
+
+aside section { padding: 8px 12px; border-bottom: 1px solid #d0d7de; }
+
+aside h2 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; color: #57606a; }
+
+aside ol, aside ul { margin: 0; padding-left: 28px; }
+
+aside li { font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+
+#event-form { display: flex; flex-direction: column; gap: 4px; }
+
+#event-parameters label, .variable { display: flex; gap: 6px; align-items: center; }
+
+#event-parameters :is(input, select), .variable :is(input, select) { flex: 1; min-width: 0; }
+
+.variable span { width: 45%; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+#call-stack li:last-child { font-weight: 600; }
+
+#breakpoints { padding-left: 0; list-style: none; }
+
+#breakpoints li { display: flex; gap: 6px; align-items: center; padding: 2px 0; cursor: grab; }
+
+#breakpoints li span { flex: 1; }
+
+#call-stack li, #log li { cursor: pointer; }
+
+#call-stack li:hover, #log li:hover { background: #f6f8fa; }
+
+#log { max-height: 320px; overflow: auto; }
+
+#log h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 6px 0 2px;
+  font: 600 12px ui-monospace, Menlo, Consolas, monospace;
+  color: #57606a;
+}
+
+#log h3 button { margin-left: 4px; padding: 0 5px; }
+
+#log .trace, #log .trace h3 { color: #0969da; }
+
+/* -----------------------------------------------------------------------------
+ * Diagram highlights
+ * -------------------------------------------------------------------------- */
+
+.row.target, .call { cursor: pointer; }
+
+.row.target:hover .row-bg { fill: #f6f8fa; }
+
+.row.active .row-bg { fill: #dafbe1; }
+
+.row.frame .row-bg { fill: #fff8c5; opacity: 0.5; }
+
+.row.current .row-bg { fill: #fff8c5; opacity: 1; }
+
+.call.current, .call.frame { font-weight: 700; text-decoration: underline; }
+
+.row.traced .link { stroke: #0969da; stroke-width: 2; }
+
+#panels .call.traced { fill: #0969da; }
+
+.row.traced .arrow { fill: #0969da; }
+
+.row.hover-link .link { stroke: #8250df; stroke-width: 2; }
+
+.row.hover-link .arrow { fill: #8250df; }
+
+.row.hover-target .row-bg { fill: #fbefff; }
+
+.row.located .row-bg { animation: located 1.5s ease-out; }
+
+@keyframes located { from { fill: #54aeff; } }
+
+.row.dimmed { opacity: 0.25; }
+
+.row.has-breakpoint .marker { fill: #cf222e; }
+
+.row.has-disabled-breakpoint .marker { fill: none; stroke: #cf222e; }
+
+#panels .call.breakpoint { fill: #cf222e; }

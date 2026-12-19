@@ -1,0 +1,73 @@
+{% include "file_header.j2" %}
+
+#ifndef {{ guard }}
+#define {{ guard }}
+
+/*******************************************************************************
+ * INCLUDES
+ ******************************************************************************/
+
+/* -----------------------------------------------------------------------------
+ * System library headers
+ * -------------------------------------------------------------------------- */
+
+/* -----------------------------------------------------------------------------
+ * External library headers
+ * -------------------------------------------------------------------------- */
+#include "edf.h"
+{% for include in includes %}
+#include "{{ include }}"
+{% endfor %}
+
+/* -----------------------------------------------------------------------------
+ * Project-specific headers
+ * -------------------------------------------------------------------------- */
+
+/*******************************************************************************
+ * PUBLIC MACROS
+ ******************************************************************************/
+
+/*******************************************************************************
+ * PUBLIC TYPEDEFS
+ ******************************************************************************/
+
+/**
+ * @brief Event signals of the {{ project_id }} project.
+ */
+typedef enum
+{
+{% for event in events %}
+  {{ event.signal }}{% if loop.first %} = EDF_HSM_USER_SIGNAL{% endif %}, //!< {{ event.id }} event.
+{% endfor %}
+  {{ last_signal }} //!< Number of signals, not a valid signal.
+} {{ signal_type }};
+{% for event in events if event.parameters %}
+
+/**
+ * @brief Parameters of the {{ event.id }} event.
+ */
+typedef struct
+{
+  EDF_event_t super; //!< Base event.
+{% for parameter in event.parameters %}
+  {{ parameter.declaration }}; //!< {{ parameter.name }} parameter.
+{% endfor %}
+} {{ event.type }};
+{% endfor %}
+
+/*******************************************************************************
+ * PUBLIC VARIABLES
+ ******************************************************************************/
+{% for event in events if not event.parameters %}
+
+/**
+ * @brief Immutable {{ event.id }} event.
+ */
+extern const EDF_event_t {{ event.instance }};
+{% endfor %}
+
+/*******************************************************************************
+ * PUBLIC FUNCTIONS
+ ******************************************************************************/
+
+#endif /* {{ guard }} */

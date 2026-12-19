@@ -1,0 +1,160 @@
+{% include "file_header.j2" %}
+
+/*******************************************************************************
+ * INCLUDES
+ ******************************************************************************/
+
+/* -----------------------------------------------------------------------------
+ * System library headers
+ * -------------------------------------------------------------------------- */
+#include <stddef.h>
+#include <stdint.h>
+
+/* -----------------------------------------------------------------------------
+ * External library headers
+ * -------------------------------------------------------------------------- */
+#include "eaf.h"
+#include "edf.h"
+#include "emf.h"
+
+/* -----------------------------------------------------------------------------
+ * Project-specific headers
+ * -------------------------------------------------------------------------- */
+#include "{{ module }}.h"
+#include "{{ events_module }}.h"
+{% if states_use_activities %}
+#include "{{ activities_module }}.h"
+{% endif %}
+{% if states_use_functions %}
+#include "{{ functions_module }}.h"
+{% endif %}
+
+/*******************************************************************************
+ * PRIVATE MACROS
+ ******************************************************************************/
+
+/*******************************************************************************
+ * PRIVATE TYPEDEFS
+ ******************************************************************************/
+
+/*******************************************************************************
+ * PRIVATE VARIABLES
+ ******************************************************************************/
+
+EAF_DEFINE_THIS_FILE(__FILE__);
+
+/*******************************************************************************
+ * PUBLIC VARIABLES
+ ******************************************************************************/
+
+/*******************************************************************************
+ * PRIVATE FUNCTIONS
+ ******************************************************************************/
+
+/* -----------------------------------------------------------------------------
+ * Private function declarations
+ * -------------------------------------------------------------------------- */
+
+/**
+ * @brief Top-level initial transition of the {{ hsm_id }} HSM.
+ *
+ * Subscribes the active object to the events handled by its HSM and enters
+ * the initial state.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Start event, always NULL.
+ * @return Transition to the initial state.
+ */
+static EDF_hsm_stateReturn_t {{ initial_handler }}({{ type }}* me, const EDF_event_t* e);
+{% for state in states %}
+
+/**
+ * @brief Handler of the {{ state.id }} state.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event to handle.
+ * @return How the event was handled.
+ */
+static EDF_hsm_stateReturn_t {{ state.handler }}({{ type }}* me, const EDF_event_t* e);
+{% endfor %}
+
+/* -----------------------------------------------------------------------------
+ * Private function definitions
+ * -------------------------------------------------------------------------- */
+
+static EDF_hsm_stateReturn_t {{ initial_handler }}({{ type }}* me, const EDF_event_t* e)
+{
+  EAF_ASSERT(me != NULL);
+{% if not initial.actions %}
+
+  EMF_UTILS_UNUSED_PARAM(e);
+{% endif %}
+
+{% for signal in subscriptions %}
+  EDF_activeObject_subscribe(&me->super, {{ signal }});
+{% endfor %}
+{% for call in initial.actions %}
+  {{ call }};
+{% endfor %}
+
+  return EDF_HSM_RET_TRAN({{ initial.target }});
+}
+{% for state in states %}
+
+static EDF_hsm_stateReturn_t {{ state.handler }}({{ type }}* me, const EDF_event_t* e)
+{
+  EDF_hsm_stateReturn_t state;
+
+  EAF_ASSERT_BLOCK_BEGIN();
+  EAF_ASSERT_IN_BLOCK(me != NULL);
+  EAF_ASSERT_IN_BLOCK(e != NULL);
+  EAF_ASSERT_BLOCK_END();
+
+  switch (e->sig)
+  {
+{% for case in state.cases %}
+    case {{ case.signal }}:
+    {
+{{ case.body }}
+      break;
+    }
+{% endfor %}
+    default:
+    {
+      state = EDF_HSM_RET_SUPER({{ state.parent }});
+      break;
+    }
+  }
+
+  return state;
+}
+{% endfor %}
+
+/*******************************************************************************
+ * PUBLIC FUNCTIONS
+ ******************************************************************************/
+
+void {{ init_function }}({{ type }}* me,
+                         EDF_activeObject_prio_t prio,
+                         EDF_event_ptr* q_storage,
+                         EDF_eventQueue_cnt_t q_len,
+                         void* stack_storage,
+                         uint_fast16_t stack_size)
+{
+  EAF_ASSERT(me != NULL);
+
+{% if defaults %}
+  *me = ({{ type }}){
+{% for default in defaults %}
+    .{{ default.name }} = {{ default.value }},
+{% endfor %}
+  };
+{% else %}
+  *me = ({{ type }}){0};
+{% endif %}
+
+  EDF_activeObject_init(&me->super,
+                        (EDF_hsm_stateHandler_t){{ initial_handler }});
+  EDF_activeObject_start(
+    &me->super, prio, q_storage, q_len, stack_storage, stack_size, NULL);
+}

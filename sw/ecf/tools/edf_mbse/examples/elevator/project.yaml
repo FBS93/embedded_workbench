@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../model/schema/project.schema.json
+kind: project
+id: elevator_system
+includes:
+  - stdint.h
+output: generated
+event_pool_size: 2
+events:
+  - id: request_elevator
+    parameters:
+      - name: floor
+        type: uint8_t
+  - id: select_destination
+    parameters:
+      - name: floor
+        type: uint8_t
+  - id: trip_ready
+  - id: arrived
+  - id: doors_ready
+  - id: doorway_blocked
+  - id: emergency_stop
+  - id: reset
+hsms:
+  - elevator.yaml

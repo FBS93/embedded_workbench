@@ -29,7 +29,7 @@
 # ------------------------------------------------------------------------------
 # Project-specific imports
 # ------------------------------------------------------------------------------
-from .sigrok_remote_client import SigrokRemoteClient
+from tools.sigrok_remote_client.sigrok_remote_client import SigrokRemoteClient
 
 __all__ = ["SigrokRemoteClient"]
 

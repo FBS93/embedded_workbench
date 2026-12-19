@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../model/schema/activity.schema.json
+kind: activity
+id: plan_trip
+role: action
+initial:
+  target: choose_direction
+action_nodes:
+  - id: choose_direction
+    action:
+      activity: choose_direction
+    next: trip_planned
+final_nodes:
+  - id: trip_planned

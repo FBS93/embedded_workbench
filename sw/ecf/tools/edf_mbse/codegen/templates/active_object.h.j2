@@ -1,0 +1,77 @@
+{% include "file_header.j2" %}
+
+#ifndef {{ guard }}
+#define {{ guard }}
+
+/*******************************************************************************
+ * INCLUDES
+ ******************************************************************************/
+
+/* -----------------------------------------------------------------------------
+ * System library headers
+ * -------------------------------------------------------------------------- */
+#include <stdint.h>
+
+/* -----------------------------------------------------------------------------
+ * External library headers
+ * -------------------------------------------------------------------------- */
+#include "edf.h"
+{% for include in includes %}
+#include "{{ include }}"
+{% endfor %}
+
+/* -----------------------------------------------------------------------------
+ * Project-specific headers
+ * -------------------------------------------------------------------------- */
+
+/*******************************************************************************
+ * PUBLIC MACROS
+ ******************************************************************************/
+
+/*******************************************************************************
+ * PUBLIC TYPEDEFS
+ ******************************************************************************/
+
+/**
+ * @brief {{ hsm_id }} active object.
+ */
+typedef struct
+{
+  EDF_activeObject_t super; //!< Base active object.
+{% for variable in variables %}
+  {{ variable.declaration }}; //!< {{ variable.name }} variable.
+{% endfor %}
+} {{ type }};
+
+/*******************************************************************************
+ * PUBLIC VARIABLES
+ ******************************************************************************/
+
+/*******************************************************************************
+ * PUBLIC FUNCTIONS
+ ******************************************************************************/
+
+/**
+ * @brief Initializes and starts a {{ hsm_id }} active object instance.
+ *
+ * Sets the variables to their default values and initializes and starts the
+ * active object. Starting it runs its initial transition, which subscribes it
+ * to the events handled by its HSM.
+ *
+ * @param[out] me Pointer to the active object instance.
+ * @param[in] prio Priority of the active object.
+ * @param[in] q_storage Pointer to the event queue storage buffer. NULL if no
+ * queue.
+ * @param[in] q_len Length of the event queue. 0 if no queue.
+ * @param[in] stack_storage Pointer to the stack storage, if required by the
+ * EDF core.
+ * @param[in] stack_size Size of the stack storage.
+ */
+void {{ init_function }}({{ type }}* me,
+                         EDF_activeObject_prio_t prio,
+                         EDF_event_ptr* q_storage,
+                         EDF_eventQueue_cnt_t q_len,
+                         void* stack_storage,
+                         uint_fast16_t stack_size);
+
+#endif /* {{ guard }} */

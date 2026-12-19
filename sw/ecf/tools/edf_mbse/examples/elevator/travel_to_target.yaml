@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../model/schema/activity.schema.json
+kind: activity
+id: travel_to_target
+role: action
+initial:
+  target: car_is_clear
+action_nodes:
+  - id: move_to_target_floor
+    action:
+      function: move_to_target_floor
+    next: arrived
+decision_nodes:
+  - id: car_is_clear
+    condition:
+      activity: check_car_clearance
+    if_true: move_to_target_floor
+    if_false: movement_blocked
+final_nodes:
+  - id: arrived
+  - id: movement_blocked

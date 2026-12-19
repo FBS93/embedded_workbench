@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../model/schema/activity.schema.json
+kind: activity
+id: check_doorway_clearance
+role: condition
+initial:
+  target: doorway_is_clear
+decision_nodes:
+  - id: doorway_is_clear
+    condition:
+      function: is_doorway_clear
+    if_true: doorway_clear
+    if_false: doorway_blocked
+final_nodes:
+  - id: doorway_clear
+    returns: true
+  - id: doorway_blocked
+    returns: false

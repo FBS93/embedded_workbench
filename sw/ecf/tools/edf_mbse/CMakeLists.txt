@@ -1,0 +1,13 @@
+if(ECF_TEST AND NOT DEFINED ECF_TARGET_PLATFORM)
+  if(NOT DEFINED PYTHON_EXECUTABLE)
+    find_program(PYTHON_EXECUTABLE NAMES python3 python REQUIRED)
+  endif()
+
+  add_subdirectory(examples/elevator/generated)
+  add_subdirectory(model/test)
+  add_subdirectory(codegen/test/codegen)
+  add_subdirectory(codegen/test/codegen_check)
+  add_subdirectory(runtime/test)
+  add_subdirectory(viewer/test/diagram)
+  add_subdirectory(viewer/test/session)
+endif()

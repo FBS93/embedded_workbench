@@ -20,6 +20,10 @@ Each file shall import only the modules it directly depends on. Dependencies sha
 
 ---
 
+Project-specific modules shall be imported using their full path from the repository root.
+
+---
+
 ### Naming conventions
 ---
 

@@ -1,0 +1,125 @@
+{% include "file_header.j2" %}
+
+/*******************************************************************************
+ * INCLUDES
+ ******************************************************************************/
+
+/* -----------------------------------------------------------------------------
+ * System library headers
+ * -------------------------------------------------------------------------- */
+
+/* -----------------------------------------------------------------------------
+ * External library headers
+ * -------------------------------------------------------------------------- */
+#include "edf.h"
+{% if mutable_events %}
+#include "emf.h"
+{% endif %}
+
+/* -----------------------------------------------------------------------------
+ * Project-specific headers
+ * -------------------------------------------------------------------------- */
+#include "{{ events_module }}.h"
+{% for hsm in hsms %}
+#include "{{ hsm.module }}.h"
+{% endfor %}
+
+/*******************************************************************************
+ * PRIVATE MACROS
+ ******************************************************************************/
+{% if mutable_events %}
+
+/**
+ * @brief Number of blocks of the mutable event pool.
+ */
+#define EVENT_POOL_SIZE {{ event_pool_size }}U
+{% endif %}
+{% for hsm in hsms %}
+
+/**
+ * @brief Event queue length of the {{ hsm.id }} active object.
+ */
+#define {{ hsm.queue_length_macro }} {{ hsm.queue_length }}U
+{% endfor %}
+
+/*******************************************************************************
+ * PRIVATE TYPEDEFS
+ ******************************************************************************/
+{% if mutable_events %}
+
+/**
+ * @brief Any mutable event, used to size the event pool blocks.
+ */
+typedef union
+{
+{% for event in mutable_events %}
+  {{ event.type }} {{ event.id }}; //!< {{ event.id }} event.
+{% endfor %}
+} mutableEvent_t;
+{% endif %}
+
+/*******************************************************************************
+ * PRIVATE VARIABLES
+ ******************************************************************************/
+
+/**
+ * @brief Publish-subscribe subscriber list.
+ */
+static EDF_activeObject_bitmask_t subscriberList[{{ last_signal }}];
+{% if mutable_events %}
+
+/**
+ * @brief Mutable event pool storage.
+ */
+static EMF_UTILS_MEM_ALIGNED_SLOT(sizeof(mutableEvent_t)) poolStorage[EVENT_POOL_SIZE];
+{% endif %}
+{% for hsm in hsms %}
+
+/**
+ * @brief Event queue storage of the {{ hsm.id }} active object.
+ */
+static EDF_event_ptr {{ hsm.queue_storage }}[{{ hsm.queue_length_macro }}];
+
+/**
+ * @brief {{ hsm.id }} active object.
+ */
+static {{ hsm.type }} {{ hsm.instance }};
+{% endfor %}
+
+/*******************************************************************************
+ * PUBLIC VARIABLES
+ ******************************************************************************/
+
+/*******************************************************************************
+ * PRIVATE FUNCTIONS
+ ******************************************************************************/
+
+/* -----------------------------------------------------------------------------
+ * Private function declarations
+ * -------------------------------------------------------------------------- */
+
+/* -----------------------------------------------------------------------------
+ * Private function definitions
+ * -------------------------------------------------------------------------- */
+
+/*******************************************************************************
+ * PUBLIC FUNCTIONS
+ ******************************************************************************/
+
+/**
+ * @brief Run the {{ project_id }} project.
+ *
+ * @return Result returned by @ref EDF_run().
+ */
+int main(void)
+{
+  EDF_init();
+  EDF_activeObject_pubSubInit(subscriberList, (EDF_event_signal_t){{ last_signal }});
+{% if mutable_events %}
+  EDF_pool_init(poolStorage, sizeof(poolStorage), (EDF_pool_blockSize_t)sizeof(poolStorage[0]));
+{% endif %}
+{% for hsm in hsms %}
+  {{ hsm.init_function }}(&{{ hsm.instance }}, {{ hsm.priority }}U, {{ hsm.queue_storage }}, {{ hsm.queue_length_macro }}, NULL, 0U);
+{% endfor %}
+  return EDF_run();
+}

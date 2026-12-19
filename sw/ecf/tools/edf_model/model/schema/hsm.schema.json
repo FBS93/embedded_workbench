@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EDF Model HSM document",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": { "const": "hsm" },
+    "id": { "$ref": "common.schema.json#/$defs/identifier" },
+    "includes": { "$ref": "common.schema.json#/$defs/paths", "description": "Headers declaring the user types of the variables." },
+    "priority": { "$ref": "common.schema.json#/$defs/count", "description": "Active object priority, unique within the project." },
+    "queue_length": { "$ref": "common.schema.json#/$defs/count", "description": "Length of the active object event queue." },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": { "$ref": "common.schema.json#/$defs/identifier" },
+          "type": { "$ref": "common.schema.json#/$defs/text", "description": "C type, copied to the generated code." },
+          "default_value": {
+            "description": "Initial value, copied to the generated code. Zero if omitted.",
+            "anyOf": [
+              { "$ref": "common.schema.json#/$defs/text" },
+              { "type": "number" },
+              { "type": "boolean" }
+            ]
+          }
+        },
+        "required": ["name", "type"]
+      }
+    },
+    "functions": {
+      "description": "User functions implemented in C, called by the states and activities.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/identifier" },
+          "role": { "$ref": "common.schema.json#/$defs/role" }
+        },
+        "required": ["id", "role"]
+      }
+    },
+    "activities": { "$ref": "common.schema.json#/$defs/paths", "description": "Activity documents called by this HSM." },
+    "initial": { "$ref": "#/$defs/initial" },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/state" }
+    }
+  },
+  "required": ["kind", "id", "priority", "queue_length", "initial", "states"],
+  "$defs": {
+    "initial": {
+      "description": "Initial transition into a substate.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": { "$ref": "common.schema.json#/$defs/identifier" },
+        "actions": { "$ref": "common.schema.json#/$defs/callables" }
+      },
+      "required": ["target"]
+    },
+    "branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": { "$ref": "common.schema.json#/$defs/identifier" },
+        "actions": { "$ref": "common.schema.json#/$defs/callables" }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event": { "$ref": "common.schema.json#/$defs/identifier" },
+        "guard": { "$ref": "common.schema.json#/$defs/callable" },
+        "target": { "$ref": "common.schema.json#/$defs/identifier", "description": "Target state. Omitted for an internal transition." },
+        "actions": { "$ref": "common.schema.json#/$defs/callables" },
+        "else": { "$ref": "#/$defs/branch", "description": "Branch taken when the guard is false. Omitted, the event propagates to the parent state." }
+      },
+      "required": ["event"],
+      "dependentRequired": {
+        "else": ["guard"]
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/identifier" },
+        "on_entry": { "$ref": "common.schema.json#/$defs/callables" },
+        "on_exit": { "$ref": "common.schema.json#/$defs/callables" },
+        "initial": { "$ref": "#/$defs/initial" },
+        "transitions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/transition" }
+        },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/state" }
+        }
+      },
+      "required": ["id"]
+    }
+  }
+}

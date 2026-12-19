@@ -10,7 +10,6 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Common packages
 ################################################################################
 
-# MBSE requires Graphviz's dot command for its local web viewer.
 RUN apt-get update && apt-get install -y \
     curl \
     git \
@@ -23,7 +22,6 @@ RUN apt-get update && apt-get install -y \
     python3-dev \
     python3-setuptools \
     python-is-python3 \
-    graphviz \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -37,9 +35,10 @@ RUN python -m pip install --break-system-packages \
     jsonschema==4.26.0 \
     markdown-it-py==4.0.0 \
     mdit-py-plugins==0.5.0 \
+    pygdbmi==0.11.0.0 \
     pytest==9.1.1 \
-    ruff==0.15.20 \
-    mbse
+    PyYAML==6.0.4 \
+    ruff==0.15.20
 
 # Configure locale (UTF-8).
 ENV LANG=C.UTF-8

@@ -1,9 +1,6 @@
 # EDF Model TODO
 
 ## Workspace integration
-- Devcontainer: install `pygdbmi`, required by the [runtime layer](../runtime/doc/runtime.md).
-- Devcontainer: pin `PyYAML` explicitly in [Dockerfile](../../../../../.devcontainer/Dockerfile) (currently installed only as a transitive dependency).
-- Devcontainer: remove the `mbse` pip package once EDF Model replaces it, and `graphviz`, not needed by the viewer. Update the MBSE references of [ew.md](../../../../../doc/ew.md) and [sw-detailed-design.md](../../../../../doc/development_methodology/software_domain/processes/sw-detailed-design.md) at the same time.
 - Tests: run the EDF Model tests from CI and from a VS Code task.
 - VS Code task: `run_edf_model_viewer`, opening the viewer with the executable of the selected build target and the active configure preset, as the `build` and `run_fuzz` tasks do, with the same task for host and target presets. The task needs the project YAML of each executable, for example recorded by the build next to it, so that it finds the model by itself and fails with a clear message when the target is not an EDF Model executable. On target presets it depends on running the runtime through a gdb server.
 

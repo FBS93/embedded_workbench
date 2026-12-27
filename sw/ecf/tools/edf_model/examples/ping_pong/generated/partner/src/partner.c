@@ -111,6 +111,8 @@ static EDF_hsm_stateReturn_t waitingState(partner_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EVENTS_PING_SIG:
@@ -125,6 +127,7 @@ static EDF_hsm_stateReturn_t waitingState(partner_t* me, const EDF_event_t* e)
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }

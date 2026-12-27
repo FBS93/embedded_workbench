@@ -96,6 +96,8 @@ bool playerActivities_checkScore(player_t* me, const EDF_event_t* e)
 
   while (running)
   {
+    // One case per model node, also when their code is the same.
+    // NOLINTBEGIN(bugprone-branch-clone)
     switch (node)
     {
       case CHECK_SCORE_SCORE_IS_EVEN:
@@ -129,6 +131,7 @@ bool playerActivities_checkScore(player_t* me, const EDF_event_t* e)
         break;
       }
     }
+    // NOLINTEND(bugprone-branch-clone)
   }
 
   return result;

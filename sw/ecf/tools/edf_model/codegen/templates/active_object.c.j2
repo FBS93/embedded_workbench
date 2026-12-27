@@ -110,6 +110,8 @@ static EDF_hsm_stateReturn_t {{ state.handler }}({{ type }}* me, const EDF_event
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
 {% for case in state.cases %}
@@ -125,6 +127,7 @@ static EDF_hsm_stateReturn_t {{ state.handler }}({{ type }}* me, const EDF_event
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }

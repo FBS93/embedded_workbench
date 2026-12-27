@@ -97,6 +97,8 @@ EAF_DEFINE_THIS_FILE(__FILE__);
 
   while (running)
   {
+    // One case per model node, also when their code is the same.
+    // NOLINTBEGIN(bugprone-branch-clone)
     switch (node)
     {
 {% for node in activity.nodes %}
@@ -107,6 +109,7 @@ EAF_DEFINE_THIS_FILE(__FILE__);
       }
 {% endfor %}
     }
+    // NOLINTEND(bugprone-branch-clone)
   }
 {% if activity.is_condition %}
 

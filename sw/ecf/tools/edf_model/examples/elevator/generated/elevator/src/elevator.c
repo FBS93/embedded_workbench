@@ -198,6 +198,8 @@ static EDF_hsm_stateReturn_t operationalState(elevator_t* me,
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_INIT_SIGNAL:
@@ -217,6 +219,7 @@ static EDF_hsm_stateReturn_t operationalState(elevator_t* me,
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }
@@ -230,6 +233,8 @@ static EDF_hsm_stateReturn_t idleState(elevator_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EVENTS_REQUEST_ELEVATOR_SIG:
@@ -254,6 +259,7 @@ static EDF_hsm_stateReturn_t idleState(elevator_t* me, const EDF_event_t* e)
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }
@@ -268,6 +274,8 @@ static EDF_hsm_stateReturn_t servicingState(elevator_t* me,
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_INIT_SIGNAL:
@@ -281,6 +289,7 @@ static EDF_hsm_stateReturn_t servicingState(elevator_t* me,
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }
@@ -294,6 +303,8 @@ static EDF_hsm_stateReturn_t planningState(elevator_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
@@ -314,6 +325,7 @@ static EDF_hsm_stateReturn_t planningState(elevator_t* me, const EDF_event_t* e)
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }
@@ -328,6 +340,8 @@ static EDF_hsm_stateReturn_t travellingState(elevator_t* me,
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
@@ -348,6 +362,7 @@ static EDF_hsm_stateReturn_t travellingState(elevator_t* me,
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }
@@ -361,6 +376,8 @@ static EDF_hsm_stateReturn_t doorsState(elevator_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
@@ -393,6 +410,7 @@ static EDF_hsm_stateReturn_t doorsState(elevator_t* me, const EDF_event_t* e)
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }
@@ -407,6 +425,8 @@ static EDF_hsm_stateReturn_t awaitingDestinationState(elevator_t* me,
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EVENTS_SELECT_DESTINATION_SIG:
@@ -431,6 +451,7 @@ static EDF_hsm_stateReturn_t awaitingDestinationState(elevator_t* me,
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }
@@ -444,6 +465,8 @@ static EDF_hsm_stateReturn_t blockedState(elevator_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EVENTS_RESET_SIG:
@@ -457,6 +480,7 @@ static EDF_hsm_stateReturn_t blockedState(elevator_t* me, const EDF_event_t* e)
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }
@@ -471,6 +495,8 @@ static EDF_hsm_stateReturn_t emergencyState(elevator_t* me,
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EVENTS_RESET_SIG:
@@ -485,6 +511,7 @@ static EDF_hsm_stateReturn_t emergencyState(elevator_t* me,
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }

@@ -153,6 +153,8 @@ static EDF_hsm_stateReturn_t playingState(player_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
@@ -190,6 +192,7 @@ static EDF_hsm_stateReturn_t playingState(player_t* me, const EDF_event_t* e)
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }
@@ -203,6 +206,8 @@ static EDF_hsm_stateReturn_t servingState(player_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
@@ -245,6 +250,7 @@ static EDF_hsm_stateReturn_t servingState(player_t* me, const EDF_event_t* e)
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }
@@ -258,6 +264,8 @@ static EDF_hsm_stateReturn_t rallyingState(player_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
@@ -302,6 +310,7 @@ static EDF_hsm_stateReturn_t rallyingState(player_t* me, const EDF_event_t* e)
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }
@@ -315,6 +324,8 @@ static EDF_hsm_stateReturn_t restingState(player_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
@@ -351,6 +362,7 @@ static EDF_hsm_stateReturn_t restingState(player_t* me, const EDF_event_t* e)
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }
@@ -364,6 +376,8 @@ static EDF_hsm_stateReturn_t stretchingState(player_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  // One case per model signal, also when their code is the same.
+  // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
@@ -383,6 +397,7 @@ static EDF_hsm_stateReturn_t stretchingState(player_t* me, const EDF_event_t* e)
       break;
     }
   }
+  // NOLINTEND(bugprone-branch-clone)
 
   return state;
 }

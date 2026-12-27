@@ -146,6 +146,8 @@ void elevatorActivities_planTrip(elevator_t* me, const EDF_event_t* e)
 
   while (running)
   {
+    // One case per model node, also when their code is the same.
+    // NOLINTBEGIN(bugprone-branch-clone)
     switch (node)
     {
       case PLAN_TRIP_CHOOSE_DIRECTION:
@@ -160,6 +162,7 @@ void elevatorActivities_planTrip(elevator_t* me, const EDF_event_t* e)
         break;
       }
     }
+    // NOLINTEND(bugprone-branch-clone)
   }
 }
 
@@ -175,6 +178,8 @@ void elevatorActivities_chooseDirection(elevator_t* me, const EDF_event_t* e)
 
   while (running)
   {
+    // One case per model node, also when their code is the same.
+    // NOLINTBEGIN(bugprone-branch-clone)
     switch (node)
     {
       case CHOOSE_DIRECTION_TARGET_IS_ABOVE:
@@ -207,6 +212,7 @@ void elevatorActivities_chooseDirection(elevator_t* me, const EDF_event_t* e)
         break;
       }
     }
+    // NOLINTEND(bugprone-branch-clone)
   }
 }
 
@@ -222,6 +228,8 @@ void elevatorActivities_travelToTarget(elevator_t* me, const EDF_event_t* e)
 
   while (running)
   {
+    // One case per model node, also when their code is the same.
+    // NOLINTBEGIN(bugprone-branch-clone)
     switch (node)
     {
       case TRAVEL_TO_TARGET_CAR_IS_CLEAR:
@@ -253,6 +261,7 @@ void elevatorActivities_travelToTarget(elevator_t* me, const EDF_event_t* e)
         break;
       }
     }
+    // NOLINTEND(bugprone-branch-clone)
   }
 }
 
@@ -270,6 +279,8 @@ bool elevatorActivities_checkCarClearance(elevator_t* me, const EDF_event_t* e)
 
   while (running)
   {
+    // One case per model node, also when their code is the same.
+    // NOLINTBEGIN(bugprone-branch-clone)
     switch (node)
     {
       case CHECK_CAR_CLEARANCE_EMERGENCY_IS_ACTIVE:
@@ -297,6 +308,7 @@ bool elevatorActivities_checkCarClearance(elevator_t* me, const EDF_event_t* e)
         break;
       }
     }
+    // NOLINTEND(bugprone-branch-clone)
   }
 
   return result;
@@ -314,6 +326,8 @@ void elevatorActivities_operateDoors(elevator_t* me, const EDF_event_t* e)
 
   while (running)
   {
+    // One case per model node, also when their code is the same.
+    // NOLINTBEGIN(bugprone-branch-clone)
     switch (node)
     {
       case OPERATE_DOORS_DOORWAY_IS_CLEAR:
@@ -351,6 +365,7 @@ void elevatorActivities_operateDoors(elevator_t* me, const EDF_event_t* e)
         break;
       }
     }
+    // NOLINTEND(bugprone-branch-clone)
   }
 }
 
@@ -369,6 +384,8 @@ bool elevatorActivities_checkDoorwayClearance(elevator_t* me,
 
   while (running)
   {
+    // One case per model node, also when their code is the same.
+    // NOLINTBEGIN(bugprone-branch-clone)
     switch (node)
     {
       case CHECK_DOORWAY_CLEARANCE_DOORWAY_IS_CLEAR:
@@ -396,6 +413,7 @@ bool elevatorActivities_checkDoorwayClearance(elevator_t* me,
         break;
       }
     }
+    // NOLINTEND(bugprone-branch-clone)
   }
 
   return result;

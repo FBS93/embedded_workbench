@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../model/schema/hsm.schema.json
+kind: hsm
+id: partner
+priority: 2
+queue_length: 4
+includes:
+  - stdint.h
+variables:
+  - name: pings
+    type: uint8_t
+functions:
+  - id: send_pong
+    role: action
+initial:
+  target: waiting
+states:
+  - id: waiting
+    transitions:
+      - event: ping
+        target: waiting
+        actions:
+          - function: send_pong

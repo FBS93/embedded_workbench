@@ -4,6 +4,7 @@ if(ECF_TEST AND NOT DEFINED ECF_TARGET_PLATFORM)
   endif()
 
   add_subdirectory(examples/elevator/generated)
+  add_subdirectory(examples/ping_pong/generated)
   add_subdirectory(model/test)
   add_subdirectory(codegen/test/codegen)
   add_subdirectory(codegen/test/codegen_check)

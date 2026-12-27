@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../model/schema/project.schema.json
+kind: project
+id: ping_pong_system
+includes:
+  - stdint.h
+output: generated
+event_pool_size: 2
+events:
+  - id: swap
+    parameters:
+      - name: points
+        type: uint8_t
+  - id: ping
+  - id: pong
+  - id: hit
+  - id: reset
+  - id: pause
+  - id: retry
+hsms:
+  - player.yaml
+  - partner.yaml

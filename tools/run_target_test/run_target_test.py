@@ -61,6 +61,13 @@ WORKSPACE_FOLDER = None
 # Path to the target ELF firmware to be flashed and executed.
 TEST_BINARY = None
 
+# Address of the control register of the Arm Cortex-M breakpoint unit.
+FPB_CONTROL_ADDRESS = 0xE0002000
+
+# Key bit of the breakpoint unit control register, required to write it.
+# Written alone, with the enable bit clear, it disables the breakpoint unit.
+FPB_CONTROL_KEY = 1 << 1
+
 # Test result markers.
 TEST_PASS_PATTERN = "\n<TEST_RESULT=PASS>\n"
 TEST_FAIL_PATTERN = "\n<TEST_RESULT=FAIL>\n"
@@ -146,6 +153,11 @@ def run(cmd, quiet=True):
 ##
 def flash_via_gdb(test_binary):
   print("Flashing target via GDB server...", flush=True)
+  # Hardware breakpoints left by a debug session that ended without removing
+  # them survive system resets, so the breakpoint unit is disabled.
+  disable_breakpoints = (
+    f"set *(unsigned int *) {FPB_CONTROL_ADDRESS:#x} = {FPB_CONTROL_KEY}"
+  )
   # fmt: off
   run([
     "arm-none-eabi-gdb",
@@ -154,6 +166,7 @@ def flash_via_gdb(test_binary):
     "-ex", f"target remote {RPI_HOST}:{GDB_PORT}",
     "-ex", "monitor reset",
     "-ex", "monitor halt",
+    "-ex", disable_breakpoints,
     "-ex", "load",
     "-ex", "monitor reset",
     "-ex", "monitor halt",

@@ -6,7 +6,7 @@ The viewer layer visualizes and debugs the execution of a project in the browser
 |---|---|
 | [diagram.py](../diagram.py) | Build one diagram per HSM and per activity from the model: rows with stable ids, no geometry. |
 | [svg.py](../svg.py) | Render a diagram as SVG deterministically. |
-| [session.py](../session.py) | Map runtime steps to diagram rows and keep breakpoints and play state. |
+| [session.py](../session.py) | Map runtime steps to diagram rows and keep the breakpoints. |
 | [server.py](../server.py) | Serve the page and expose the session as a local JSON API. |
 | [static/](../static/index.html) | Browser UI, plain HTML, CSS and JavaScript without dependencies. |
 
@@ -45,7 +45,7 @@ A transition or flow is drawn as a link from its row to a vertical lane, ending 
 |---|---|
 | Row | Line of a diagram showing one model element. |
 | Lane | Vertical line of a diagram where the links to a target row are drawn. |
-| Breakpoint | Row or call where the session stops execution, checked at each step. |
+| Breakpoint | Row or call where execution pauses, checked at each step. A breakpoint on an element without code is not reached. |
 | Trace | Steps executed from an event sent while idle until idle again, including the events sent meanwhile. |
 
 # Usage example

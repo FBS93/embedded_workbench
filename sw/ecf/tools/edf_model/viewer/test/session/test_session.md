@@ -2,7 +2,7 @@
 Verifies that the viewer session and server drive the elevator executable.
 
 # Use case
-A floor request is sent with a breakpoint on a call of an activity, and the session is inspected, resumed and reset. The server is queried over HTTP.
+A floor request is sent with a breakpoint on a user function call inside nested activities, and the session is inspected, resumed and reset. The server is queried over HTTP.
 
 # Verification scope
 - Breakpoints stop execution and can be disabled, removed and reordered.

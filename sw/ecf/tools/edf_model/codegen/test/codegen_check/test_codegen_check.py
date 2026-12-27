@@ -1,5 +1,5 @@
 # ==============================================================================
-# @brief Tests that the versioned code of the elevator example is up to date.
+# @brief Tests that the versioned code of the examples is up to date.
 #
 # @copyright
 # Copyright (c) 2026 FBS93.
@@ -24,6 +24,8 @@ from pathlib import Path
 # ------------------------------------------------------------------------------
 # External library imports
 # ------------------------------------------------------------------------------
+import pytest
+
 # ------------------------------------------------------------------------------
 # Project-specific imports
 # ------------------------------------------------------------------------------
@@ -36,10 +38,10 @@ from sw.ecf.tools.edf_model.model.model_loader import load_project
 # ==============================================================================
 
 ##
-# @brief Elevator example project file path.
+# @brief Project file paths of the examples.
 ##
-ELEVATOR_PROJECT_PATH = (
-  Path(__file__).parents[3] / "examples" / "elevator" / "project.yaml"
+EXAMPLE_PROJECT_PATHS = sorted(
+  (Path(__file__).parents[3] / "examples").glob("*/project.yaml")
 )
 
 # ==============================================================================
@@ -53,8 +55,13 @@ ELEVATOR_PROJECT_PATH = (
 
 ##
 # @brief Verify the versioned code matches the code generated from the model.
+#
+# @param[in] project_path Project file path of the example.
 ##
-def test_example_up_to_date():
-  project = load_project(ELEVATOR_PROJECT_PATH)
+@pytest.mark.parametrize(
+  "project_path", EXAMPLE_PROJECT_PATHS, ids=lambda path: path.parent.name
+)
+def test_example_up_to_date(project_path):
+  project = load_project(project_path)
 
   assert get_outdated_files(render(project), project.output) == []

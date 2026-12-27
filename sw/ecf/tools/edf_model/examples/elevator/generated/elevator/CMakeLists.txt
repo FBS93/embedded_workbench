@@ -6,4 +6,4 @@ add_library(
   src/elevator_functions.c
 )
 target_include_directories(elevator PUBLIC inc)
-target_link_libraries(elevator PUBLIC events PRIVATE eaf emf)
+target_link_libraries(elevator PUBLIC elevator_events PRIVATE eaf emf)

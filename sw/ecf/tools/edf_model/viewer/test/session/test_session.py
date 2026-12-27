@@ -2,8 +2,9 @@
 # @brief Tests of the EDF Model viewer session and server with the elevator
 # executable.
 #
-# The executable path is given by the @c EDF_MODEL_EXECUTABLE environment
-# variable, set by the CMake test. Without it the tests are skipped.
+# The executable path is given by the @c EDF_MODEL_ELEVATOR_EXECUTABLE
+# environment variable, set by the CMake test. Without it the tests are
+# skipped.
 #
 # @copyright
 # Copyright (c) 2026 FBS93.
@@ -56,12 +57,20 @@ ELEVATOR_PROJECT_PATH = (
 ##
 # @brief Elevator executable path, or @c None.
 ##
-EXECUTABLE_PATH = os.environ.get("EDF_MODEL_EXECUTABLE")
+EXECUTABLE_PATH = os.environ.get("EDF_MODEL_ELEVATOR_EXECUTABLE")
 
 ##
-# @brief Breakpoint on the plan_trip call of the planning entry.
+# @brief Call of the plan_trip activity from the planning entry.
 ##
 PLAN_TRIP_CALL = "elevator/state/planning/entry/call/0"
+
+##
+# @brief Breakpoint on the target_is_above_current call of the choose_direction
+# activity, called by plan_trip. A user function has code in every build.
+##
+TARGET_IS_ABOVE_CALL = (
+  "elevator/choose_direction/node/target_is_above/then/call/0"
+)
 
 # ==============================================================================
 # CLASSES
@@ -80,7 +89,7 @@ PLAN_TRIP_CALL = "elevator/state/planning/entry/call/0"
 @pytest.fixture
 def session():
   if EXECUTABLE_PATH is None:
-    pytest.skip("EDF_MODEL_EXECUTABLE not set")
+    pytest.skip("EDF_MODEL_ELEVATOR_EXECUTABLE not set")
   instance = Session(load_project(ELEVATOR_PROJECT_PATH), EXECUTABLE_PATH)
   yield instance
   instance.close()
@@ -102,7 +111,7 @@ def test_breakpoints_and_highlights(session):
   # The state focus adds the targets of the transitions of the active states.
   assert "elevator/state/servicing" in highlights["state_focus"]
 
-  session.toggle_breakpoint(PLAN_TRIP_CALL)
+  session.toggle_breakpoint(TARGET_IS_ABOVE_CALL)
   session.send_event("request_elevator", {"floor": 2})
   state = session.get_state()
   assert not state["playing"]
@@ -111,11 +120,9 @@ def test_breakpoints_and_highlights(session):
     "elevator/state/idle/on/request_elevator"
   ]
   assert state["call_stack"][-1]["text"] == (
-    "elevator plan_trip: choose_direction"
+    "elevator: target_is_above_current()"
   )
-  assert state["highlights"]["current"] == [
-    "elevator/plan_trip/node/choose_direction"
-  ]
+  assert TARGET_IS_ABOVE_CALL in state["highlights"]["current"]
   assert PLAN_TRIP_CALL in state["highlights"]["frames"]
   # The elevator is not at floor 2, so only the else branch is in the trace.
   assert (
@@ -123,19 +130,19 @@ def test_breakpoints_and_highlights(session):
     in (state["highlights"]["trace"])
   )
 
-  session.enable_breakpoint(PLAN_TRIP_CALL, False)
+  session.enable_breakpoint(TARGET_IS_ABOVE_CALL, False)
   session.play()
   state = session.get_state()
   assert state["hsms"][0]["state"] == "awaiting_destination"
   trace = state["highlights"]["trace"]
-  assert PLAN_TRIP_CALL in trace
+  assert TARGET_IS_ABOVE_CALL in trace
   assert "elevator/state/idle/on/request_elevator/then" not in trace
   assert (
     "elevator/state/awaiting_destination"
     in (state["highlights"]["trace_focus"])
   )
 
-  session.remove_breakpoint(PLAN_TRIP_CALL)
+  session.remove_breakpoint(TARGET_IS_ABOVE_CALL)
   assert session.get_state()["breakpoints"] == []
 
 

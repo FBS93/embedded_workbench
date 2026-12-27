@@ -83,7 +83,6 @@ class Session:
     self.parents = {hsm.id: hsm.get_state_parents() for hsm in project.hsms}
     self.breakpoints = {}
     self.runtime = Runtime()
-    self.playing = False
     self.traces = []
     self.log_ids = []
     self.reset()
@@ -93,7 +92,6 @@ class Session:
   ##
   def reset(self):
     self.runtime.init(self.project, self.executable)
-    self.playing = False
     self.traces = [{"start": 0, "events": []}]
     self.log_ids = []
 
@@ -104,37 +102,33 @@ class Session:
     self.runtime.close()
 
   ##
-  # @brief Run until idle or until a breakpoint after the current step.
+  # @brief Run until idle or a breakpoint, also the events sent later.
   ##
   def play(self):
-    self.playing = True
-    self.run(check_current=False)
+    self.runtime.play(self.is_breakpoint)
 
   ##
-  # @brief Stop running when events are sent.
+  # @brief Pause, so later events wait at their first step.
   ##
   def pause(self):
-    self.playing = False
+    self.runtime.pause()
 
   ##
   # @brief Execute the next step, entering activities.
   ##
   def step_into(self):
-    self.playing = False
     self.runtime.step_into()
 
   ##
   # @brief Execute the next step, running called activities to completion.
   ##
   def step_over(self):
-    self.playing = False
     self.runtime.step_over()
 
   ##
   # @brief Run until the active activity returns.
   ##
   def step_out(self):
-    self.playing = False
     self.runtime.step_out()
 
   ##
@@ -148,14 +142,12 @@ class Session:
   ##
   def send_event(self, event_id, parameters):
     is_idle = not self.runtime.has_pending_execution()
+    start = len(self.runtime.get_execution_log())
     self.runtime.send_event(event_id, parameters)
     if is_idle:
-      start = len(self.runtime.get_execution_log())
       self.traces.append({"start": start, "events": []})
     event = {"event_id": event_id, "parameters": parameters or {}}
     self.traces[-1]["events"].append({**event, "text": describe_event(event)})
-    if self.playing:
-      self.run(check_current=True)
 
   ##
   # @brief Set an HSM variable.
@@ -252,7 +244,7 @@ class Session:
       hsm.id: runtime.get_state(hsm.id)["id"] for hsm in self.project.hsms
     }
     return {
-      "playing": self.playing,
+      "playing": not runtime.is_paused(),
       "pending": runtime.has_pending_execution(),
       "hsms": [
         {
@@ -296,30 +288,13 @@ class Session:
     }
 
   ##
-  # @brief Run steps until idle or until a breakpoint is reached.
+  # @brief Return whether a step reaches an enabled breakpoint.
   #
-  # @param[in] check_current Whether the current step can stop execution.
+  # @param[in] step Runtime step.
+  # @return Whether execution pauses at the step.
   ##
-  def run(self, check_current):
-    if check_current and self.is_at_breakpoint():
-      self.playing = False
-      return
-    while self.runtime.step_into():
-      if self.is_at_breakpoint():
-        self.playing = False
-        return
-
-  ##
-  # @brief Return whether the current step reaches an enabled breakpoint.
-  #
-  # @return Whether execution shall stop.
-  ##
-  def is_at_breakpoint(self):
-    frames = get_frames(self.runtime.get_call_stack())
-    if not frames:
-      return False
+  def is_breakpoint(self, step):
     log = self.runtime.get_execution_log()
-    step = frames[-1]["step"]
     return any(
       self.breakpoints.get(target_id)
       for target_id in [

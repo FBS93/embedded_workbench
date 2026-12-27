@@ -1,3 +1,3 @@
-add_library(events STATIC src/events.c)
-target_include_directories(events PUBLIC inc)
-target_link_libraries(events PUBLIC edf)
+add_library(elevator_events STATIC src/events.c)
+target_include_directories(elevator_events PUBLIC inc)
+target_link_libraries(elevator_events PUBLIC edf)

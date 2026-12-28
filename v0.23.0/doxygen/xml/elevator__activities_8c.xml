@@ -1,0 +1,704 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="elevator__activities_8c" kind="file" language="C++">
+    <compoundname>elevator_activities.c</compoundname>
+    <includes local="no">stdbool.h</includes>
+    <includes local="no">stddef.h</includes>
+    <includes refid="eaf_8h" local="yes">eaf.h</includes>
+    <includes refid="edf_8h" local="yes">edf.h</includes>
+    <includes refid="elevator__activities_8h" local="yes">elevator_activities.h</includes>
+    <includes refid="elevator_8h" local="yes">elevator.h</includes>
+    <includes refid="elevator__functions_8h" local="yes">elevator_functions.h</includes>
+    <incdepgraph>
+      <node id="4">
+        <label>eaf.h</label>
+        <link refid="eaf_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>edf.h</label>
+        <link refid="edf_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>edf_active_object.h</label>
+        <link refid="edf__active__object_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>edf_event.h</label>
+        <link refid="edf__event_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>edf_event_queue.h</label>
+        <link refid="edf__event__queue_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>edf_hsm.h</label>
+        <link refid="edf__hsm_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>edf_pool.h</label>
+        <link refid="edf__pool_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>edf_time_event.h</label>
+        <link refid="edf__time__event_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>elevator.h</label>
+        <link refid="elevator_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>elevator_activities.h</label>
+        <link refid="elevator__activities_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>elevator_functions.h</label>
+        <link refid="elevator__functions_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>elevator_types.h</label>
+        <link refid="elevator__types_8h"/>
+      </node>
+      <node id="1">
+        <label>sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c</label>
+        <link refid="elevator__activities_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="12">
+        <label>ebf_config.h</label>
+      </node>
+      <node id="6">
+        <label>edf_config.h</label>
+      </node>
+      <node id="15">
+        <label>queue.h</label>
+      </node>
+      <node id="2">
+        <label>stdbool.h</label>
+      </node>
+      <node id="3">
+        <label>stddef.h</label>
+      </node>
+      <node id="8">
+        <label>stdint.h</label>
+      </node>
+      <node id="14">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="elevator__activities_8c_1a651a98fa95e6c1550466a5f4fb41f93b" prot="public" static="no" strong="no">
+        <type></type>
+        <name>planTripNode_t</name>
+        <enumvalue id="elevator__activities_8c_1a651a98fa95e6c1550466a5f4fb41f93ba38abc9f32f769ba321fc817537fdd9fa" prot="public">
+          <name>PLAN_TRIP_CHOOSE_DIRECTION</name>
+          <briefdescription>
+<para>choose_direction node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1a651a98fa95e6c1550466a5f4fb41f93baee05ba082e88c35ff0f7b7f814c1e86c" prot="public">
+          <name>PLAN_TRIP_TRIP_PLANNED</name>
+          <briefdescription>
+<para>trip_planned node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Nodes of the plan_trip activity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="51" column="1" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" bodystart="52" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="enum" id="elevator__activities_8c_1a306599b67e98e7c62ef53988d4631c77" prot="public" static="no" strong="no">
+        <type></type>
+        <name>chooseDirectionNode_t</name>
+        <enumvalue id="elevator__activities_8c_1a306599b67e98e7c62ef53988d4631c77a884ca3aec1086bcd776793cee5d68929" prot="public">
+          <name>CHOOSE_DIRECTION_TARGET_IS_ABOVE</name>
+          <briefdescription>
+<para>target_is_above node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1a306599b67e98e7c62ef53988d4631c77a186dc1ee9e92b89b00417d071e243284" prot="public">
+          <name>CHOOSE_DIRECTION_SET_DIRECTION_UP</name>
+          <briefdescription>
+<para>set_direction_up node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1a306599b67e98e7c62ef53988d4631c77a0d403305c8fa54053cc471ef52267936" prot="public">
+          <name>CHOOSE_DIRECTION_SET_DIRECTION_DOWN</name>
+          <briefdescription>
+<para>set_direction_down node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1a306599b67e98e7c62ef53988d4631c77abf7c0ffbba134759fba5d2c3b2c52176" prot="public">
+          <name>CHOOSE_DIRECTION_DIRECTION_SELECTED</name>
+          <briefdescription>
+<para>direction_selected node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Nodes of the choose_direction activity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="60" column="1" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" bodystart="61" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="enum" id="elevator__activities_8c_1ac78d1dcda15421e7e0fca194b713ab72" prot="public" static="no" strong="no">
+        <type></type>
+        <name>travelToTargetNode_t</name>
+        <enumvalue id="elevator__activities_8c_1ac78d1dcda15421e7e0fca194b713ab72aec15b2347d31c39162275de9df9ae599" prot="public">
+          <name>TRAVEL_TO_TARGET_CAR_IS_CLEAR</name>
+          <briefdescription>
+<para>car_is_clear node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1ac78d1dcda15421e7e0fca194b713ab72a8d4c320e49083bfccd485a7901475abb" prot="public">
+          <name>TRAVEL_TO_TARGET_MOVE_TO_TARGET_FLOOR</name>
+          <briefdescription>
+<para>move_to_target_floor node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1ac78d1dcda15421e7e0fca194b713ab72a9b93634a88f060d36e8cfbfe29d9cf82" prot="public">
+          <name>TRAVEL_TO_TARGET_MOVEMENT_BLOCKED</name>
+          <briefdescription>
+<para>movement_blocked node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1ac78d1dcda15421e7e0fca194b713ab72ade1d8bca269d8d536dd71b7876e7122e" prot="public">
+          <name>TRAVEL_TO_TARGET_ARRIVED</name>
+          <briefdescription>
+<para>arrived node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Nodes of the travel_to_target activity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="71" column="1" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" bodystart="72" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="enum" id="elevator__activities_8c_1a39c3b0fd85161e5dbbe95398ae47a805" prot="public" static="no" strong="no">
+        <type></type>
+        <name>checkCarClearanceNode_t</name>
+        <enumvalue id="elevator__activities_8c_1a39c3b0fd85161e5dbbe95398ae47a805a1336d0fcfcc1f4b16f11fc6695301a3f" prot="public">
+          <name>CHECK_CAR_CLEARANCE_EMERGENCY_IS_ACTIVE</name>
+          <briefdescription>
+<para>emergency_is_active node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1a39c3b0fd85161e5dbbe95398ae47a805ad4dfd458aa1222b93aedabd4e2c1dbc5" prot="public">
+          <name>CHECK_CAR_CLEARANCE_CAR_BLOCKED</name>
+          <briefdescription>
+<para>car_blocked node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1a39c3b0fd85161e5dbbe95398ae47a805a0e77f75f382130720e2edc8aa46ae107" prot="public">
+          <name>CHECK_CAR_CLEARANCE_CAR_CLEAR</name>
+          <briefdescription>
+<para>car_clear node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Nodes of the check_car_clearance activity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="82" column="1" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" bodystart="83" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="enum" id="elevator__activities_8c_1a9aa1f43e84121e0245853be7b471d151" prot="public" static="no" strong="no">
+        <type></type>
+        <name>operateDoorsNode_t</name>
+        <enumvalue id="elevator__activities_8c_1a9aa1f43e84121e0245853be7b471d151a70933d00e8c521f3acd4ab09aaad9471" prot="public">
+          <name>OPERATE_DOORS_DOORWAY_IS_CLEAR</name>
+          <briefdescription>
+<para>doorway_is_clear node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1a9aa1f43e84121e0245853be7b471d151a62dac42c3ad0c3199d31b419096f9410" prot="public">
+          <name>OPERATE_DOORS_OPEN_DOORS</name>
+          <briefdescription>
+<para>open_doors node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1a9aa1f43e84121e0245853be7b471d151a48b4a60e1c6a710ecf6dbcad54ad3e94" prot="public">
+          <name>OPERATE_DOORS_DOORS_BLOCKED</name>
+          <briefdescription>
+<para>doors_blocked node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1a9aa1f43e84121e0245853be7b471d151aecb55b0d6b357c616450ebc9bbf7b40e" prot="public">
+          <name>OPERATE_DOORS_CLOSE_DOORS</name>
+          <briefdescription>
+<para>close_doors node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1a9aa1f43e84121e0245853be7b471d151a9cf634733b77e738fff0442d37c16f7e" prot="public">
+          <name>OPERATE_DOORS_DOORS_CLOSED</name>
+          <briefdescription>
+<para>doors_closed node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Nodes of the operate_doors activity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="92" column="1" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" bodystart="93" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="enum" id="elevator__activities_8c_1ada78bf4fdcff2828f944493929b165a5" prot="public" static="no" strong="no">
+        <type></type>
+        <name>checkDoorwayClearanceNode_t</name>
+        <enumvalue id="elevator__activities_8c_1ada78bf4fdcff2828f944493929b165a5a777899a736eaa42a705df5b23b2724cf" prot="public">
+          <name>CHECK_DOORWAY_CLEARANCE_DOORWAY_IS_CLEAR</name>
+          <briefdescription>
+<para>doorway_is_clear node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1ada78bf4fdcff2828f944493929b165a5a9bc32b307d92405a8c7eb5d2ac2aca6e" prot="public">
+          <name>CHECK_DOORWAY_CLEARANCE_DOORWAY_CLEAR</name>
+          <briefdescription>
+<para>doorway_clear node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__activities_8c_1ada78bf4fdcff2828f944493929b165a5a7cfaa2e5441c91cf599022209acab231" prot="public">
+          <name>CHECK_DOORWAY_CLEARANCE_DOORWAY_BLOCKED</name>
+          <briefdescription>
+<para>doorway_blocked node. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Nodes of the check_doorway_clearance activity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="104" column="1" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" bodystart="105" bodyend="109"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="elevator__activities_8c_1a6d7019d8ef1b28133be5e5a73411a728" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EAF_DEFINE_THIS_FILE</definition>
+        <argsstring>(__FILE__)</argsstring>
+        <name>EAF_DEFINE_THIS_FILE</name>
+        <param>
+          <type>__FILE__</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="115" column="1" declfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" declline="115" declcolumn="1"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__activities_8c_1a7059a1ed0210500f91a3919b6d7b23ea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorActivities_planTrip</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorActivities_planTrip</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>Runs the plan_trip activity to completion. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled, or NULL. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="137" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" bodystart="137" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__activities_8c_1a56334e0af128d2b1aab45da2b4ba72d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorActivities_chooseDirection</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorActivities_chooseDirection</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>Runs the choose_direction activity to completion. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled, or NULL. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="169" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" bodystart="169" bodyend="217"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__activities_8c_1a04ac90f2329fb3dd893a9784497dcc58" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorActivities_travelToTarget</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorActivities_travelToTarget</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>Runs the travel_to_target activity to completion. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled, or NULL. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="219" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" bodystart="219" bodyend="266"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__activities_8c_1a035aa21171c9680faca7a5b24fded8a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool elevatorActivities_checkCarClearance</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorActivities_checkCarClearance</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>Runs the check_car_clearance activity to completion. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled, or NULL. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Value of the reached final node. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="268" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" bodystart="268" bodyend="315"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__activities_8c_1af125a7347f2c1abc6388d8dcf2128a99" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorActivities_operateDoors</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorActivities_operateDoors</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>Runs the operate_doors activity to completion. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled, or NULL. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="317" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" bodystart="317" bodyend="370"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__activities_8c_1a4dc91e9b5f0eab58526936f47a98125d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool elevatorActivities_checkDoorwayClearance</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorActivities_checkDoorwayClearance</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>Runs the check_doorway_clearance activity to completion. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled, or NULL. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Value of the reached final node. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" line="372" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c" bodystart="372" bodyend="420"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c"/>
+  </compounddef>
+</doxygen>

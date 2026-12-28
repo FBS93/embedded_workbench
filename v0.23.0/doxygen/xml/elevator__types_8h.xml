@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="elevator__types_8h" kind="file" language="C++">
+    <compoundname>elevator_types.h</compoundname>
+    <includedby refid="test__codegen_8c" local="yes">sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c</includedby>
+    <includedby refid="elevator_8h" local="yes">sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h</includedby>
+    <includedby refid="elevator__functions_8c" local="yes">sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c</includedby>
+    <invincdepgraph>
+      <node id="2">
+        <label>sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c</label>
+        <link refid="test__codegen_8c"/>
+      </node>
+      <node id="3">
+        <label>sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h</label>
+        <link refid="elevator_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator_activities.h</label>
+        <link refid="elevator__activities_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator_functions.h</label>
+        <link refid="elevator__functions_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator_types.h</label>
+        <link refid="elevator__types_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator.c</label>
+        <link refid="elevator_8c"/>
+      </node>
+      <node id="6">
+        <label>sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_activities.c</label>
+        <link refid="elevator__activities_8c"/>
+      </node>
+      <node id="8">
+        <label>sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c</label>
+        <link refid="elevator__functions_8c"/>
+      </node>
+      <node id="9">
+        <label>sw/ecf/tools/edf_model/examples/elevator/generated/main.c</label>
+        <link refid="tools_2edf__model_2examples_2elevator_2generated_2main_8c"/>
+      </node>
+    </invincdepgraph>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="elevator__types_8h_1a79ed6f7c7617e2717156fa335ccb9a10" prot="public" static="no" strong="no">
+        <type></type>
+        <name>elevatorTypes_direction_t</name>
+        <enumvalue id="elevator__types_8h_1a79ed6f7c7617e2717156fa335ccb9a10aea39d0a393a6570c486d562b81692fc9" prot="public">
+          <name>ELEVATOR_TYPES_DIRECTION_UP</name>
+          <briefdescription>
+<para>Travelling upwards. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__types_8h_1a79ed6f7c7617e2717156fa335ccb9a10a00b4dffb59dd15145380c372266bf6df" prot="public">
+          <name>ELEVATOR_TYPES_DIRECTION_DOWN</name>
+          <briefdescription>
+<para>Travelling downwards. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Travel direction of the elevator car. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator_types.h" line="45" column="1" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator_types.h" bodystart="46" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="enum" id="elevator__types_8h_1abafa696631cd4a49c5dddb3f9b3dd6b6" prot="public" static="no" strong="no">
+        <type></type>
+        <name>elevatorTypes_servicePhase_t</name>
+        <enumvalue id="elevator__types_8h_1abafa696631cd4a49c5dddb3f9b3dd6b6aaad6fe6a8ccef42b753e6380c7880f7a" prot="public">
+          <name>ELEVATOR_TYPES_SERVICE_PHASE_PICKUP</name>
+          <briefdescription>
+<para>Going to the pickup floor. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="elevator__types_8h_1abafa696631cd4a49c5dddb3f9b3dd6b6a12ed192c05b3418012346b03d3d83026" prot="public">
+          <name>ELEVATOR_TYPES_SERVICE_PHASE_DELIVERY</name>
+          <briefdescription>
+<para>Going to the destination floor. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Phase of the current service cycle. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator_types.h" line="54" column="1" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator_types.h" bodystart="55" bodyend="58"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator_types.h"/>
+  </compounddef>
+</doxygen>

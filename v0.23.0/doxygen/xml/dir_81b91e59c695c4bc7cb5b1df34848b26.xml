@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_81b91e59c695c4bc7cb5b1df34848b26" kind="dir">
+    <compoundname>sw/ecf/tools/edf_model/examples/elevator/generated/events/inc</compoundname>
+    <innerfile refid="elevator_2generated_2events_2inc_2events_8h">events.h</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/examples/elevator/generated/events/inc/"/>
+  </compounddef>
+</doxygen>

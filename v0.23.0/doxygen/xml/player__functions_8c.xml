@@ -1,0 +1,927 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="player__functions_8c" kind="file" language="C++">
+    <compoundname>player_functions.c</compoundname>
+    <includes local="no">stdbool.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes refid="eaf_8h" local="yes">eaf.h</includes>
+    <includes refid="edf_8h" local="yes">edf.h</includes>
+    <includes refid="emf_8h" local="yes">emf.h</includes>
+    <includes refid="player__functions_8h" local="yes">player_functions.h</includes>
+    <includes refid="player_8h" local="yes">player.h</includes>
+    <includes local="yes">events.h</includes>
+    <incdepgraph>
+      <node id="4">
+        <label>eaf.h</label>
+        <link refid="eaf_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>emf.h</label>
+        <link refid="emf_8h"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>emf_array_fifo.h</label>
+        <link refid="emf__array__fifo_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>emf_bitmask.h</label>
+        <link refid="emf__bitmask_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>emf_byte_fifo.h</label>
+        <link refid="emf__byte__fifo_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>emf_cobs.h</label>
+        <link refid="emf__cobs_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>emf_crc.h</label>
+        <link refid="emf__crc_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>emf_endian.h</label>
+        <link refid="emf__endian_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>emf_log.h</label>
+        <link refid="emf__log_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>emf_print.h</label>
+        <link refid="emf__print_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>emf_test_report.h</label>
+        <link refid="emf__test__report_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>emf_utils.h</label>
+        <link refid="emf__utils_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>edf.h</label>
+        <link refid="edf_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>edf_active_object.h</label>
+        <link refid="edf__active__object_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>edf_event.h</label>
+        <link refid="edf__event_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>edf_event_queue.h</label>
+        <link refid="edf__event__queue_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>edf_hsm.h</label>
+        <link refid="edf__hsm_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>edf_pool.h</label>
+        <link refid="edf__pool_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>edf_time_event.h</label>
+        <link refid="edf__time__event_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>player.h</label>
+        <link refid="player_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>player_functions.h</label>
+        <link refid="player__functions_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c</label>
+        <link refid="player__functions_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="12">
+        <label>ebf_config.h</label>
+      </node>
+      <node id="6">
+        <label>edf_config.h</label>
+      </node>
+      <node id="31">
+        <label>events.h</label>
+      </node>
+      <node id="15">
+        <label>queue.h</label>
+      </node>
+      <node id="2">
+        <label>stdbool.h</label>
+      </node>
+      <node id="10">
+        <label>stddef.h</label>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="14">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="player__functions_8c_1a6d7019d8ef1b28133be5e5a73411a728" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EAF_DEFINE_THIS_FILE</definition>
+        <argsstring>(__FILE__)</argsstring>
+        <name>EAF_DEFINE_THIS_FILE</name>
+        <param>
+          <type>__FILE__</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="54" column="1" declfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" declline="54" declcolumn="1"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1a5dd0b268d1ee8e9fc54335aba649c0a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_prepare</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_prepare</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function prepare (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="76" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="76" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1ad26f09b725b64428ab1f3efef3b3340c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_startPlaying</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_startPlaying</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function start_playing (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="82" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="82" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1a000a11a7f87c07908c781d359e9bce86" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_stopPlaying</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_stopPlaying</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function stop_playing (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="88" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="88" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1ad353c407fdf82927d7e2b8b03c341ca3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_startServing</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_startServing</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function start_serving (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="94" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="94" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1a88d9732ffd3bf9e408cdd6331ac23d1a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_stopServing</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_stopServing</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function stop_serving (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="100" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="100" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1af7e300fd8a5e186f80cdc16628542aeb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_startRallying</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_startRallying</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function start_rallying (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="106" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="106" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1a25a2941868e49988ba24fb6471845c87" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_stopRallying</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_stopRallying</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function stop_rallying (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="112" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="112" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1ac58ba6c0b0a4f24ed03f47327ede1999" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_startResting</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_startResting</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function start_resting (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="118" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="118" bodyend="122"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1ac9a6da934df788e5142fa94374a09306" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_stopResting</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_stopResting</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function stop_resting (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="124" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="124" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1a2bd57457c343415a5e88fd7f4b491465" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_startStretching</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_startStretching</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function start_stretching (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="130" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="130" bodyend="134"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1afcb491403de93520bace206bc192e3ca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_toggleReady</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_toggleReady</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function toggle_ready (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="136" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="136" bodyend="142"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1a960c09e049ef3ea83f05f93ce528d98d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_addPoint</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_addPoint</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function add_point (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="144" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="144" bodyend="154"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1a047e50d0a97982afaf763d48c690510b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void playerFunctions_sendPing</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_sendPing</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function send_ping (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="156" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="156" bodyend="162"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1a4c3aaea43d7c1e47402db8f077390740" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool playerFunctions_isReady</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_isReady</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function is_ready (condition). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Condition result. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="164" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="164" bodyend="170"/>
+      </memberdef>
+      <memberdef kind="function" id="player__functions_8c_1a009707d425391019ef08ca84b47423e7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool playerFunctions_isScoreEven</definition>
+        <argsstring>(player_t *me, const EDF_event_t *e)</argsstring>
+        <name>playerFunctions_isScoreEven</name>
+        <param>
+          <type><ref refid="structplayer__t" kindref="compound">player_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function is_score_even (condition). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Condition result. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" line="172" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c" bodystart="172" bodyend="178"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/player_functions.c"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,273 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="partner_8h" kind="file" language="C++">
+    <compoundname>partner.h</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes refid="edf_8h" local="yes">edf.h</includes>
+    <includedby refid="tools_2edf__model_2examples_2ping__pong_2generated_2main_8c" local="yes">sw/ecf/tools/edf_model/examples/ping_pong/generated/main.c</includedby>
+    <includedby refid="partner__functions_8h" local="yes">sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner_functions.h</includedby>
+    <includedby refid="partner_8c" local="yes">sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/src/partner.c</includedby>
+    <includedby refid="partner__functions_8c" local="yes">sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/src/partner_functions.c</includedby>
+    <incdepgraph>
+      <node id="3">
+        <label>edf.h</label>
+        <link refid="edf_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>edf_active_object.h</label>
+        <link refid="edf__active__object_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>edf_event.h</label>
+        <link refid="edf__event_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>edf_event_queue.h</label>
+        <link refid="edf__event__queue_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>edf_hsm.h</label>
+        <link refid="edf__hsm_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>edf_pool.h</label>
+        <link refid="edf__pool_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>edf_time_event.h</label>
+        <link refid="edf__time__event_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner.h</label>
+        <link refid="partner_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="11">
+        <label>ebf_config.h</label>
+      </node>
+      <node id="4">
+        <label>edf_config.h</label>
+      </node>
+      <node id="14">
+        <label>queue.h</label>
+      </node>
+      <node id="6">
+        <label>stdbool.h</label>
+      </node>
+      <node id="9">
+        <label>stddef.h</label>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="13">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>sw/ecf/tools/edf_model/examples/ping_pong/generated/main.c</label>
+        <link refid="tools_2edf__model_2examples_2ping__pong_2generated_2main_8c"/>
+      </node>
+      <node id="1">
+        <label>sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner.h</label>
+        <link refid="partner_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner_functions.h</label>
+        <link refid="partner__functions_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/src/partner.c</label>
+        <link refid="partner_8c"/>
+      </node>
+      <node id="5">
+        <label>sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/src/partner_functions.c</label>
+        <link refid="partner__functions_8c"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structpartner__t" prot="public">partner_t</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="partner_8h_1ab411ada90dbe124f1ed050ae28155d62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void partner_init</definition>
+        <argsstring>(partner_t *me, EDF_activeObject_prio_t prio, EDF_event_ptr *q_storage, EDF_eventQueue_cnt_t q_len, void *stack_storage, uint_fast16_t stack_size)</argsstring>
+        <name>partner_init</name>
+        <param>
+          <type><ref refid="structpartner__t" kindref="compound">partner_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type><ref refid="edf__active__object_8h_1ac6abb3dab6df18ac3f03c7bfec321ad7" kindref="member">EDF_activeObject_prio_t</ref></type>
+          <declname>prio</declname>
+        </param>
+        <param>
+          <type><ref refid="edf__event_8h_1ad3ce23e581fbb6e6edbfd96bec56d9aa" kindref="member">EDF_event_ptr</ref> *</type>
+          <declname>q_storage</declname>
+        </param>
+        <param>
+          <type>EDF_eventQueue_cnt_t</type>
+          <declname>q_len</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>stack_storage</declname>
+        </param>
+        <param>
+          <type>uint_fast16_t</type>
+          <declname>stack_size</declname>
+        </param>
+        <briefdescription>
+<para>Initializes and starts a partner active object instance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Sets the variables to their default values and initializes and starts the active object. Starting it runs its initial transition, which subscribes it to the events handled by its HSM.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="out">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">prio</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Priority of the active object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">q_storage</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event queue storage buffer. NULL if no queue. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">q_len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Length of the event queue. 0 if no queue. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">stack_storage</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the stack storage, if required by the EDF core. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">stack_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Size of the stack storage. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner.h" line="80" column="6" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/src/partner.c" bodystart="139" bodyend="153" declfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner.h" declline="80" declcolumn="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner.h"/>
+  </compounddef>
+</doxygen>

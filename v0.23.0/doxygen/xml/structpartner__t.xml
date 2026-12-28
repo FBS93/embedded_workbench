@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structpartner__t" kind="struct" language="C++" prot="public">
+    <compoundname>partner_t</compoundname>
+    <includes refid="partner_8h" local="no">partner.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structpartner__t_1a3edf0c6daab4e42cf7df76b02dcf10f4" prot="public" static="no" mutable="no">
+        <type><ref refid="structEDF__activeObject__t" kindref="compound">EDF_activeObject_t</ref></type>
+        <definition>EDF_activeObject_t partner_t::super</definition>
+        <argsstring></argsstring>
+        <name>super</name>
+        <qualifiedname>partner_t::super</qualifiedname>
+        <briefdescription>
+<para>Base active object. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner.h" line="52" column="22" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner.h" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structpartner__t_1a57800d445ca4b26be6495e4fbcf9a475" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t partner_t::pings</definition>
+        <argsstring></argsstring>
+        <name>pings</name>
+        <qualifiedname>partner_t::pings</qualifiedname>
+        <briefdescription>
+<para>pings variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner.h" line="53" column="11" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>partner active object. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>EDF_activeObject_t</label>
+        <link refid="structEDF__activeObject__t"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>super</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>e_queue</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>EDF_eventQueue_t</label>
+        <link refid="structEDF__eventQueue__t"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>front_e</edgelabel>
+          <edgelabel>ring</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>EDF_event_t</label>
+        <link refid="structEDF__event__t"/>
+      </node>
+      <node id="3">
+        <label>EDF_hsm_t</label>
+        <link refid="structEDF__hsm__t"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>current_state</edgelabel>
+          <edgelabel>temp_state</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>partner_t</label>
+        <link refid="structpartner__t"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>super</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner.h" line="50" column="1" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc/partner.h" bodystart="51" bodyend="54"/>
+    <listofallmembers>
+      <member refid="structpartner__t_1a57800d445ca4b26be6495e4fbcf9a475" prot="public" virt="non-virtual"><scope>partner_t</scope><name>pings</name></member>
+      <member refid="structpartner__t_1a3edf0c6daab4e42cf7df76b02dcf10f4" prot="public" virt="non-virtual"><scope>partner_t</scope><name>super</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

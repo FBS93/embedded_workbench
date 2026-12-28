@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_ffb9f394952a994428e27a5347e2aa48" kind="dir">
+    <compoundname>sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src</compoundname>
+    <innerfile refid="player_8c">player.c</innerfile>
+    <innerfile refid="player__activities_8c">player_activities.c</innerfile>
+    <innerfile refid="player__functions_8c">player_functions.c</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/src/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_4ad992bd1c9cb877323d68137ef30adf" kind="dir">
+    <compoundname>sw/ecf/tools/edf_model/examples/ping_pong/generated/partner</compoundname>
+    <innerdir refid="dir_b276722a5a6f38d1e1e9363bfe500bf3">sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/inc</innerdir>
+    <innerdir refid="dir_458f313cbc38198e57b40da461aea95b">sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/src</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/partner/"/>
+  </compounddef>
+</doxygen>

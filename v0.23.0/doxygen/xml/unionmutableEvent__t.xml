@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="unionmutableEvent__t" kind="union" language="C++" prot="public">
+    <compoundname>mutableEvent_t</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="unionmutableEvent__t_1a5105e8636e25837d0f8b95c7da1b5477" prot="public" static="no" mutable="no">
+        <type><ref refid="structevents__requestElevatorEvent__t" kindref="compound">events_requestElevatorEvent_t</ref></type>
+        <definition>events_requestElevatorEvent_t mutableEvent_t::request_elevator</definition>
+        <argsstring></argsstring>
+        <name>request_elevator</name>
+        <qualifiedname>mutableEvent_t::request_elevator</qualifiedname>
+        <briefdescription>
+<para>request_elevator event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/main.c" line="60" column="33" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/main.c" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="unionmutableEvent__t_1a63b09dfac7c6ead23e40f94ba2441940" prot="public" static="no" mutable="no">
+        <type><ref refid="structevents__selectDestinationEvent__t" kindref="compound">events_selectDestinationEvent_t</ref></type>
+        <definition>events_selectDestinationEvent_t mutableEvent_t::select_destination</definition>
+        <argsstring></argsstring>
+        <name>select_destination</name>
+        <qualifiedname>mutableEvent_t::select_destination</qualifiedname>
+        <briefdescription>
+<para>select_destination event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/main.c" line="62" column="5" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/main.c" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="unionmutableEvent__t_1a72d9482d137141e5a23664e4c4dfc8ac" prot="public" static="no" mutable="no">
+        <type><ref refid="structevents__swapEvent__t" kindref="compound">events_swapEvent_t</ref></type>
+        <definition>events_swapEvent_t mutableEvent_t::swap</definition>
+        <argsstring></argsstring>
+        <name>swap</name>
+        <qualifiedname>mutableEvent_t::swap</qualifiedname>
+        <briefdescription>
+<para>swap event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/main.c" line="66" column="22" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/main.c" bodystart="66" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Any mutable event, used to size the event pool blocks. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>EDF_event_t</label>
+        <link refid="structEDF__event__t"/>
+      </node>
+      <node id="2">
+        <label>events_requestElevatorEvent_t</label>
+        <link refid="structevents__requestElevatorEvent__t"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>super</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>events_selectDestinationEvent_t</label>
+        <link refid="structevents__selectDestinationEvent__t"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>super</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>events_swapEvent_t</label>
+        <link refid="structevents__swapEvent__t"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>super</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>mutableEvent_t</label>
+        <link refid="unionmutableEvent__t"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>request_elevator</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>select_destination</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>swap</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="sw/ecf/tools/edf_model/examples/elevator/generated/main.c" line="58" column="1" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/main.c" bodystart="59" bodyend="63"/>
+    <listofallmembers>
+      <member refid="unionmutableEvent__t_1a5105e8636e25837d0f8b95c7da1b5477" prot="public" virt="non-virtual"><scope>mutableEvent_t</scope><name>request_elevator</name></member>
+      <member refid="unionmutableEvent__t_1a63b09dfac7c6ead23e40f94ba2441940" prot="public" virt="non-virtual"><scope>mutableEvent_t</scope><name>select_destination</name></member>
+      <member refid="unionmutableEvent__t_1a72d9482d137141e5a23664e4c4dfc8ac" prot="public" virt="non-virtual"><scope>mutableEvent_t</scope><name>swap</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

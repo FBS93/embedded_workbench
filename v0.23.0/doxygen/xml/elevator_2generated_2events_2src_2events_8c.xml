@@ -1,0 +1,244 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="elevator_2generated_2events_2src_2events_8c" kind="file" language="C++">
+    <compoundname>events.c</compoundname>
+    <includes refid="edf_8h" local="yes">edf.h</includes>
+    <includes local="yes">events.h</includes>
+    <incdepgraph>
+      <node id="2">
+        <label>edf.h</label>
+        <link refid="edf_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>edf_active_object.h</label>
+        <link refid="edf__active__object_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>edf_event.h</label>
+        <link refid="edf__event_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>edf_event_queue.h</label>
+        <link refid="edf__event__queue_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>edf_hsm.h</label>
+        <link refid="edf__hsm_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>edf_pool.h</label>
+        <link refid="edf__pool_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>edf_time_event.h</label>
+        <link refid="edf__time__event_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c</label>
+        <link refid="elevator_2generated_2events_2src_2events_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="11">
+        <label>ebf_config.h</label>
+      </node>
+      <node id="3">
+        <label>edf_config.h</label>
+      </node>
+      <node id="17">
+        <label>events.h</label>
+      </node>
+      <node id="14">
+        <label>queue.h</label>
+      </node>
+      <node id="6">
+        <label>stdbool.h</label>
+      </node>
+      <node id="9">
+        <label>stddef.h</label>
+      </node>
+      <node id="5">
+        <label>stdint.h</label>
+      </node>
+      <node id="13">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="elevator_2generated_2events_2src_2events_8c_1aaf04acad910e105f1ad10c8d2340c9eb" prot="public" static="no" mutable="no">
+        <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>const EDF_event_t events_tripReadyEvent</definition>
+        <argsstring></argsstring>
+        <name>events_tripReadyEvent</name>
+        <initializer>=
+  <ref refid="edf__event_8h_1a8e981299a481d7514103f4bbeba7db18" kindref="member">EDF_EVENT_IMMUTABLE_INIT</ref>(<ref refid="elevator_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246a8e66c18d0155ae78d6f291f583f488c5" kindref="member">EVENTS_TRIP_READY_SIG</ref>)</initializer>
+        <briefdescription>
+<para>Immutable trip_ready event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" line="51" column="19" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="elevator_2generated_2events_2src_2events_8c_1a6337c61802746f245e7861b47f4e6d5c" prot="public" static="no" mutable="no">
+        <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>const EDF_event_t events_arrivedEvent</definition>
+        <argsstring></argsstring>
+        <name>events_arrivedEvent</name>
+        <initializer>=
+  <ref refid="edf__event_8h_1a8e981299a481d7514103f4bbeba7db18" kindref="member">EDF_EVENT_IMMUTABLE_INIT</ref>(<ref refid="elevator_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246a564d44209e78f2e864f68fa357bbf582" kindref="member">EVENTS_ARRIVED_SIG</ref>)</initializer>
+        <briefdescription>
+<para>Immutable arrived event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" line="54" column="19" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="elevator_2generated_2events_2src_2events_8c_1a62457685ee71f9953c99bb213fc72345" prot="public" static="no" mutable="no">
+        <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>const EDF_event_t events_doorsReadyEvent</definition>
+        <argsstring></argsstring>
+        <name>events_doorsReadyEvent</name>
+        <initializer>=
+  <ref refid="edf__event_8h_1a8e981299a481d7514103f4bbeba7db18" kindref="member">EDF_EVENT_IMMUTABLE_INIT</ref>(<ref refid="elevator_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246a17a138d459cb748153979004f2936b75" kindref="member">EVENTS_DOORS_READY_SIG</ref>)</initializer>
+        <briefdescription>
+<para>Immutable doors_ready event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" line="57" column="19" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="elevator_2generated_2events_2src_2events_8c_1a40846bbf08627ed482afcc302447601a" prot="public" static="no" mutable="no">
+        <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>const EDF_event_t events_doorwayBlockedEvent</definition>
+        <argsstring></argsstring>
+        <name>events_doorwayBlockedEvent</name>
+        <initializer>=
+  <ref refid="edf__event_8h_1a8e981299a481d7514103f4bbeba7db18" kindref="member">EDF_EVENT_IMMUTABLE_INIT</ref>(<ref refid="elevator_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246ae35c6c0ca7fbfca1e8eb23defddde73d" kindref="member">EVENTS_DOORWAY_BLOCKED_SIG</ref>)</initializer>
+        <briefdescription>
+<para>Immutable doorway_blocked event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" line="60" column="19" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="elevator_2generated_2events_2src_2events_8c_1a0a20f261c9528e10fda08f2e33f6e643" prot="public" static="no" mutable="no">
+        <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>const EDF_event_t events_emergencyStopEvent</definition>
+        <argsstring></argsstring>
+        <name>events_emergencyStopEvent</name>
+        <initializer>=
+  <ref refid="edf__event_8h_1a8e981299a481d7514103f4bbeba7db18" kindref="member">EDF_EVENT_IMMUTABLE_INIT</ref>(<ref refid="elevator_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246affdb8caf7b89e5affb534b2cb54a4d70" kindref="member">EVENTS_EMERGENCY_STOP_SIG</ref>)</initializer>
+        <briefdescription>
+<para>Immutable emergency_stop event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" line="63" column="19" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="elevator_2generated_2events_2src_2events_8c_1accd16692765f9c534bdea8742ef598c1" prot="public" static="no" mutable="no">
+        <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>const EDF_event_t events_resetEvent</definition>
+        <argsstring></argsstring>
+        <name>events_resetEvent</name>
+        <initializer>=
+  <ref refid="edf__event_8h_1a8e981299a481d7514103f4bbeba7db18" kindref="member">EDF_EVENT_IMMUTABLE_INIT</ref>(<ref refid="elevator_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246a8807fce4257df0c1b48088d22f8849ea" kindref="member">EVENTS_RESET_SIG</ref>)</initializer>
+        <briefdescription>
+<para>Immutable reset event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" line="66" column="19" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" bodystart="66" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c"/>
+  </compounddef>
+</doxygen>

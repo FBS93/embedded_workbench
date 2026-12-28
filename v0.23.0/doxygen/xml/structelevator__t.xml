@@ -1,0 +1,216 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structelevator__t" kind="struct" language="C++" prot="public">
+    <compoundname>elevator_t</compoundname>
+    <includes refid="elevator_8h" local="no">elevator.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structelevator__t_1a78db7b4506f5e2f8ab2c14edae5c9c2b" prot="public" static="no" mutable="no">
+        <type><ref refid="structEDF__activeObject__t" kindref="compound">EDF_activeObject_t</ref></type>
+        <definition>EDF_activeObject_t elevator_t::super</definition>
+        <argsstring></argsstring>
+        <name>super</name>
+        <qualifiedname>elevator_t::super</qualifiedname>
+        <briefdescription>
+<para>Base active object. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" line="54" column="22" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structelevator__t_1a846f22894defd9e8aa2e3dfe361b763f" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t elevator_t::current_floor</definition>
+        <argsstring></argsstring>
+        <name>current_floor</name>
+        <qualifiedname>elevator_t::current_floor</qualifiedname>
+        <briefdescription>
+<para>current_floor variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" line="55" column="11" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structelevator__t_1abab278e0224275de5a5d966e51f16cfa" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t elevator_t::target_floor</definition>
+        <argsstring></argsstring>
+        <name>target_floor</name>
+        <qualifiedname>elevator_t::target_floor</qualifiedname>
+        <briefdescription>
+<para>target_floor variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" line="56" column="11" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structelevator__t_1a45c326daee2913db9ebae10a20ea1145" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t elevator_t::pickup_floor</definition>
+        <argsstring></argsstring>
+        <name>pickup_floor</name>
+        <qualifiedname>elevator_t::pickup_floor</qualifiedname>
+        <briefdescription>
+<para>pickup_floor variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" line="57" column="11" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structelevator__t_1a7a072e3950f67d094275687c7304e5fc" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t elevator_t::destination_floor</definition>
+        <argsstring></argsstring>
+        <name>destination_floor</name>
+        <qualifiedname>elevator_t::destination_floor</qualifiedname>
+        <briefdescription>
+<para>destination_floor variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" line="58" column="11" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structelevator__t_1a0f8d62ed3c7e31ed799c711ba5249354" prot="public" static="no" mutable="no">
+        <type><ref refid="elevator__types_8h_1a79ed6f7c7617e2717156fa335ccb9a10" kindref="member">elevatorTypes_direction_t</ref></type>
+        <definition>elevatorTypes_direction_t elevator_t::direction</definition>
+        <argsstring></argsstring>
+        <name>direction</name>
+        <qualifiedname>elevator_t::direction</qualifiedname>
+        <briefdescription>
+<para>direction variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" line="59" column="29" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structelevator__t_1aef331834021f08c7cdcb64c5e8432d53" prot="public" static="no" mutable="no">
+        <type><ref refid="elevator__types_8h_1abafa696631cd4a49c5dddb3f9b3dd6b6" kindref="member">elevatorTypes_servicePhase_t</ref></type>
+        <definition>elevatorTypes_servicePhase_t elevator_t::service_phase</definition>
+        <argsstring></argsstring>
+        <name>service_phase</name>
+        <qualifiedname>elevator_t::service_phase</qualifiedname>
+        <briefdescription>
+<para>service_phase variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" line="60" column="32" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structelevator__t_1a3f823816577b35995feed9d9bf35321c" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool elevator_t::doorway_clear</definition>
+        <argsstring></argsstring>
+        <name>doorway_clear</name>
+        <qualifiedname>elevator_t::doorway_clear</qualifiedname>
+        <briefdescription>
+<para>doorway_clear variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" line="61" column="8" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structelevator__t_1aaa824382aa6ac14835779f36637b322c" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool elevator_t::doors_open</definition>
+        <argsstring></argsstring>
+        <name>doors_open</name>
+        <qualifiedname>elevator_t::doors_open</qualifiedname>
+        <briefdescription>
+<para>doors_open variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" line="62" column="8" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structelevator__t_1a15c9cb265983cc7ca0c4b300e55b5fc4" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool elevator_t::emergency_active</definition>
+        <argsstring></argsstring>
+        <name>emergency_active</name>
+        <qualifiedname>elevator_t::emergency_active</qualifiedname>
+        <briefdescription>
+<para>emergency_active variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" line="63" column="8" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" bodystart="63" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>elevator active object. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>EDF_activeObject_t</label>
+        <link refid="structEDF__activeObject__t"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>super</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>e_queue</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>EDF_eventQueue_t</label>
+        <link refid="structEDF__eventQueue__t"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>front_e</edgelabel>
+          <edgelabel>ring</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>EDF_event_t</label>
+        <link refid="structEDF__event__t"/>
+      </node>
+      <node id="3">
+        <label>EDF_hsm_t</label>
+        <link refid="structEDF__hsm__t"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>current_state</edgelabel>
+          <edgelabel>temp_state</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>elevator_t</label>
+        <link refid="structelevator__t"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>super</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" line="52" column="1" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/inc/elevator.h" bodystart="53" bodyend="64"/>
+    <listofallmembers>
+      <member refid="structelevator__t_1a846f22894defd9e8aa2e3dfe361b763f" prot="public" virt="non-virtual"><scope>elevator_t</scope><name>current_floor</name></member>
+      <member refid="structelevator__t_1a7a072e3950f67d094275687c7304e5fc" prot="public" virt="non-virtual"><scope>elevator_t</scope><name>destination_floor</name></member>
+      <member refid="structelevator__t_1a0f8d62ed3c7e31ed799c711ba5249354" prot="public" virt="non-virtual"><scope>elevator_t</scope><name>direction</name></member>
+      <member refid="structelevator__t_1aaa824382aa6ac14835779f36637b322c" prot="public" virt="non-virtual"><scope>elevator_t</scope><name>doors_open</name></member>
+      <member refid="structelevator__t_1a3f823816577b35995feed9d9bf35321c" prot="public" virt="non-virtual"><scope>elevator_t</scope><name>doorway_clear</name></member>
+      <member refid="structelevator__t_1a15c9cb265983cc7ca0c4b300e55b5fc4" prot="public" virt="non-virtual"><scope>elevator_t</scope><name>emergency_active</name></member>
+      <member refid="structelevator__t_1a45c326daee2913db9ebae10a20ea1145" prot="public" virt="non-virtual"><scope>elevator_t</scope><name>pickup_floor</name></member>
+      <member refid="structelevator__t_1aef331834021f08c7cdcb64c5e8432d53" prot="public" virt="non-virtual"><scope>elevator_t</scope><name>service_phase</name></member>
+      <member refid="structelevator__t_1a78db7b4506f5e2f8ab2c14edae5c9c2b" prot="public" virt="non-virtual"><scope>elevator_t</scope><name>super</name></member>
+      <member refid="structelevator__t_1abab278e0224275de5a5d966e51f16cfa" prot="public" virt="non-virtual"><scope>elevator_t</scope><name>target_floor</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

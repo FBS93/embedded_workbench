@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_cb9ca45356cf9d45f0f631412b0eee75" kind="dir">
+    <compoundname>sw/ecf/tools/edf_model/codegen/test/codegen/src</compoundname>
+    <innerfile refid="test__codegen_8c">test_codegen.c</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/"/>
+  </compounddef>
+</doxygen>

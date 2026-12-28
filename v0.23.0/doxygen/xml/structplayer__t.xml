@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structplayer__t" kind="struct" language="C++" prot="public">
+    <compoundname>player_t</compoundname>
+    <includes refid="player_8h" local="no">player.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structplayer__t_1a1b1dc34c5435090d60638da2b1837a58" prot="public" static="no" mutable="no">
+        <type><ref refid="structEDF__activeObject__t" kindref="compound">EDF_activeObject_t</ref></type>
+        <definition>EDF_activeObject_t player_t::super</definition>
+        <argsstring></argsstring>
+        <name>super</name>
+        <qualifiedname>player_t::super</qualifiedname>
+        <briefdescription>
+<para>Base active object. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/inc/player.h" line="53" column="22" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/inc/player.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structplayer__t_1a77b5540d2c9fa7746d579222621b96e8" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t player_t::score</definition>
+        <argsstring></argsstring>
+        <name>score</name>
+        <qualifiedname>player_t::score</qualifiedname>
+        <briefdescription>
+<para>score variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/inc/player.h" line="54" column="11" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/inc/player.h" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structplayer__t_1adcf2b406342f5bce64a192f66013919c" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool player_t::ready</definition>
+        <argsstring></argsstring>
+        <name>ready</name>
+        <qualifiedname>player_t::ready</qualifiedname>
+        <briefdescription>
+<para>ready variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/inc/player.h" line="55" column="8" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/inc/player.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>player active object. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>EDF_activeObject_t</label>
+        <link refid="structEDF__activeObject__t"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>super</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>e_queue</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>EDF_eventQueue_t</label>
+        <link refid="structEDF__eventQueue__t"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>front_e</edgelabel>
+          <edgelabel>ring</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>EDF_event_t</label>
+        <link refid="structEDF__event__t"/>
+      </node>
+      <node id="3">
+        <label>EDF_hsm_t</label>
+        <link refid="structEDF__hsm__t"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>current_state</edgelabel>
+          <edgelabel>temp_state</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>player_t</label>
+        <link refid="structplayer__t"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>super</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/inc/player.h" line="51" column="1" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/player/inc/player.h" bodystart="52" bodyend="56"/>
+    <listofallmembers>
+      <member refid="structplayer__t_1adcf2b406342f5bce64a192f66013919c" prot="public" virt="non-virtual"><scope>player_t</scope><name>ready</name></member>
+      <member refid="structplayer__t_1a77b5540d2c9fa7746d579222621b96e8" prot="public" virt="non-virtual"><scope>player_t</scope><name>score</name></member>
+      <member refid="structplayer__t_1a1b1dc34c5435090d60638da2b1837a58" prot="public" virt="non-virtual"><scope>player_t</scope><name>super</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

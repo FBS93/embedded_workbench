@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structevents__swapEvent__t" kind="struct" language="C++" prot="public">
+    <compoundname>events_swapEvent_t</compoundname>
+    <includes refid="ping__pong_2generated_2events_2inc_2events_8h" local="no">events.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structevents__swapEvent__t_1a97024eca8e9098cf08e3229b814da79a" prot="public" static="no" mutable="no">
+        <type><ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>EDF_event_t events_swapEvent_t::super</definition>
+        <argsstring></argsstring>
+        <name>super</name>
+        <qualifiedname>events_swapEvent_t::super</qualifiedname>
+        <briefdescription>
+<para>Base event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" line="66" column="15" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structevents__swapEvent__t_1ab9a14638d6415c26292f54494eb7a644" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t events_swapEvent_t::points</definition>
+        <argsstring></argsstring>
+        <name>points</name>
+        <qualifiedname>events_swapEvent_t::points</qualifiedname>
+        <briefdescription>
+<para>points parameter. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" line="67" column="11" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Parameters of the swap event. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>EDF_event_t</label>
+        <link refid="structEDF__event__t"/>
+      </node>
+      <node id="1">
+        <label>events_swapEvent_t</label>
+        <link refid="structevents__swapEvent__t"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>super</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" line="64" column="1" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" bodystart="65" bodyend="68"/>
+    <listofallmembers>
+      <member refid="structevents__swapEvent__t_1ab9a14638d6415c26292f54494eb7a644" prot="public" virt="non-virtual"><scope>events_swapEvent_t</scope><name>points</name></member>
+      <member refid="structevents__swapEvent__t_1a97024eca8e9098cf08e3229b814da79a" prot="public" virt="non-virtual"><scope>events_swapEvent_t</scope><name>super</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

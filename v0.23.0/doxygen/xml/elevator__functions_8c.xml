@@ -1,0 +1,1136 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="elevator__functions_8c" kind="file" language="C++">
+    <compoundname>elevator_functions.c</compoundname>
+    <includes local="no">stdbool.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes refid="eaf_8h" local="yes">eaf.h</includes>
+    <includes refid="edf_8h" local="yes">edf.h</includes>
+    <includes refid="emf_8h" local="yes">emf.h</includes>
+    <includes refid="elevator__functions_8h" local="yes">elevator_functions.h</includes>
+    <includes refid="elevator_8h" local="yes">elevator.h</includes>
+    <includes local="yes">events.h</includes>
+    <includes refid="elevator__types_8h" local="yes">elevator_types.h</includes>
+    <incdepgraph>
+      <node id="4">
+        <label>eaf.h</label>
+        <link refid="eaf_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>emf.h</label>
+        <link refid="emf_8h"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>emf_array_fifo.h</label>
+        <link refid="emf__array__fifo_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>emf_bitmask.h</label>
+        <link refid="emf__bitmask_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>emf_byte_fifo.h</label>
+        <link refid="emf__byte__fifo_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>emf_cobs.h</label>
+        <link refid="emf__cobs_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>emf_crc.h</label>
+        <link refid="emf__crc_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>emf_endian.h</label>
+        <link refid="emf__endian_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>emf_log.h</label>
+        <link refid="emf__log_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>emf_print.h</label>
+        <link refid="emf__print_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>emf_test_report.h</label>
+        <link refid="emf__test__report_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>emf_utils.h</label>
+        <link refid="emf__utils_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>edf.h</label>
+        <link refid="edf_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>edf_active_object.h</label>
+        <link refid="edf__active__object_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>edf_event.h</label>
+        <link refid="edf__event_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>edf_event_queue.h</label>
+        <link refid="edf__event__queue_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>edf_hsm.h</label>
+        <link refid="edf__hsm_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>edf_pool.h</label>
+        <link refid="edf__pool_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>edf_time_event.h</label>
+        <link refid="edf__time__event_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>elevator.h</label>
+        <link refid="elevator_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>elevator_functions.h</label>
+        <link refid="elevator__functions_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>elevator_types.h</label>
+        <link refid="elevator__types_8h"/>
+      </node>
+      <node id="1">
+        <label>sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c</label>
+        <link refid="elevator__functions_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="12">
+        <label>ebf_config.h</label>
+      </node>
+      <node id="6">
+        <label>edf_config.h</label>
+      </node>
+      <node id="32">
+        <label>events.h</label>
+      </node>
+      <node id="15">
+        <label>queue.h</label>
+      </node>
+      <node id="2">
+        <label>stdbool.h</label>
+      </node>
+      <node id="10">
+        <label>stddef.h</label>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="14">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="elevator__functions_8c_1a6d7019d8ef1b28133be5e5a73411a728" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EAF_DEFINE_THIS_FILE</definition>
+        <argsstring>(__FILE__)</argsstring>
+        <name>EAF_DEFINE_THIS_FILE</name>
+        <param>
+          <type>__FILE__</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="55" column="1" declfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" declline="55" declcolumn="1"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a6d09571eb61994ee1acb8f952715ae6b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>static uint8_t getRequestedFloor</definition>
+        <argsstring>(const EDF_event_t *e)</argsstring>
+        <name>getRequestedFloor</name>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>Gets the floor carried by a floor request event. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to a request_elevator or select_destination event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Requested floor. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="81" column="16" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="81" bodyend="98" declfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" declline="75" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a0b22e9fe3482815151b1fae7c75d72ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool elevatorFunctions_requestedFloorIsCurrent</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_requestedFloorIsCurrent</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function requested_floor_is_current (condition). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Condition result. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="104" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="104" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a55102ebb127f12598b5a0f72b1416d53" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_capturePickupFloor</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_capturePickupFloor</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function capture_pickup_floor (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="112" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="112" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a481f079336259b137efb0e58b3d3123c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_captureDestinationFloor</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_captureDestinationFloor</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function capture_destination_floor (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="120" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="120" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a908ed8ae523e017595b45dfd26324582" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_setPickupPhase</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_setPickupPhase</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function set_pickup_phase (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="129" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="129" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a785536d9ee0ca7fd2108bbdf174238cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_setDeliveryPhase</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_setDeliveryPhase</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function set_delivery_phase (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="137" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="137" bodyend="143"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a314cf3e607d375f6cfe78f657c6e015c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool elevatorFunctions_isPickupPhase</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_isPickupPhase</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function is_pickup_phase (condition). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Condition result. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="145" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="145" bodyend="151"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a904b4117b6645497c750cc036acf7be3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_publishTripReady</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_publishTripReady</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function publish_trip_ready (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="153" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="153" bodyend="159"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a7cee5ccbc026b9856d852a38fbe0396e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_publishArrived</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_publishArrived</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function publish_arrived (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="161" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="161" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a410af7a111fe97b3623d4cb8a6ef4290" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_publishDoorResult</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_publishDoorResult</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function publish_door_result (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="169" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="169" bodyend="182"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a8afef7f5b27f9c09a47cb90a733f805b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool elevatorFunctions_targetIsAboveCurrent</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_targetIsAboveCurrent</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function target_is_above_current (condition). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Condition result. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="184" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="184" bodyend="191"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1af2399258fd5664264bc31e2ca6dd00bb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_setDirectionUp</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_setDirectionUp</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function set_direction_up (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="193" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="193" bodyend="199"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a5fe1a13f60cebb75d85360d21e0bdeaf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_setDirectionDown</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_setDirectionDown</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function set_direction_down (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="201" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="201" bodyend="207"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1aae86cffcf7785b4bcf12b68e3adbef6c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool elevatorFunctions_isEmergencyActive</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_isEmergencyActive</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function is_emergency_active (condition). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Condition result. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="209" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="209" bodyend="215"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a2ad40a504242894905ec19066ba23fd1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_moveToTargetFloor</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_moveToTargetFloor</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function move_to_target_floor (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="217" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="217" bodyend="223"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1aeabda1cd71dbdcf2b019579f6d567bf9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool elevatorFunctions_isDoorwayClear</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_isDoorwayClear</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function is_doorway_clear (condition). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Condition result. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="225" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="225" bodyend="231"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1ab96bd4ca8d83410f34954fdbb0f5e110" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_openDoors</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_openDoors</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function open_doors (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="233" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="233" bodyend="239"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a670b24f0ebcf6f37ccb2806e95f08022" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_closeDoors</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_closeDoors</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function close_doors (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="241" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="241" bodyend="247"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1a16c41e9588f56c12b8e0ce5d27ee5999" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_activateEmergency</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_activateEmergency</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function activate_emergency (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="249" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="249" bodyend="255"/>
+      </memberdef>
+      <memberdef kind="function" id="elevator__functions_8c_1af75bcd4e80870f082337571d0727cb55" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void elevatorFunctions_clearEmergency</definition>
+        <argsstring>(elevator_t *me, const EDF_event_t *e)</argsstring>
+        <name>elevatorFunctions_clearEmergency</name>
+        <param>
+          <type><ref refid="structelevator__t" kindref="compound">elevator_t</ref> *</type>
+          <declname>me</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref> *</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>User function clear_emergency (action). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented by the user.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the active object instance. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the event being handled. NULL when called from the top-level initial transition without start event. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" line="257" column="6" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c" bodystart="257" bodyend="263"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/elevator_functions.c"/>
+  </compounddef>
+</doxygen>

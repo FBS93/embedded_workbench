@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_1c593977ac928a237dbfce02cbd509b1" kind="dir">
+    <compoundname>sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src</compoundname>
+    <innerfile refid="elevator_8c">elevator.c</innerfile>
+    <innerfile refid="elevator__activities_8c">elevator_activities.c</innerfile>
+    <innerfile refid="elevator__functions_8c">elevator_functions.c</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/examples/elevator/generated/elevator/src/"/>
+  </compounddef>
+</doxygen>

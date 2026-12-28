@@ -1,0 +1,618 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="test__codegen_8c" kind="file" language="C++">
+    <compoundname>test_codegen.c</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes refid="edf_8h" local="yes">edf.h</includes>
+    <includes refid="edf__test_8h" local="yes">edf_test.h</includes>
+    <includes refid="emf_8h" local="yes">emf.h</includes>
+    <includes refid="elevator_8h" local="yes">elevator.h</includes>
+    <includes local="yes">events.h</includes>
+    <includes refid="elevator__types_8h" local="yes">elevator_types.h</includes>
+    <incdepgraph>
+      <node id="18">
+        <label>emf.h</label>
+        <link refid="emf_8h"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>emf_array_fifo.h</label>
+        <link refid="emf__array__fifo_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>emf_bitmask.h</label>
+        <link refid="emf__bitmask_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>emf_byte_fifo.h</label>
+        <link refid="emf__byte__fifo_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>emf_cobs.h</label>
+        <link refid="emf__cobs_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>emf_crc.h</label>
+        <link refid="emf__crc_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>emf_endian.h</label>
+        <link refid="emf__endian_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>emf_log.h</label>
+        <link refid="emf__log_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>emf_print.h</label>
+        <link refid="emf__print_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>emf_test_report.h</label>
+        <link refid="emf__test__report_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>emf_utils.h</label>
+        <link refid="emf__utils_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>edf_test.h</label>
+        <link refid="edf__test_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>edf.h</label>
+        <link refid="edf_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>edf_active_object.h</label>
+        <link refid="edf__active__object_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>edf_event.h</label>
+        <link refid="edf__event_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>edf_event_queue.h</label>
+        <link refid="edf__event__queue_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>edf_hsm.h</label>
+        <link refid="edf__hsm_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>edf_pool.h</label>
+        <link refid="edf__pool_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>edf_time_event.h</label>
+        <link refid="edf__time__event_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c</label>
+        <link refid="test__codegen_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>elevator.h</label>
+        <link refid="elevator_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>elevator_types.h</label>
+        <link refid="elevator__types_8h"/>
+      </node>
+      <node id="12">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="11">
+        <label>ebf_config.h</label>
+      </node>
+      <node id="4">
+        <label>edf_config.h</label>
+      </node>
+      <node id="31">
+        <label>events.h</label>
+      </node>
+      <node id="14">
+        <label>queue.h</label>
+      </node>
+      <node id="6">
+        <label>stdbool.h</label>
+      </node>
+      <node id="9">
+        <label>stddef.h</label>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="13">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <sectiondef kind="define">
+      <memberdef kind="define" id="test__codegen_8c_1ab2d14a61261b6264c09fdbc84aa053b3" prot="public" static="no">
+        <name>ELEVATOR_PRIO</name>
+        <initializer>2U</initializer>
+        <briefdescription>
+<para>Priority of the elevator active object. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="45" column="9" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="test__codegen_8c_1acac568e287a072d1ee7acb6e93a4b29e" prot="public" static="no">
+        <name>ELEVATOR_QUEUE_LEN</name>
+        <initializer>4U</initializer>
+        <briefdescription>
+<para>Length of the elevator event queue. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="50" column="9" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="test__codegen_8c_1a3220da07af529b2b06871ce5c34da965" prot="public" static="no">
+        <name>POOL_BLOCKS</name>
+        <initializer>2U</initializer>
+        <briefdescription>
+<para>Number of blocks of the mutable event pool. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="55" column="9" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="test__codegen_8c_1a05d5acc365e3342523d84bc4540adc09" prot="public" static="no">
+        <name>MAX_EVENT_SIZE</name>
+        <initializer>sizeof(<ref refid="structevents__requestElevatorEvent__t" kindref="compound">events_requestElevatorEvent_t</ref>)</initializer>
+        <briefdescription>
+<para>Size of the largest mutable event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="60" column="9" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="60" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="test__codegen_8c_1ae38eb80d30f888d0b3300e265ac95278" prot="public" static="yes" mutable="no">
+        <type><ref refid="structEDF__activeObject__bitmask__t" kindref="compound">EDF_activeObject_bitmask_t</ref></type>
+        <definition>EDF_activeObject_bitmask_t subscriberList[EVENTS_LAST_SIG]</definition>
+        <argsstring>[EVENTS_LAST_SIG]</argsstring>
+        <name>subscriberList</name>
+        <briefdescription>
+<para>Publish-subscribe subscriber list. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="73" column="35" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="test__codegen_8c_1acbd17ab1104e96a9329ef8990842b380" prot="public" static="yes" mutable="no">
+        <type><ref refid="edf__event_8h_1ad3ce23e581fbb6e6edbfd96bec56d9aa" kindref="member">EDF_event_ptr</ref></type>
+        <definition>EDF_event_ptr elevatorQueueStorage[ELEVATOR_QUEUE_LEN]</definition>
+        <argsstring>[ELEVATOR_QUEUE_LEN]</argsstring>
+        <name>elevatorQueueStorage</name>
+        <briefdescription>
+<para>Elevator event queue storage. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="78" column="22" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="78" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="test__codegen_8c_1a1ba6d3468053b349142dda7ca6760a58" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>static</type>
+        <definition>static EMF_UTILS_MEM_ALIGNED_SLOT</definition>
+        <argsstring>(MAX_EVENT_SIZE)</argsstring>
+        <name>EMF_UTILS_MEM_ALIGNED_SLOT</name>
+        <param>
+          <type><ref refid="test__codegen_8c_1a05d5acc365e3342523d84bc4540adc09" kindref="member">MAX_EVENT_SIZE</ref></type>
+        </param>
+        <briefdescription>
+<para>Mutable event pool storage. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="83" column="8" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="83" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1ae9aea5e7aba53585e3f23a27d29a6fc2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EDFTest_onInit</definition>
+        <argsstring>(void)</argsstring>
+        <name>EDFTest_onInit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Init callback. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This function is defined as weak within the EDF Test framework, providing a default implementation in case the user does not define a specific behavior.</para>
+<para><simplesect kind="note"><para>All user software shall be initialized in this function, but <ref refid="edf_8h_1a741f22f8d99bbfbb000daeca620ca2a6" kindref="member">EDF_run()</ref> must NOT be called, as control must return to the EDF test framework.</para>
+</simplesect>
+Init callback.</para>
+<para>This ensures the test can also be used in non-preemptive core/port configurations. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="133" column="6" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="133" bodyend="148"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1a3757d5fceb1261c2c9694422cf240a9e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EDF_TEST_CASE_INIT</definition>
+        <argsstring>(pickup)</argsstring>
+        <name>EDF_TEST_CASE_INIT</name>
+        <param>
+          <type>pickup</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="151" column="1" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="151" bodyend="154"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1a0f3d00d2edb773b40cadcd8ba6f044af" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EDF_TEST_CASE_VERIFY</definition>
+        <argsstring>(pickup, e)</argsstring>
+        <name>EDF_TEST_CASE_VERIFY</name>
+        <param>
+          <type>pickup</type>
+        </param>
+        <param>
+          <type>e</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="155" column="1" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="155" bodyend="164"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1ae789e482dc0772879c1a985bf1a7ba9b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EDF_TEST_CASE_INIT</definition>
+        <argsstring>(delivery)</argsstring>
+        <name>EDF_TEST_CASE_INIT</name>
+        <param>
+          <type>delivery</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="167" column="1" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="167" bodyend="170"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1ab3814c49929edb96c1f3398d505148c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EDF_TEST_CASE_VERIFY</definition>
+        <argsstring>(delivery, e)</argsstring>
+        <name>EDF_TEST_CASE_VERIFY</name>
+        <param>
+          <type>delivery</type>
+        </param>
+        <param>
+          <type>e</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="171" column="1" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="171" bodyend="179"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1a6cbca53c259942fa2cdaaf245f4515bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EDF_TEST_CASE_INIT</definition>
+        <argsstring>(emergency_stop)</argsstring>
+        <name>EDF_TEST_CASE_INIT</name>
+        <param>
+          <type>emergency_stop</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="182" column="1" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="182" bodyend="185"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1ad8ac555c5de9d10c412767fbbb92cbf7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EDF_TEST_CASE_VERIFY</definition>
+        <argsstring>(emergency_stop, e)</argsstring>
+        <name>EDF_TEST_CASE_VERIFY</name>
+        <param>
+          <type>emergency_stop</type>
+        </param>
+        <param>
+          <type>e</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="186" column="1" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="186" bodyend="191"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1a74e98d49c8cf7336bbdfe2bddcf26545" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EDF_TEST_CASE_INIT</definition>
+        <argsstring>(request_ignored_in_emergency)</argsstring>
+        <name>EDF_TEST_CASE_INIT</name>
+        <param>
+          <type>request_ignored_in_emergency</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="194" column="1" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="194" bodyend="197"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1abdf4e2cab2c18ad8ba97e352310e12dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EDF_TEST_CASE_VERIFY</definition>
+        <argsstring>(request_ignored_in_emergency, e)</argsstring>
+        <name>EDF_TEST_CASE_VERIFY</name>
+        <param>
+          <type>request_ignored_in_emergency</type>
+        </param>
+        <param>
+          <type>e</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="198" column="1" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="198" bodyend="204"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1ad9a57441caebe2500819a1988ed52b39" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EDF_TEST_CASE_INIT</definition>
+        <argsstring>(reset_emergency)</argsstring>
+        <name>EDF_TEST_CASE_INIT</name>
+        <param>
+          <type>reset_emergency</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="207" column="1" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="207" bodyend="210"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1a11d1b5d59d358ddb1c5e834410c52016" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EDF_TEST_CASE_VERIFY</definition>
+        <argsstring>(reset_emergency, e)</argsstring>
+        <name>EDF_TEST_CASE_VERIFY</name>
+        <param>
+          <type>reset_emergency</type>
+        </param>
+        <param>
+          <type>e</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="211" column="1" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="211" bodyend="216"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1a30559d1eeaaec1bc3705e4ed25d03d92" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EDF_TEST_CASE_INIT</definition>
+        <argsstring>(doorway_blocked)</argsstring>
+        <name>EDF_TEST_CASE_INIT</name>
+        <param>
+          <type>doorway_blocked</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="219" column="1" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="219" bodyend="223"/>
+      </memberdef>
+      <memberdef kind="function" id="test__codegen_8c_1a7151bee395b05b43214231b5c2b4f888" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EDF_TEST_CASE_VERIFY</definition>
+        <argsstring>(doorway_blocked, e)</argsstring>
+        <name>EDF_TEST_CASE_VERIFY</name>
+        <param>
+          <type>doorway_blocked</type>
+        </param>
+        <param>
+          <type>e</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" line="224" column="1" bodyfile="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c" bodystart="224" bodyend="230"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/codegen/test/codegen/src/test_codegen.c"/>
+  </compounddef>
+</doxygen>

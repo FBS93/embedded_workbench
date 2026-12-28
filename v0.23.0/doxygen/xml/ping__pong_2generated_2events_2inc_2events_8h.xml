@@ -1,0 +1,309 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="ping__pong_2generated_2events_2inc_2events_8h" kind="file" language="C++">
+    <compoundname>events.h</compoundname>
+    <includes refid="edf_8h" local="yes">edf.h</includes>
+    <includes local="yes">stdint.h</includes>
+    <incdepgraph>
+      <node id="2">
+        <label>edf.h</label>
+        <link refid="edf_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>edf_active_object.h</label>
+        <link refid="edf__active__object_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>edf_event.h</label>
+        <link refid="edf__event_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>edf_event_queue.h</label>
+        <link refid="edf__event__queue_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>edf_hsm.h</label>
+        <link refid="edf__hsm_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>edf_pool.h</label>
+        <link refid="edf__pool_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>edf_time_event.h</label>
+        <link refid="edf__time__event_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h</label>
+        <link refid="ping__pong_2generated_2events_2inc_2events_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="11">
+        <label>ebf_config.h</label>
+      </node>
+      <node id="3">
+        <label>edf_config.h</label>
+      </node>
+      <node id="14">
+        <label>queue.h</label>
+      </node>
+      <node id="6">
+        <label>stdbool.h</label>
+      </node>
+      <node id="9">
+        <label>stddef.h</label>
+      </node>
+      <node id="5">
+        <label>stdint.h</label>
+      </node>
+      <node id="13">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structevents__swapEvent__t" prot="public">events_swapEvent_t</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="ping__pong_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246" prot="public" static="no" strong="no">
+        <type></type>
+        <name>events_signal_t</name>
+        <enumvalue id="ping__pong_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246a66dfc6b3cdc28289b20f1b86b869c10b" prot="public">
+          <name>EVENTS_SWAP_SIG</name>
+          <initializer>= EDF_HSM_USER_SIGNAL</initializer>
+          <briefdescription>
+<para>swap event. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="ping__pong_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246a3b500556f537cd471cc3f345b13fe8bd" prot="public">
+          <name>EVENTS_PING_SIG</name>
+          <briefdescription>
+<para>ping event. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="ping__pong_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246a1724188120470697215bb7d8479bb162" prot="public">
+          <name>EVENTS_PONG_SIG</name>
+          <briefdescription>
+<para>pong event. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="ping__pong_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246a4a345b441b118c69083086f0125e5127" prot="public">
+          <name>EVENTS_HIT_SIG</name>
+          <briefdescription>
+<para>hit event. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="ping__pong_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246a8807fce4257df0c1b48088d22f8849ea" prot="public">
+          <name>EVENTS_RESET_SIG</name>
+          <briefdescription>
+<para>reset event. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="ping__pong_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246a987a3ba52f1049624811be3c3bbba2df" prot="public">
+          <name>EVENTS_PAUSE_SIG</name>
+          <briefdescription>
+<para>pause event. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="ping__pong_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246ae582d226130af73e73cec7ee6fba2661" prot="public">
+          <name>EVENTS_RETRY_SIG</name>
+          <briefdescription>
+<para>retry event. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="ping__pong_2generated_2events_2inc_2events_8h_1a3d7eaaa0d723c982065b4ef5209d9246a9e3bf6c5b59e786c06caa0d4bbc0a8a4" prot="public">
+          <name>EVENTS_LAST_SIG</name>
+          <briefdescription>
+<para>Number of signals, not a valid signal. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Event signals of the ping_pong_system project. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" line="49" column="1" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" bodystart="50" bodyend="59"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="ping__pong_2generated_2events_2inc_2events_8h_1a69074ec21499151a56bd9cc68a65ba7a" prot="public" static="no" extern="yes" mutable="no">
+        <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>const EDF_event_t events_pingEvent</definition>
+        <argsstring></argsstring>
+        <name>events_pingEvent</name>
+        <briefdescription>
+<para>Immutable ping event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" line="77" column="26" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/src/events.c" bodystart="51" bodyend="-1" declfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" declline="77" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="variable" id="ping__pong_2generated_2events_2inc_2events_8h_1a2af3c8b1024963d6659e729b761e71bd" prot="public" static="no" extern="yes" mutable="no">
+        <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>const EDF_event_t events_pongEvent</definition>
+        <argsstring></argsstring>
+        <name>events_pongEvent</name>
+        <briefdescription>
+<para>Immutable pong event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" line="82" column="26" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/src/events.c" bodystart="53" bodyend="-1" declfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" declline="82" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="variable" id="ping__pong_2generated_2events_2inc_2events_8h_1a6f196039c7c3797cb3d049659c89cdbb" prot="public" static="no" extern="yes" mutable="no">
+        <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>const EDF_event_t events_hitEvent</definition>
+        <argsstring></argsstring>
+        <name>events_hitEvent</name>
+        <briefdescription>
+<para>Immutable hit event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" line="87" column="26" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/src/events.c" bodystart="55" bodyend="-1" declfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" declline="87" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="variable" id="ping__pong_2generated_2events_2inc_2events_8h_1accd16692765f9c534bdea8742ef598c1" prot="public" static="no" extern="yes" mutable="no">
+        <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>const EDF_event_t events_resetEvent</definition>
+        <argsstring></argsstring>
+        <name>events_resetEvent</name>
+        <briefdescription>
+<para>Immutable reset event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" line="92" column="26" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/events/src/events.c" bodystart="66" bodyend="-1" declfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" declline="92" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="variable" id="ping__pong_2generated_2events_2inc_2events_8h_1a46ef7e695409a2fb9578763cf918c066" prot="public" static="no" extern="yes" mutable="no">
+        <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>const EDF_event_t events_pauseEvent</definition>
+        <argsstring></argsstring>
+        <name>events_pauseEvent</name>
+        <briefdescription>
+<para>Immutable pause event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" line="97" column="26" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/src/events.c" bodystart="60" bodyend="-1" declfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" declline="97" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="variable" id="ping__pong_2generated_2events_2inc_2events_8h_1a9bb2be4104e9e2816ad6d8b4160fdcf0" prot="public" static="no" extern="yes" mutable="no">
+        <type>const <ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>const EDF_event_t events_retryEvent</definition>
+        <argsstring></argsstring>
+        <name>events_retryEvent</name>
+        <briefdescription>
+<para>Immutable retry event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" line="102" column="26" bodyfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/src/events.c" bodystart="63" bodyend="-1" declfile="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h" declline="102" declcolumn="26"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/inc/events.h"/>
+  </compounddef>
+</doxygen>

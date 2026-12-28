@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_9100734d20aa86719b02f60ae9f7cf7e" kind="dir">
+    <compoundname>sw/ecf/tools/edf_model/examples/ping_pong/generated/events/src</compoundname>
+    <innerfile refid="ping__pong_2generated_2events_2src_2events_8c">events.c</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="sw/ecf/tools/edf_model/examples/ping_pong/generated/events/src/"/>
+  </compounddef>
+</doxygen>

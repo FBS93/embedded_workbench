@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structevents__requestElevatorEvent__t" kind="struct" language="C++" prot="public">
+    <compoundname>events_requestElevatorEvent_t</compoundname>
+    <includes refid="elevator_2generated_2events_2inc_2events_8h" local="no">events.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structevents__requestElevatorEvent__t_1ade0c33718c91dfb8d097ef2dd5960e61" prot="public" static="no" mutable="no">
+        <type><ref refid="structEDF__event__t" kindref="compound">EDF_event_t</ref></type>
+        <definition>EDF_event_t events_requestElevatorEvent_t::super</definition>
+        <argsstring></argsstring>
+        <name>super</name>
+        <qualifiedname>events_requestElevatorEvent_t::super</qualifiedname>
+        <briefdescription>
+<para>Base event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/events/inc/events.h" line="68" column="15" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/events/inc/events.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structevents__requestElevatorEvent__t_1a313bd2827d5566e8659fe86aaece038e" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t events_requestElevatorEvent_t::floor</definition>
+        <argsstring></argsstring>
+        <name>floor</name>
+        <qualifiedname>events_requestElevatorEvent_t::floor</qualifiedname>
+        <briefdescription>
+<para>floor parameter. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="sw/ecf/tools/edf_model/examples/elevator/generated/events/inc/events.h" line="69" column="11" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/events/inc/events.h" bodystart="69" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Parameters of the request_elevator event. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>EDF_event_t</label>
+        <link refid="structEDF__event__t"/>
+      </node>
+      <node id="1">
+        <label>events_requestElevatorEvent_t</label>
+        <link refid="structevents__requestElevatorEvent__t"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>super</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="sw/ecf/tools/edf_model/examples/elevator/generated/events/inc/events.h" line="66" column="1" bodyfile="sw/ecf/tools/edf_model/examples/elevator/generated/events/inc/events.h" bodystart="67" bodyend="70"/>
+    <listofallmembers>
+      <member refid="structevents__requestElevatorEvent__t_1a313bd2827d5566e8659fe86aaece038e" prot="public" virt="non-virtual"><scope>events_requestElevatorEvent_t</scope><name>floor</name></member>
+      <member refid="structevents__requestElevatorEvent__t_1ade0c33718c91dfb8d097ef2dd5960e61" prot="public" virt="non-virtual"><scope>events_requestElevatorEvent_t</scope><name>super</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

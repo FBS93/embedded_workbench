@@ -4,7 +4,6 @@
 
 It works as follows:
 - Starting GDB server on a remote Raspberry Pi.
-- Disabling the hardware breakpoints, as the ones left by a debug session that ended without removing them survive system resets.
 - Flashing firmware via the GDB server.
 - Starting or reusing the configured logging source.
 - Running the target firmware.

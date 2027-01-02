@@ -4,7 +4,7 @@
   "$defs": {
     "identifier": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+      "pattern": "^[a-z][a-z0-9]*(_[a-z][a-z0-9]*)*$"
     },
     "text": {
       "type": "string",
@@ -28,33 +28,9 @@
       },
       "required": ["name", "type"]
     },
-    "role": {
-      "enum": ["condition", "action"],
-      "description": "A condition returns a boolean value and is called by transition guards and decision nodes. An action returns nothing."
-    },
-    "callable": {
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "function": { "$ref": "#/$defs/identifier" }
-          },
-          "required": ["function"]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "activity": { "$ref": "#/$defs/identifier" }
-          },
-          "required": ["activity"]
-        }
-      ]
-    },
-    "callables": {
+    "activities": {
       "type": "array",
-      "items": { "$ref": "#/$defs/callable" }
+      "items": { "$ref": "#/$defs/identifier" }
     }
   }
 }

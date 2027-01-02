@@ -53,54 +53,173 @@
  ******************************************************************************/
 
 /**
- * @brief Runs the plan_trip activity to completion.
+ * @brief Activity activate_emergency.
+ *
+ * Implemented by the user.
  *
  * @param[in,out] me Pointer to the active object instance.
- * @param[in] e Pointer to the event being handled, or NULL.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void elevatorActivities_activateEmergency(elevator_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity update_doorway.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void elevatorActivities_updateDoorway(elevator_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity requested_floor_is_current, called as a guard.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ * @return Guard result.
+ */
+bool elevatorActivities_requestedFloorIsCurrent(elevator_t* me,
+                                                const EDF_event_t* e);
+
+/**
+ * @brief Activity capture_pickup_floor.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void elevatorActivities_capturePickupFloor(elevator_t* me,
+                                           const EDF_event_t* e);
+
+/**
+ * @brief Activity set_pickup_phase.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void elevatorActivities_setPickupPhase(elevator_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity plan_trip.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
  */
 void elevatorActivities_planTrip(elevator_t* me, const EDF_event_t* e);
 
 /**
- * @brief Runs the choose_direction activity to completion.
+ * @brief Activity publish_trip_ready.
+ *
+ * Implemented by the user.
  *
  * @param[in,out] me Pointer to the active object instance.
- * @param[in] e Pointer to the event being handled, or NULL.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
  */
-void elevatorActivities_chooseDirection(elevator_t* me, const EDF_event_t* e);
+void elevatorActivities_publishTripReady(elevator_t* me, const EDF_event_t* e);
 
 /**
- * @brief Runs the travel_to_target activity to completion.
+ * @brief Activity travel_to_target.
+ *
+ * Implemented by the user.
  *
  * @param[in,out] me Pointer to the active object instance.
- * @param[in] e Pointer to the event being handled, or NULL.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
  */
 void elevatorActivities_travelToTarget(elevator_t* me, const EDF_event_t* e);
 
 /**
- * @brief Runs the check_car_clearance activity to completion.
+ * @brief Activity publish_arrived.
+ *
+ * Implemented by the user.
  *
  * @param[in,out] me Pointer to the active object instance.
- * @param[in] e Pointer to the event being handled, or NULL.
- * @return Value of the reached final node.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
  */
-bool elevatorActivities_checkCarClearance(elevator_t* me, const EDF_event_t* e);
+void elevatorActivities_publishArrived(elevator_t* me, const EDF_event_t* e);
 
 /**
- * @brief Runs the operate_doors activity to completion.
+ * @brief Activity operate_doors.
+ *
+ * Implemented by the user.
  *
  * @param[in,out] me Pointer to the active object instance.
- * @param[in] e Pointer to the event being handled, or NULL.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
  */
 void elevatorActivities_operateDoors(elevator_t* me, const EDF_event_t* e);
 
 /**
- * @brief Runs the check_doorway_clearance activity to completion.
+ * @brief Activity publish_door_result.
+ *
+ * Implemented by the user.
  *
  * @param[in,out] me Pointer to the active object instance.
- * @param[in] e Pointer to the event being handled, or NULL.
- * @return Value of the reached final node.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
  */
-bool elevatorActivities_checkDoorwayClearance(elevator_t* me,
-                                              const EDF_event_t* e);
+void elevatorActivities_publishDoorResult(elevator_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity is_pickup_phase, called as a guard.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ * @return Guard result.
+ */
+bool elevatorActivities_isPickupPhase(elevator_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity capture_destination_floor.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void elevatorActivities_captureDestinationFloor(elevator_t* me,
+                                                const EDF_event_t* e);
+
+/**
+ * @brief Activity set_delivery_phase.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void elevatorActivities_setDeliveryPhase(elevator_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity clear_emergency.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void elevatorActivities_clearEmergency(elevator_t* me, const EDF_event_t* e);
 
 #endif /* ELEVATOR_ACTIVITIES_H */

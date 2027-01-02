@@ -36,8 +36,8 @@
  * -------------------------------------------------------------------------- */
 #include "elevator.h"
 #include "events.h"
+#include "trace.h"
 #include "elevator_activities.h"
-#include "elevator_functions.h"
 
 /*******************************************************************************
  * PRIVATE MACROS
@@ -178,6 +178,7 @@ static EDF_hsm_stateReturn_t initialTransition(elevator_t* me,
 
   EDF_activeObject_subscribe(&me->super, EVENTS_REQUEST_ELEVATOR_SIG);
   EDF_activeObject_subscribe(&me->super, EVENTS_SELECT_DESTINATION_SIG);
+  EDF_activeObject_subscribe(&me->super, EVENTS_DOORWAY_CHANGED_SIG);
   EDF_activeObject_subscribe(&me->super, EVENTS_TRIP_READY_SIG);
   EDF_activeObject_subscribe(&me->super, EVENTS_ARRIVED_SIG);
   EDF_activeObject_subscribe(&me->super, EVENTS_DOORS_READY_SIG);
@@ -198,6 +199,8 @@ static EDF_hsm_stateReturn_t operationalState(elevator_t* me,
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(0U, 0U, operationalState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
@@ -209,8 +212,14 @@ static EDF_hsm_stateReturn_t operationalState(elevator_t* me,
     }
     case EVENTS_EMERGENCY_STOP_SIG:
     {
-      elevatorFunctions_activateEmergency(me, e);
+      elevatorActivities_activateEmergency(me, e);
       state = EDF_HSM_RET_TRAN(emergencyState);
+      break;
+    }
+    case EVENTS_DOORWAY_CHANGED_SIG:
+    {
+      elevatorActivities_updateDoorway(me, e);
+      state = EDF_HSM_RET_HANDLED();
       break;
     }
     default:
@@ -233,22 +242,24 @@ static EDF_hsm_stateReturn_t idleState(elevator_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(0U, 1U, idleState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EVENTS_REQUEST_ELEVATOR_SIG:
     {
-      if (elevatorFunctions_requestedFloorIsCurrent(me, e))
+      if (elevatorActivities_requestedFloorIsCurrent(me, e))
       {
-        elevatorFunctions_capturePickupFloor(me, e);
-        elevatorFunctions_setPickupPhase(me, e);
+        elevatorActivities_capturePickupFloor(me, e);
+        elevatorActivities_setPickupPhase(me, e);
         state = EDF_HSM_RET_TRAN(doorsState);
       }
       else
       {
-        elevatorFunctions_capturePickupFloor(me, e);
-        elevatorFunctions_setPickupPhase(me, e);
+        elevatorActivities_capturePickupFloor(me, e);
+        elevatorActivities_setPickupPhase(me, e);
         state = EDF_HSM_RET_TRAN(servicingState);
       }
       break;
@@ -273,6 +284,8 @@ static EDF_hsm_stateReturn_t servicingState(elevator_t* me,
   EAF_ASSERT_IN_BLOCK(me != NULL);
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
+
+  TRACE_STATE(0U, 2U, servicingState);
 
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
@@ -303,6 +316,8 @@ static EDF_hsm_stateReturn_t planningState(elevator_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(0U, 3U, planningState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
@@ -310,7 +325,7 @@ static EDF_hsm_stateReturn_t planningState(elevator_t* me, const EDF_event_t* e)
     case EDF_HSM_ENTRY_SIGNAL:
     {
       elevatorActivities_planTrip(me, e);
-      elevatorFunctions_publishTripReady(me, e);
+      elevatorActivities_publishTripReady(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }
@@ -340,6 +355,8 @@ static EDF_hsm_stateReturn_t travellingState(elevator_t* me,
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(0U, 4U, travellingState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
@@ -347,7 +364,7 @@ static EDF_hsm_stateReturn_t travellingState(elevator_t* me,
     case EDF_HSM_ENTRY_SIGNAL:
     {
       elevatorActivities_travelToTarget(me, e);
-      elevatorFunctions_publishArrived(me, e);
+      elevatorActivities_publishArrived(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }
@@ -376,6 +393,8 @@ static EDF_hsm_stateReturn_t doorsState(elevator_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(0U, 5U, doorsState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
@@ -383,13 +402,13 @@ static EDF_hsm_stateReturn_t doorsState(elevator_t* me, const EDF_event_t* e)
     case EDF_HSM_ENTRY_SIGNAL:
     {
       elevatorActivities_operateDoors(me, e);
-      elevatorFunctions_publishDoorResult(me, e);
+      elevatorActivities_publishDoorResult(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }
     case EVENTS_DOORS_READY_SIG:
     {
-      if (elevatorFunctions_isPickupPhase(me, e))
+      if (elevatorActivities_isPickupPhase(me, e))
       {
         state = EDF_HSM_RET_TRAN(awaitingDestinationState);
       }
@@ -425,22 +444,24 @@ static EDF_hsm_stateReturn_t awaitingDestinationState(elevator_t* me,
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(0U, 6U, awaitingDestinationState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EVENTS_SELECT_DESTINATION_SIG:
     {
-      if (elevatorFunctions_requestedFloorIsCurrent(me, e))
+      if (elevatorActivities_requestedFloorIsCurrent(me, e))
       {
-        elevatorFunctions_captureDestinationFloor(me, e);
-        elevatorFunctions_setDeliveryPhase(me, e);
+        elevatorActivities_captureDestinationFloor(me, e);
+        elevatorActivities_setDeliveryPhase(me, e);
         state = EDF_HSM_RET_HANDLED();
       }
       else
       {
-        elevatorFunctions_captureDestinationFloor(me, e);
-        elevatorFunctions_setDeliveryPhase(me, e);
+        elevatorActivities_captureDestinationFloor(me, e);
+        elevatorActivities_setDeliveryPhase(me, e);
         state = EDF_HSM_RET_TRAN(servicingState);
       }
       break;
@@ -464,6 +485,8 @@ static EDF_hsm_stateReturn_t blockedState(elevator_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(me != NULL);
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
+
+  TRACE_STATE(0U, 7U, blockedState);
 
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
@@ -495,13 +518,15 @@ static EDF_hsm_stateReturn_t emergencyState(elevator_t* me,
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(0U, 8U, emergencyState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EVENTS_RESET_SIG:
     {
-      elevatorFunctions_clearEmergency(me, e);
+      elevatorActivities_clearEmergency(me, e);
       state = EDF_HSM_RET_TRAN(idleState);
       break;
     }

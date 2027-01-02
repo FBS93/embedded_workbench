@@ -12,7 +12,7 @@
  * External library headers
  * -------------------------------------------------------------------------- */
 #include "edf.h"
-{% if mutable_events %}
+{% if has_parameters %}
 #include "emf.h"
 {% endif %}
 
@@ -20,6 +20,7 @@
  * Project-specific headers
  * -------------------------------------------------------------------------- */
 #include "{{ events_module }}.h"
+#include "{{ trace_module }}.h"
 {% for hsm in hsms %}
 #include "{{ hsm.module }}.h"
 {% endfor %}
@@ -27,7 +28,7 @@
 /*******************************************************************************
  * PRIVATE MACROS
  ******************************************************************************/
-{% if mutable_events %}
+{% if has_parameters %}
 
 /**
  * @brief Number of blocks of the mutable event pool.
@@ -45,18 +46,6 @@
 /*******************************************************************************
  * PRIVATE TYPEDEFS
  ******************************************************************************/
-{% if mutable_events %}
-
-/**
- * @brief Any mutable event, used to size the event pool blocks.
- */
-typedef union
-{
-{% for event in mutable_events %}
-  {{ event.type }} {{ event.id }}; //!< {{ event.id }} event.
-{% endfor %}
-} mutableEvent_t;
-{% endif %}
 
 /*******************************************************************************
  * PRIVATE VARIABLES
@@ -66,12 +55,12 @@ typedef union
  * @brief Publish-subscribe subscriber list.
  */
 static EDF_activeObject_bitmask_t subscriberList[{{ last_signal }}];
-{% if mutable_events %}
+{% if has_parameters %}
 
 /**
  * @brief Mutable event pool storage.
  */
-static EMF_UTILS_MEM_ALIGNED_SLOT(sizeof(mutableEvent_t)) poolStorage[EVENT_POOL_SIZE];
+static EMF_UTILS_MEM_ALIGNED_SLOT(sizeof({{ storage_type }})) poolStorage[EVENT_POOL_SIZE];
 {% endif %}
 {% for hsm in hsms %}
 
@@ -114,12 +103,16 @@ static {{ hsm.type }} {{ hsm.instance }};
 int main(void)
 {
   EDF_init();
+  TRACE_START();
+
   EDF_activeObject_pubSubInit(subscriberList, (EDF_event_signal_t){{ last_signal }});
-{% if mutable_events %}
+{% if has_parameters %}
   EDF_pool_init(poolStorage, sizeof(poolStorage), (EDF_pool_blockSize_t)sizeof(poolStorage[0]));
 {% endif %}
 {% for hsm in hsms %}
   {{ hsm.init_function }}(&{{ hsm.instance }}, {{ hsm.priority }}U, {{ hsm.queue_storage }}, {{ hsm.queue_length_macro }}, NULL, 0U);
 {% endfor %}
+
+  TRACE_READY();
   return EDF_run();
 }

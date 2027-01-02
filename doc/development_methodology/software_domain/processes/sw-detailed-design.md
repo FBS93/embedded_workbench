@@ -103,7 +103,7 @@ The software detailed design of software units implemented as active objects sha
 
 The software detailed design of a software unit implemented as an active object shall contain the following information in addition to the generic software unit detailed design:
 - The definition of its Hierarchical State Machine (HSM) and activities in its behavioral model.
-  - The HSM definition shall be kept as simple as possible. It shall only extract event parameters and apply minimal logic to trigger specific functions (activities) based on the received event. Functional logic shall not be implemented directly in the HSM.
+  - The HSM definition shall be kept as simple as possible. It shall only extract event parameters and apply minimal logic to trigger specific functions (activities) based on the received event. Guards are activities that return a boolean value. Functional logic shall not be implemented directly in the HSM.
   - All activities and states defined in the HSM shall correspond to function names to be implemented. These function names shall follow the naming conventions defined in [embedded_c_guidelines.md](../resources/embedded_c_coding_guidelines.md#naming-conventions).
   - Activities defined in the HSM shall be declared in a header file named `<sw_unit_name>_activities.h` to allow unit testing when required.
 

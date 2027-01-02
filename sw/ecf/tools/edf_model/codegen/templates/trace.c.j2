@@ -1,0 +1,412 @@
+{% include "file_header.j2" %}
+
+/*******************************************************************************
+ * INCLUDES
+ ******************************************************************************/
+
+/* -----------------------------------------------------------------------------
+ * System library headers
+ * -------------------------------------------------------------------------- */
+#include <limits.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+
+/* -----------------------------------------------------------------------------
+ * External library headers
+ * -------------------------------------------------------------------------- */
+#include "eaf.h"
+#include "ebf.h"
+#include "edf.h"
+#include "emf.h"
+
+/* -----------------------------------------------------------------------------
+ * Project-specific headers
+ * -------------------------------------------------------------------------- */
+#include "{{ module }}.h"
+#include "{{ events_module }}.h"
+
+#ifdef EDF_MODEL_TRACE
+
+/*******************************************************************************
+ * PRIVATE MACROS
+ ******************************************************************************/
+
+/**
+ * @brief Checksum of the events, HSMs and states of the model.
+ */
+#define MODEL_SIGNATURE {{ signature }}
+
+/**
+ * @brief Number of events.
+ */
+#define EVENT_COUNT ({{ last_signal }} - EDF_HSM_USER_SIGNAL)
+
+/**
+ * @brief Maximum size of the parameters of an event.
+ */
+{% if has_parameters %}
+#define PARAMETERS_MAX_SIZE (sizeof({{ storage_type }}) - sizeof(EDF_event_t))
+{% else %}
+#define PARAMETERS_MAX_SIZE 0U
+{% endif %}
+
+/**
+ * @brief Size of the frame checksum.
+ */
+#define CHECKSUM_SIZE sizeof(uint16_t)
+
+/**
+ * @brief Maximum size of a frame: the largest fixed fields, of the parameter
+ * description, plus the event parameters and the checksum.
+ */
+#define FRAME_MAX_SIZE (8U + PARAMETERS_MAX_SIZE + CHECKSUM_SIZE)
+{% if has_parameters %}
+
+/**
+ * @brief Kind of a value, selected by its type.
+ */
+#define VALUE_KIND(value)           \
+  _Generic((value),                 \
+    bool: KIND_BOOL,                \
+    char: (CHAR_MIN < 0) ? KIND_SIGNED : KIND_UNSIGNED, \
+    signed char: KIND_SIGNED,       \
+    short: KIND_SIGNED,             \
+    int: KIND_SIGNED,               \
+    long: KIND_SIGNED,              \
+    long long: KIND_SIGNED,         \
+    unsigned char: KIND_UNSIGNED,   \
+    unsigned short: KIND_UNSIGNED,  \
+    unsigned int: KIND_UNSIGNED,    \
+    unsigned long: KIND_UNSIGNED,   \
+    unsigned long long: KIND_UNSIGNED, \
+    float: KIND_FLOAT,              \
+    double: KIND_FLOAT,             \
+    default: KIND_RAW)
+
+/**
+ * @brief Description of an event parameter.
+ */
+#define PARAMETER(type, member, element) \
+  {VALUE_KIND(((type*)0)->element), \
+   sizeof(((type*)0)->element), \
+   offsetof(type, member) - sizeof(EDF_event_t), \
+   sizeof(((type*)0)->member)}
+{% endif %}
+
+/*******************************************************************************
+ * PRIVATE TYPEDEFS
+ ******************************************************************************/
+
+/**
+ * @brief Type of a frame sent by the program.
+ */
+typedef enum
+{
+  FRAME_START = 1, //!< The program starts.
+  FRAME_PARAMETER, //!< Description of an event parameter.
+  FRAME_READY,     //!< The program accepts events.
+  FRAME_EVENT,     //!< An HSM receives an event in its active state.
+  FRAME_STATE      //!< An HSM enters a state, which may enter a substate next.
+} frame_t;
+{% if has_parameters %}
+
+/**
+ * @brief Kind of a value.
+ */
+typedef enum
+{
+  KIND_RAW, //!< Bytes of any other type.
+  KIND_BOOL, //!< Boolean.
+  KIND_SIGNED, //!< Signed integer.
+  KIND_UNSIGNED, //!< Unsigned integer.
+  KIND_FLOAT //!< Floating point.
+} kind_t;
+
+/**
+ * @brief Description of an event parameter.
+ */
+typedef struct
+{
+  uint8_t kind; //!< Kind of its elements.
+  uint16_t element_size; //!< Size of its elements.
+  uint16_t offset; //!< Offset from the end of the base event.
+  uint16_t size; //!< Size of the parameter.
+} parameter_t;
+{% endif %}
+
+/**
+ * @brief Event that can be injected.
+ */
+typedef struct
+{
+  const EDF_event_t* instance; //!< Immutable event, NULL if it has parameters.
+  uint16_t parameters_size; //!< Size of its parameters.
+} injectable_t;
+
+/**
+ * @brief Frame being received. Accessed only by the input listener.
+ */
+typedef struct
+{
+  uint8_t data[EMF_COBS_ENCODED_SIZE(FRAME_MAX_SIZE)]; //!< Encoded frame.
+  uint16_t length; //!< Received length. Data is full on overflow.
+} input_t;
+
+/*******************************************************************************
+ * PRIVATE VARIABLES
+ ******************************************************************************/
+
+EAF_DEFINE_THIS_FILE(__FILE__);
+{% if has_parameters %}
+
+/**
+ * @brief Event parameters, in model order.
+ */
+static const parameter_t parameters[] = {
+{% for event in events %}
+{% for parameter in event.parameters %}
+  PARAMETER({{ event.type }}, {{ parameter.name }}, {{ parameter.element }}),
+{% endfor %}
+{% endfor %}
+};
+{% endif %}
+
+/**
+ * @brief Events, in model order.
+ */
+static const injectable_t injectables[EVENT_COUNT] = {
+{% for event in events %}
+{% if event.parameters %}
+  {NULL, sizeof({{ event.type }}) - sizeof(EDF_event_t)},
+{% else %}
+  {&{{ event.instance }}, 0U},
+{% endif %}
+{% endfor %}
+};
+
+/**
+ * @brief Frame being received.
+ */
+static input_t input;
+
+/*******************************************************************************
+ * PUBLIC VARIABLES
+ ******************************************************************************/
+
+/*******************************************************************************
+ * PRIVATE FUNCTIONS
+ ******************************************************************************/
+
+/* -----------------------------------------------------------------------------
+ * Private function declarations
+ * -------------------------------------------------------------------------- */
+
+/**
+ * @brief Writes a 16-bit value in little-endian.
+ *
+ * @param[out] buffer Pointer to the destination.
+ * @param[in] value Value.
+ */
+static void writeU16(uint8_t* buffer, uint16_t value);
+
+/**
+ * @brief Sends a frame, waiting while the standard output is busy.
+ *
+ * @param[in,out] frame Pointer to the frame, with free space for its checksum.
+ * @param[in] length Length of the frame, without checksum.
+ */
+static void sendFrame(uint8_t* frame, uint16_t length);
+
+/**
+ * @brief Publishes the event of a received frame.
+ *
+ * @param[in] frame Pointer to the decoded frame.
+ * @param[in] length Length of the frame.
+ */
+static void injectEvent(const uint8_t* frame, uint16_t length);
+
+/**
+ * @brief Receives the standard input, possibly in ISR context.
+ *
+ * @param[in] data Pointer to the received data.
+ * @param[in] length Length of the received data.
+ */
+static void onInput(const uint8_t* data, uint16_t length);
+
+/* -----------------------------------------------------------------------------
+ * Private function definitions
+ * -------------------------------------------------------------------------- */
+
+static void writeU16(uint8_t* buffer, uint16_t value)
+{
+  buffer[0] = (uint8_t)value;
+  buffer[1] = (uint8_t)(value >> 8U);
+}
+
+static void sendFrame(uint8_t* frame, uint16_t length)
+{
+  // Delimited also at the start, so other output cannot corrupt the frame.
+  uint8_t encoded[EMF_COBS_PACKET_DELIMITER_SIZE +
+                  EMF_COBS_ENCODED_SIZE(FRAME_MAX_SIZE)];
+  uint16_t encoded_length;
+
+  writeU16(&frame[length], EMF_crc_16CCITT(frame, length));
+
+  encoded[0] = EMF_COBS_PACKET_DELIMITER;
+  EMF_cobs_encode(frame,
+                  (uint16_t)(length + CHECKSUM_SIZE),
+                  &encoded[EMF_COBS_PACKET_DELIMITER_SIZE],
+                  &encoded_length);
+  encoded_length = (uint16_t)(encoded_length + EMF_COBS_PACKET_DELIMITER_SIZE);
+
+  while (!EBF_stdoutWrite(encoded, encoded_length))
+  {
+    // Wait for free space, so that no trace is lost.
+  }
+}
+
+static void injectEvent(const uint8_t* frame, uint16_t length)
+{
+  uint16_t event_index;
+  uint16_t parameters_length;
+  EDF_event_t* e;
+
+  event_index = (uint16_t)(frame[0] | ((uint16_t)frame[1] << 8U));
+  parameters_length = (uint16_t)(length - sizeof(event_index));
+
+  // The padding at the end of the parameters is not sent.
+  if ((event_index < EVENT_COUNT) &&
+      (parameters_length <= injectables[event_index].parameters_size))
+  {
+    if (injectables[event_index].instance != NULL)
+    {
+      EDF_activeObject_publish(injectables[event_index].instance);
+    }
+    else
+    {
+      e = EDF_event_initMutable(sizeof(EDF_event_t) + injectables[event_index].parameters_size,
+                                EDF_HSM_USER_SIGNAL + (int)event_index);
+      EAF_ASSERT(e != NULL);
+      // The size is bounded by the destination.
+      // NOLINTNEXTLINE(clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling)
+      (void)memcpy(&e[1], &frame[sizeof(event_index)], parameters_length);
+      EDF_activeObject_publish(e);
+    }
+  }
+}
+
+static void onInput(const uint8_t* data, uint16_t length)
+{
+  uint8_t frame[sizeof(input.data)];
+  uint16_t frame_length;
+  uint16_t index;
+
+  for (index = 0U; index < length; ++index)
+  {
+    if (input.length < sizeof(input.data))
+    {
+      input.data[input.length] = data[index];
+      ++input.length;
+    }
+
+    if (data[index] == EMF_COBS_PACKET_DELIMITER)
+    {
+      // Frames that are too long or corrupted are discarded.
+      if (EMF_cobs_decode(input.data, input.length, frame, &frame_length) &&
+          (frame_length >= (sizeof(uint16_t) + CHECKSUM_SIZE)) &&
+          (EMF_crc_16CCITT(frame, (uint16_t)(frame_length - CHECKSUM_SIZE)) ==
+           (uint16_t)(frame[frame_length - 2U] |
+                      ((uint16_t)frame[frame_length - 1U] << 8U))))
+      {
+        injectEvent(frame, (uint16_t)(frame_length - CHECKSUM_SIZE));
+      }
+      input.length = 0U;
+    }
+  }
+
+#if ((EBF_CORE == EBF_CORE_BAREMETAL) && \
+     (EBF_PORT == EBF_PORT_ARM_CORTEX_M_PREEMPTIVE))
+  EDF_ISRExit();
+#endif
+}
+
+/*******************************************************************************
+ * PUBLIC FUNCTIONS
+ ******************************************************************************/
+
+void trace_start(void)
+{
+  uint8_t frame[FRAME_MAX_SIZE];
+{% if has_parameters %}
+  size_t index;
+{% endif %}
+
+  frame[0] = EMF_COBS_PACKET_DELIMITER;
+  if (!EBF_stdoutWrite(frame, EMF_COBS_PACKET_DELIMITER_SIZE))
+  {
+    EAF_ERROR();  // Stdout failed to write.
+  }
+
+  frame[0] = FRAME_START;
+  writeU16(&frame[1], (uint16_t)MODEL_SIGNATURE);
+  writeU16(&frame[3], (uint16_t)(MODEL_SIGNATURE >> 16U));
+  sendFrame(frame, 5U);
+{% if has_parameters %}
+
+  for (index = 0U; index < (sizeof(parameters) / sizeof(parameters[0])); ++index)
+  {
+    frame[0] = FRAME_PARAMETER;
+    frame[1] = parameters[index].kind;
+    writeU16(&frame[2], parameters[index].element_size);
+    writeU16(&frame[4], parameters[index].offset);
+    writeU16(&frame[6], parameters[index].size);
+    sendFrame(frame, 8U);
+  }
+{% endif %}
+}
+
+void trace_ready(void)
+{
+  uint8_t frame[FRAME_MAX_SIZE];
+
+  EBF_setStdinListener(onInput);
+
+  frame[0] = FRAME_READY;
+  sendFrame(frame, 1U);
+}
+
+void trace_state(const EDF_hsm_t* hsm,
+                 uint8_t hsm_index,
+                 uint8_t state_index,
+                 EDF_hsm_stateHandler_t handler,
+                 const EDF_event_t* e)
+{
+  uint8_t frame[FRAME_MAX_SIZE];
+  uint16_t event_index;
+
+  frame[1] = hsm_index;
+  frame[2] = state_index;
+
+  if (e->sig == (EDF_event_signal_t)EDF_HSM_INIT_SIGNAL)
+  {
+    frame[0] = FRAME_STATE;
+    sendFrame(frame, 3U);
+  }
+  // Superstates receive again the events not handled by the active state.
+  else if ((e->sig >= (EDF_event_signal_t)EDF_HSM_USER_SIGNAL) &&
+           (e->sig < (EDF_event_signal_t){{ last_signal }}) &&
+           (EDF_hsm_getCurrentState(hsm) == handler))
+  {
+    event_index = (uint16_t)(e->sig - EDF_HSM_USER_SIGNAL);
+    frame[0] = FRAME_EVENT;
+    writeU16(&frame[3], event_index);
+    // The size is bounded by the destination.
+    // NOLINTNEXTLINE(clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling)
+    (void)memcpy(&frame[5], &e[1], injectables[event_index].parameters_size);
+    sendFrame(frame, (uint16_t)(5U + injectables[event_index].parameters_size));
+  }
+}
+
+#endif  // EDF_MODEL_TRACE

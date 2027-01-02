@@ -32,8 +32,7 @@ import yaml
 # ------------------------------------------------------------------------------
 from sw.ecf.tools.edf_model.model.model_loader import ModelError
 from sw.ecf.tools.edf_model.model.model_loader import load_project
-from sw.ecf.tools.edf_model.model.model_types import ActivityRef
-from sw.ecf.tools.edf_model.model.model_types import FunctionRef
+from sw.ecf.tools.edf_model.model.model_types import Activity
 
 # ==============================================================================
 # CONSTANTS
@@ -55,7 +54,7 @@ INVALID_CASES = {
     "file not found",
   ),
   "wrong_kind": (
-    lambda d: d["project.yaml"].update(hsms=["check.yaml"]),
+    lambda d: d["project.yaml"].update(hsms=["project.yaml"]),
     "expected a document of kind 'hsm'",
   ),
   "unknown_property": (
@@ -65,6 +64,14 @@ INVALID_CASES = {
   "invalid_identifier": (
     lambda d: d["main.yaml"]["states"][0].update(id="Parent"),
     "does not match",
+  ),
+  "ambiguous_identifier": (
+    lambda d: d["main.yaml"]["states"][0].update(id="parent_1"),
+    "does not match",
+  ),
+  "missing_events": (
+    lambda d: d["project.yaml"].pop("events"),
+    "'events' is a required property",
   ),
   "else_without_guard": (
     lambda d: d["main.yaml"]["states"][0]["states"][0].update(
@@ -100,9 +107,15 @@ INVALID_CASES = {
     ),
     "duplicated variable 'count'",
   ),
-  "duplicated_activity": (
-    lambda d: d["main.yaml"]["activities"].append("work.yaml"),
-    "duplicated activity 'work'",
+  "reserved_variable": (
+    lambda d: d["main.yaml"]["variables"][0].update(name="register"),
+    "variable 'register' is a reserved C name",
+  ),
+  "reserved_event_parameter": (
+    lambda d: d["project.yaml"]["events"][0]["parameters"][0].update(
+      name="super"
+    ),
+    "parameter 'super' is a reserved C name",
   ),
   "duplicated_state": (
     lambda d: d["main.yaml"]["states"][0]["states"].append({"id": "first"}),
@@ -136,79 +149,17 @@ INVALID_CASES = {
     ),
     "duplicated transition event 'go' in state 'first'",
   ),
-  "duplicated_activity_node": (
-    lambda d: d["work.yaml"]["final_nodes"].append({"id": "do_work"}),
-    "duplicated node 'do_work'",
-  ),
-  "unknown_activity_node": (
-    lambda d: d["work.yaml"]["action_nodes"][0].update(next="missing"),
-    "unknown node 'missing'",
-  ),
-  "unreachable_activity_node": (
-    lambda d: d["work.yaml"]["final_nodes"].append({"id": "unused"}),
-    "node 'unused' is unreachable",
-  ),
-  "endless_activity_loop": (
-    lambda d: add_endless_loop(d),
-    "node 'spin' cannot reach a final node",
-  ),
-  "missing_final_returns": (
-    lambda d: d["check.yaml"]["final_nodes"][0].pop("returns"),
-    "returns required",
-  ),
-  "unexpected_final_returns": (
-    lambda d: d["work.yaml"]["final_nodes"][0].update(returns=True),
-    "returns not allowed",
-  ),
-  "unknown_activity_reference": (
-    lambda d: d["other.yaml"]["states"][0].update(
-      on_entry=[{"activity": "work"}]
+  "unused_state": (
+    lambda d: d["main.yaml"]["states"].append(
+      {"id": "unused", "transitions": [{"event": "go", "target": "unused"}]}
     ),
-    "unknown activity 'work'",
+    "state 'unused' is never entered",
   ),
-  "action_activity_as_condition": (
-    lambda d: d["main.yaml"]["states"][0]["states"][0]["transitions"][0].update(
-      guard={"activity": "work"}
-    ),
-    "activity 'work' is action and cannot be used as condition",
-  ),
-  "condition_activity_as_action": (
+  "guard_called_as_activity": (
     lambda d: d["main.yaml"]["states"][0]["states"][0].update(
-      on_entry=[{"activity": "check"}]
+      on_exit=["is_ready"]
     ),
-    "activity 'check' is condition and cannot be used as action",
-  ),
-  "function_as_other_role": (
-    lambda d: d["main.yaml"]["states"][0]["states"][0].update(
-      on_exit=[{"function": "is_ready"}]
-    ),
-    "function 'is_ready' is condition and cannot be used as action",
-  ),
-  "unknown_function": (
-    lambda d: d["other.yaml"]["states"][0]["transitions"][0].update(
-      actions=[{"function": "missing"}]
-    ),
-    "unknown function 'missing'",
-  ),
-  "duplicated_function": (
-    lambda d: d["main.yaml"]["functions"].append(
-      {"id": "do_work", "role": "action"}
-    ),
-    "duplicated function 'do_work'",
-  ),
-  "uncalled_function": (
-    lambda d: d["main.yaml"]["functions"].append(
-      {"id": "unused", "role": "action"}
-    ),
-    "function 'unused' is never called",
-  ),
-  "uncalled_activity": (
-    lambda d: add_uncalled_activity(d),
-    "activity 'idle' is never called",
-  ),
-  "recursive_activity_calls": (
-    lambda d: make_work_recursive(d),
-    "recursive activity calls: work -> work",
+    "'is_ready' cannot be called both as a guard and as another activity",
   ),
 }
 
@@ -224,8 +175,8 @@ INVALID_CASES = {
 ##
 # @brief Build the documents of a minimal valid project with two HSMs.
 #
-# The second HSM declares @c is_ready as an action, while the first HSM
-# declares it as a condition, because functions are scoped per HSM.
+# The second HSM calls @c is_ready on a transition, while the first HSM calls it
+# as a guard, because activities are scoped per HSM.
 #
 # @return Document data by file name.
 ##
@@ -245,11 +196,6 @@ def build_documents():
       "priority": 1,
       "queue_length": 2,
       "variables": [{"name": "count", "type": "uint8_t"}],
-      "functions": [
-        {"id": "is_ready", "role": "condition"},
-        {"id": "do_work", "role": "action"},
-      ],
-      "activities": ["check.yaml", "work.yaml"],
       "initial": {"target": "parent"},
       "states": [
         {
@@ -258,13 +204,9 @@ def build_documents():
           "states": [
             {
               "id": "first",
-              "on_entry": [{"activity": "work"}],
+              "on_entry": ["do_work"],
               "transitions": [
-                {
-                  "event": "go",
-                  "guard": {"activity": "check"},
-                  "target": "second",
-                }
+                {"event": "go", "guard": "is_ready", "target": "second"}
               ],
             },
             {"id": "second"},
@@ -277,100 +219,14 @@ def build_documents():
       "id": "other",
       "priority": 2,
       "queue_length": 2,
-      "functions": [{"id": "is_ready", "role": "action"}],
       "initial": {"target": "only"},
       "states": [
         {
           "id": "only",
-          "transitions": [
-            {"event": "go", "actions": [{"function": "is_ready"}]}
-          ],
+          "transitions": [{"event": "go", "activities": ["is_ready"]}],
         }
       ],
     },
-    "check.yaml": {
-      "kind": "activity",
-      "id": "check",
-      "role": "condition",
-      "initial": {"target": "is_ready"},
-      "decision_nodes": [
-        {
-          "id": "is_ready",
-          "condition": {"function": "is_ready"},
-          "if_true": "ready",
-          "if_false": "not_ready",
-        }
-      ],
-      "final_nodes": [
-        {"id": "ready", "returns": True},
-        {"id": "not_ready", "returns": False},
-      ],
-    },
-    "work.yaml": {
-      "kind": "activity",
-      "id": "work",
-      "role": "action",
-      "initial": {"target": "do_work"},
-      "action_nodes": [
-        {
-          "id": "do_work",
-          "action": {"function": "do_work"},
-          "next": "done",
-        }
-      ],
-      "final_nodes": [{"id": "done"}],
-    },
-  }
-
-
-##
-# @brief Make the work activity call itself after its function call.
-#
-# @param[in,out] documents Document data by file name.
-##
-def make_work_recursive(documents):
-  work = documents["work.yaml"]
-  work["action_nodes"][0]["next"] = "again"
-  work["action_nodes"].append(
-    {"id": "again", "action": {"activity": "work"}, "next": "done"}
-  )
-
-
-##
-# @brief Make the work activity start with a decision whose false branch loops
-# forever without reaching a final node.
-#
-# @param[in,out] documents Document data by file name.
-##
-def add_endless_loop(documents):
-  work = documents["work.yaml"]
-  work["initial"]["target"] = "decide"
-  work["decision_nodes"] = [
-    {
-      "id": "decide",
-      "condition": {"function": "is_ready"},
-      "if_true": "do_work",
-      "if_false": "spin",
-    }
-  ]
-  work["action_nodes"].append(
-    {"id": "spin", "action": {"function": "do_work"}, "next": "spin"}
-  )
-
-
-##
-# @brief Add an activity to the main HSM that nothing calls.
-#
-# @param[in,out] documents Document data by file name.
-##
-def add_uncalled_activity(documents):
-  documents["main.yaml"]["activities"].append("idle.yaml")
-  documents["idle.yaml"] = {
-    "kind": "activity",
-    "id": "idle",
-    "role": "action",
-    "initial": {"target": "done"},
-    "final_nodes": [{"id": "done"}],
   }
 
 
@@ -407,18 +263,16 @@ def test_elevator_example():
 
   hsm = project.hsms[0]
   transition = hsm.states[0].states[0].transitions[0]
-  assert transition.guard == FunctionRef("requested_floor_is_current")
+  assert transition.guard == "requested_floor_is_current"
   assert transition.then_branch.target == "doors"
   assert transition.else_branch.target == "servicing"
 
   planning = hsm.states[0].states[1].states[0]
-  assert planning.on_entry[0] == ActivityRef("plan_trip")
+  assert planning.on_entry == ("plan_trip", "publish_trip_ready")
 
   variables = {variable.name: variable for variable in hsm.variables}
   assert variables["doorway_clear"].default_value == "true"
   assert variables["current_floor"].default_value is None
-  assert hsm.get_activity("check_car_clearance").is_condition
-  assert hsm.get_function("is_pickup_phase").is_condition
 
 
 ##
@@ -431,9 +285,27 @@ def test_several_hsms(tmp_path):
 
   main, other = project.hsms
   assert (main.id, other.id) == ("main", "other")
-  assert main.get_function("is_ready").is_condition
-  assert not other.get_function("is_ready").is_condition
-  assert other.activities == ()
+  assert main.get_activities() == (
+    Activity("do_work", False),
+    Activity("is_ready", True),
+  )
+  assert other.get_activities() == (Activity("is_ready", False),)
+
+
+##
+# @brief Verify the signature changes with the elements identified by position.
+#
+# @param[in] tmp_path Temporary directory.
+##
+def test_signature(tmp_path):
+  documents = build_documents()
+  signature = write_and_load(tmp_path, documents).get_signature()
+
+  documents["main.yaml"]["states"][0]["states"][0]["on_entry"] = ["do_other"]
+  assert write_and_load(tmp_path, documents).get_signature() == signature
+
+  documents["main.yaml"]["states"][0]["states"].reverse()
+  assert write_and_load(tmp_path, documents).get_signature() != signature
 
 
 ##
@@ -453,15 +325,23 @@ def test_invalid_project(tmp_path, case_name):
 
 
 ##
-# @brief Verify duplicated YAML keys are rejected.
+# @brief Verify documents that are not valid YAML are rejected.
 #
 # @param[in] tmp_path Temporary directory.
+# @param[in] content Document content.
+# @param[in] message Expected error.
 ##
-def test_duplicated_yaml_key(tmp_path):
+@pytest.mark.parametrize(
+  ("content", "message"),
+  [
+    (b"kind: hsm\nid: main\nid: other\n", "duplicated key 'id'"),
+    (b"kind: hsm\n? [a, b]\n: c\n", "invalid YAML"),
+    (b"kind: hsm # \xff\n", "invalid YAML"),
+  ],
+)
+def test_invalid_yaml(tmp_path, content, message):
   write_documents(tmp_path, build_documents())
-  (tmp_path / "work.yaml").write_text(
-    "kind: activity\nid: work\nid: other\n", encoding="utf-8"
-  )
+  (tmp_path / "main.yaml").write_bytes(content)
 
-  with pytest.raises(ModelError, match="duplicated key 'id'"):
+  with pytest.raises(ModelError, match=message):
     load_project(tmp_path / "project.yaml")

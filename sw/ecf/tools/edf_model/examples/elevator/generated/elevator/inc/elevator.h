@@ -59,7 +59,7 @@ typedef struct
   elevatorTypes_direction_t direction;         //!< direction variable.
   elevatorTypes_servicePhase_t service_phase;  //!< service_phase variable.
   bool doorway_clear;                          //!< doorway_clear variable.
-  bool doors_open;                             //!< doors_open variable.
+  uint8_t door_cycles;                         //!< door_cycles variable.
   bool emergency_active;                       //!< emergency_active variable.
 } elevator_t;
 

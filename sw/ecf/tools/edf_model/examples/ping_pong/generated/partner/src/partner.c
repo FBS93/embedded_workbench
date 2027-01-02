@@ -36,7 +36,8 @@
  * -------------------------------------------------------------------------- */
 #include "partner.h"
 #include "events.h"
-#include "partner_functions.h"
+#include "trace.h"
+#include "partner_activities.h"
 
 /*******************************************************************************
  * PRIVATE MACROS
@@ -111,13 +112,15 @@ static EDF_hsm_stateReturn_t waitingState(partner_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(1U, 0U, waitingState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EVENTS_PING_SIG:
     {
-      partnerFunctions_sendPong(me, e);
+      partnerActivities_sendPong(me, e);
       state = EDF_HSM_RET_TRAN(waitingState);
       break;
     }

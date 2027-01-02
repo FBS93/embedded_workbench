@@ -36,8 +36,8 @@
  * -------------------------------------------------------------------------- */
 #include "player.h"
 #include "events.h"
+#include "trace.h"
 #include "player_activities.h"
-#include "player_functions.h"
 
 /*******************************************************************************
  * PRIVATE MACROS
@@ -139,7 +139,7 @@ static EDF_hsm_stateReturn_t initialTransition(player_t* me,
   EDF_activeObject_subscribe(&me->super, EVENTS_RESET_SIG);
   EDF_activeObject_subscribe(&me->super, EVENTS_PAUSE_SIG);
   EDF_activeObject_subscribe(&me->super, EVENTS_RETRY_SIG);
-  playerFunctions_prepare(me, e);
+  playerActivities_prepare(me, e);
 
   return EDF_HSM_RET_TRAN(playingState);
 }
@@ -153,31 +153,33 @@ static EDF_hsm_stateReturn_t playingState(player_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(0U, 0U, playingState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
     {
-      playerFunctions_startPlaying(me, e);
+      playerActivities_startPlaying(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }
     case EDF_HSM_EXIT_SIGNAL:
     {
-      playerFunctions_stopPlaying(me, e);
+      playerActivities_stopPlaying(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }
     case EDF_HSM_INIT_SIGNAL:
     {
-      playerFunctions_toggleReady(me, e);
+      playerActivities_toggleReady(me, e);
       state = EDF_HSM_RET_TRAN(servingState);
       break;
     }
     case EVENTS_SWAP_SIG:
     {
-      playerFunctions_addPoint(me, e);
+      playerActivities_addPoint(me, e);
       state = EDF_HSM_RET_TRAN(restingState);
       break;
     }
@@ -206,19 +208,21 @@ static EDF_hsm_stateReturn_t servingState(player_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(0U, 1U, servingState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
     {
-      playerFunctions_startServing(me, e);
+      playerActivities_startServing(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }
     case EDF_HSM_EXIT_SIGNAL:
     {
-      playerFunctions_stopServing(me, e);
+      playerActivities_stopServing(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }
@@ -234,7 +238,7 @@ static EDF_hsm_stateReturn_t servingState(player_t* me, const EDF_event_t* e)
     }
     case EVENTS_PAUSE_SIG:
     {
-      if (playerFunctions_isReady(me, e))
+      if (playerActivities_isReady(me, e))
       {
         state = EDF_HSM_RET_TRAN(rallyingState);
       }
@@ -264,19 +268,21 @@ static EDF_hsm_stateReturn_t rallyingState(player_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(0U, 2U, rallyingState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
     {
-      playerFunctions_startRallying(me, e);
+      playerActivities_startRallying(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }
     case EDF_HSM_EXIT_SIGNAL:
     {
-      playerFunctions_stopRallying(me, e);
+      playerActivities_stopRallying(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }
@@ -287,7 +293,7 @@ static EDF_hsm_stateReturn_t rallyingState(player_t* me, const EDF_event_t* e)
     }
     case EVENTS_PONG_SIG:
     {
-      playerFunctions_addPoint(me, e);
+      playerActivities_addPoint(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }
@@ -299,7 +305,7 @@ static EDF_hsm_stateReturn_t rallyingState(player_t* me, const EDF_event_t* e)
       }
       else
       {
-        playerFunctions_toggleReady(me, e);
+        playerActivities_toggleReady(me, e);
         state = EDF_HSM_RET_TRAN(rallyingState);
       }
       break;
@@ -324,19 +330,21 @@ static EDF_hsm_stateReturn_t restingState(player_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(0U, 3U, restingState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
     {
-      playerFunctions_startResting(me, e);
+      playerActivities_startResting(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }
     case EDF_HSM_EXIT_SIGNAL:
     {
-      playerFunctions_stopResting(me, e);
+      playerActivities_stopResting(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }
@@ -352,7 +360,7 @@ static EDF_hsm_stateReturn_t restingState(player_t* me, const EDF_event_t* e)
     }
     case EVENTS_SWAP_SIG:
     {
-      playerFunctions_sendPing(me, e);
+      playerActivities_sendPing(me, e);
       state = EDF_HSM_RET_TRAN(rallyingState);
       break;
     }
@@ -376,13 +384,15 @@ static EDF_hsm_stateReturn_t stretchingState(player_t* me, const EDF_event_t* e)
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
 
+  TRACE_STATE(0U, 4U, stretchingState);
+
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)
   switch (e->sig)
   {
     case EDF_HSM_ENTRY_SIGNAL:
     {
-      playerFunctions_startStretching(me, e);
+      playerActivities_startStretching(me, e);
       state = EDF_HSM_RET_HANDLED();
       break;
     }

@@ -40,16 +40,9 @@ from referencing import Resource
 # ------------------------------------------------------------------------------
 # Project-specific imports
 # ------------------------------------------------------------------------------
-from sw.ecf.tools.edf_model.model.model_types import ActionNode
-from sw.ecf.tools.edf_model.model.model_types import Activity
-from sw.ecf.tools.edf_model.model.model_types import ActivityRef
 from sw.ecf.tools.edf_model.model.model_types import Branch
-from sw.ecf.tools.edf_model.model.model_types import DecisionNode
 from sw.ecf.tools.edf_model.model.model_types import Event
 from sw.ecf.tools.edf_model.model.model_types import EventParameter
-from sw.ecf.tools.edf_model.model.model_types import FinalNode
-from sw.ecf.tools.edf_model.model.model_types import Function
-from sw.ecf.tools.edf_model.model.model_types import FunctionRef
 from sw.ecf.tools.edf_model.model.model_types import Hsm
 from sw.ecf.tools.edf_model.model.model_types import InitialTransition
 from sw.ecf.tools.edf_model.model.model_types import Project
@@ -73,7 +66,19 @@ SCHEMA_FILES = (
   "common.schema.json",
   "project.schema.json",
   "hsm.schema.json",
-  "activity.schema.json",
+)
+
+##
+# @brief Names that cannot be used as members of the generated C structs: the C
+# keywords, the boolean macros and the base member.
+##
+RESERVED_MEMBER_NAMES = frozenset(
+  """
+  asm auto bool break case char const continue default do double else enum
+  extern false float for goto if inline int long register restrict return short
+  signed sizeof static struct super switch true typedef typeof union unsigned
+  void volatile while
+  """.split()
 )
 
 # ==============================================================================
@@ -102,14 +107,14 @@ class UniqueKeyLoader(yaml.SafeLoader):
   # @return Constructed mapping.
   ##
   def construct_mapping(self, node, deep=False):
-    keys = set()
+    keys = []
     for key_node, _ in node.value:
       key = self.construct_object(key_node, deep=deep)
       if key in keys:
         raise yaml.constructor.ConstructorError(
           None, None, f"duplicated key '{key}'", key_node.start_mark
         )
-      keys.add(key)
+      keys.append(key)
     return super().construct_mapping(node, deep=deep)
 
 
@@ -136,11 +141,11 @@ def load_project(project_path):
         for parameter in item.get("parameters", [])
       ),
     )
-    for item in data.get("events", [])
+    for item in data["events"]
   )
   validate_unique((event.id for event in events), "event", project_path)
   for event in events:
-    validate_unique(
+    validate_members(
       (parameter.name for parameter in event.parameters),
       "parameter",
       project_path,
@@ -181,7 +186,7 @@ def load_project(project_path):
 
 
 ##
-# @brief Load and validate an HSM and its activities.
+# @brief Load and validate an HSM.
 #
 # @param[in] path HSM file path.
 # @param[in] events Project event catalog.
@@ -203,68 +208,16 @@ def load_hsm(path, events):
       )
       for item in data.get("variables", [])
     ),
-    functions=tuple(
-      Function(id=item["id"], is_condition=item["role"] == "condition")
-      for item in data.get("functions", [])
-    ),
-    activities=tuple(
-      load_activity(path.parent / relative_path)
-      for relative_path in data.get("activities", [])
-    ),
     initial=build_initial(data["initial"]),
     states=tuple(build_state(item) for item in data["states"]),
   )
 
-  validate_unique(
+  validate_members(
     (variable.name for variable in hsm.variables), "variable", path
-  )
-  validate_unique((function.id for function in hsm.functions), "function", path)
-  validate_unique(
-    (activity.id for activity in hsm.activities), "activity", path
   )
   validate_states(hsm, {event.id for event in events})
   validate_calls(hsm)
-  validate_activity_calls(hsm)
   return hsm
-
-
-##
-# @brief Load and validate an activity.
-#
-# @param[in] path Activity file path.
-# @return Validated activity.
-##
-def load_activity(path):
-  data = read_document(path, "activity")
-  activity = Activity(
-    id=data["id"],
-    path=path,
-    is_condition=data["role"] == "condition",
-    initial=data["initial"]["target"],
-    action_nodes=tuple(
-      ActionNode(
-        id=item["id"],
-        action=build_call(item["action"]),
-        next=item["next"],
-      )
-      for item in data.get("action_nodes", [])
-    ),
-    decision_nodes=tuple(
-      DecisionNode(
-        id=item["id"],
-        condition=build_call(item["condition"]),
-        if_true=item["if_true"],
-        if_false=item["if_false"],
-      )
-      for item in data.get("decision_nodes", [])
-    ),
-    final_nodes=tuple(
-      FinalNode(id=item["id"], returns=item.get("returns"))
-      for item in data["final_nodes"]
-    ),
-  )
-  validate_activity(activity)
-  return activity
 
 
 ##
@@ -280,7 +233,7 @@ def read_document(path, kind):
 
   try:
     data = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
-  except yaml.YAMLError as error:
+  except (yaml.YAMLError, UnicodeDecodeError) as error:
     raise ModelError(f"{path}: invalid YAML: {error}") from error
 
   if not isinstance(data, dict) or data.get("kind") != kind:
@@ -316,28 +269,6 @@ def get_validator(kind):
 
 
 ##
-# @brief Build the reference of a called function or activity.
-#
-# @param[in] data Call data.
-# @return Function or activity reference.
-##
-def build_call(data):
-  if "function" in data:
-    return FunctionRef(id=data["function"])
-  return ActivityRef(id=data["activity"])
-
-
-##
-# @brief Build a sequence of call references.
-#
-# @param[in] data Call data list, or @c None.
-# @return Tuple of function or activity references.
-##
-def build_calls(data):
-  return tuple(build_call(item) for item in data or [])
-
-
-##
 # @brief Convert a default value to target language text.
 #
 # @param[in] value YAML scalar value, or @c None.
@@ -361,7 +292,7 @@ def build_default_value(value):
 def build_initial(data):
   return InitialTransition(
     target=data["target"],
-    actions=build_calls(data.get("actions")),
+    activities=tuple(data.get("activities", [])),
   )
 
 
@@ -374,7 +305,7 @@ def build_initial(data):
 def build_branch(data):
   return Branch(
     target=data.get("target"),
-    actions=build_calls(data.get("actions")),
+    activities=tuple(data.get("activities", [])),
   )
 
 
@@ -387,13 +318,13 @@ def build_branch(data):
 def build_state(data):
   return State(
     id=data["id"],
-    on_entry=build_calls(data.get("on_entry")),
-    on_exit=build_calls(data.get("on_exit")),
+    on_entry=tuple(data.get("on_entry", [])),
+    on_exit=tuple(data.get("on_exit", [])),
     initial=build_initial(data["initial"]) if "initial" in data else None,
     transitions=tuple(
       Transition(
         event=item["event"],
-        guard=build_call(item["guard"]) if "guard" in item else None,
+        guard=item.get("guard"),
         then_branch=build_branch(item),
         else_branch=build_branch(item["else"]) if "else" in item else None,
       )
@@ -419,6 +350,23 @@ def validate_unique(identifiers, description, path, scope=None):
       raise ModelError(
         f"{path}: duplicated {description} '{identifier}'{suffix}"
       )
+
+
+##
+# @brief Fail if the names of the members of a generated C struct are not valid.
+#
+# @param[in] names Member names.
+# @param[in] description Member description used in the error message.
+# @param[in] path Document file path.
+# @param[in] scope Owner of the members used in the error message, or @c None
+# for the document.
+##
+def validate_members(names, description, path, scope=None):
+  names = list(names)
+  validate_unique(names, description, path, scope)
+  for name in names:
+    if name in RESERVED_MEMBER_NAMES:
+      raise ModelError(f"{path}: {description} '{name}' is a reserved C name")
 
 
 ##
@@ -479,171 +427,52 @@ def validate_states(hsm, event_ids):
           transition.else_branch.target, parents, path, f"{location} else"
         )
 
+  entered = get_entered_states(hsm)
+  for state, _ in hsm.iter_states():
+    if state.id not in entered:
+      raise ModelError(f"{path}: state '{state.id}' is never entered")
+
 
 ##
-# @brief Validate the flow of an activity.
+# @brief Get the states entered from the initial state of an HSM.
 #
-# @param[in] activity Activity.
+# @param[in] hsm HSM whose transitions have valid targets.
+# @return Identifiers of the states that can be active.
 ##
-def validate_activity(activity):
-  path = activity.path
-  validate_unique((node.id for node in activity.get_nodes()), "node", path)
-
-  # Next nodes of each node. Final nodes have none.
-  edges = {node.id: (node.next,) for node in activity.action_nodes}
-  edges.update(
-    (node.id, (node.if_true, node.if_false)) for node in activity.decision_nodes
-  )
-  edges.update((node.id, ()) for node in activity.final_nodes)
-
-  # Every flow, including the initial one, goes to an existing node.
-  for node_id, targets in [("initial", (activity.initial,)), *edges.items()]:
-    for target in targets:
-      if target not in edges:
-        raise ModelError(f"{path}: node '{node_id}': unknown node '{target}'")
-
-  # Every node is reached from the initial node.
-  reached = get_reached_nodes(edges, [activity.initial])
-  for node_id in edges:
-    if node_id not in reached:
-      raise ModelError(f"{path}: node '{node_id}' is unreachable")
-
-  # Every node reaches a final node, so the activity cannot loop forever.
-  previous = {node_id: [] for node_id in edges}
-  for node_id, targets in edges.items():
-    for target in targets:
-      previous[target].append(node_id)
-  ending = get_reached_nodes(
-    previous, [node.id for node in activity.final_nodes]
-  )
-  for node_id in edges:
-    if node_id not in ending:
-      raise ModelError(f"{path}: node '{node_id}' cannot reach a final node")
-
-  # Only condition activities return a value.
-  for final in activity.final_nodes:
-    if activity.is_condition and final.returns is None:
-      raise ModelError(
-        f"{path}: final '{final.id}': returns required because the activity is "
-        "a condition"
-      )
-    if not activity.is_condition and final.returns is not None:
-      raise ModelError(
-        f"{path}: final '{final.id}': returns not allowed because the activity "
-        "is an action"
-      )
-
-
-##
-# @brief Get the nodes reached from some start nodes.
-#
-# @param[in] edges Nodes linked from each node identifier.
-# @param[in] start Start node identifiers.
-# @return Identifiers of the reached nodes, including the start nodes.
-##
-def get_reached_nodes(edges, start):
-  reached = set()
-  pending = list(start)
+def get_entered_states(hsm):
+  states = {state.id: state for state, _ in hsm.iter_states()}
+  parents = hsm.get_state_parents()
+  entered = set()
+  pending = [hsm.initial.target]
   while pending:
-    node_id = pending.pop()
-    if node_id not in reached:
-      reached.add(node_id)
-      pending.extend(edges[node_id])
-  return reached
+    state_id = pending.pop()
+    if state_id is None or state_id in entered:
+      continue
+    entered.add(state_id)
+    # Entering a state enters its ancestors, whose transitions are also taken.
+    pending.append(parents[state_id])
+    state = states[state_id]
+    if state.initial is not None:
+      pending.append(state.initial.target)
+    for transition in state.transitions:
+      pending.append(transition.then_branch.target)
+      if transition.else_branch is not None:
+        pending.append(transition.else_branch.target)
+  return entered
 
 
 ##
-# @brief Return the role name of a callable.
+# @brief Validate the calls of an HSM to its activities.
 #
-# @param[in] is_condition Whether the callable is a condition.
-# @return Role name.
-##
-def get_role_name(is_condition):
-  return "condition" if is_condition else "action"
-
-
-##
-# @brief Validate the calls of an HSM against the declared functions and
-# activities.
-#
-# Every call references a declared function or activity whose role matches
-# the calling element: guards and decisions call conditions, the remaining
-# elements call actions. Every declared function and activity is called.
+# A guard returns a value, so it cannot also be called as another activity.
 #
 # @param[in] hsm HSM.
 ##
 def validate_calls(hsm):
-  called_functions = set()
-  called_activities = set()
-  for path, call, is_condition, location in hsm.iter_callables():
-    if isinstance(call, FunctionRef):
-      kind = "function"
-      declared = hsm.get_function(call.id)
-      called_functions.add(call.id)
-    else:
-      kind = "activity"
-      declared = hsm.get_activity(call.id)
-      called_activities.add(call.id)
-
-    if declared is None:
-      raise ModelError(f"{path}: {location}: unknown {kind} '{call.id}'")
-    if declared.is_condition != is_condition:
+  activities = {}
+  for activity, location in hsm.iter_calls():
+    if activities.setdefault(activity.id, activity) != activity:
       raise ModelError(
-        f"{path}: {location}: {kind} '{call.id}' is "
-        f"{get_role_name(declared.is_condition)} and cannot be used as "
-        f"{get_role_name(is_condition)}"
+        f"{hsm.path}: {location}: activity '{activity.id}' cannot be called "
+        "both as a guard and as another activity"
       )
-
-  for function in hsm.functions:
-    if function.id not in called_functions:
-      raise ModelError(f"{hsm.path}: function '{function.id}' is never called")
-  for activity in hsm.activities:
-    if activity.id not in called_activities:
-      raise ModelError(
-        f"{activity.path}: activity '{activity.id}' is never called"
-      )
-
-
-##
-# @brief Validate that the activities of an HSM do not call each other
-# recursively.
-#
-# @param[in] hsm HSM.
-##
-def validate_activity_calls(hsm):
-  calls = {
-    activity.id: [
-      call.id
-      for call, _, _ in activity.iter_callables()
-      if isinstance(call, ActivityRef)
-    ]
-    for activity in hsm.activities
-  }
-  finished = set()
-  for activity_id in calls:
-    validate_activity_call_path(hsm, calls, finished, activity_id, [])
-
-
-##
-# @brief Fail if an activity, or any activity it calls, closes a call cycle.
-#
-# @param[in] hsm HSM.
-# @param[in] calls Activities called by each activity identifier.
-# @param[in,out] finished Activities already validated, updated with the
-# validated ones.
-# @param[in] activity_id Activity to validate.
-# @param[in] call_path Activities calling it, outermost first.
-##
-def validate_activity_call_path(hsm, calls, finished, activity_id, call_path):
-  if activity_id in call_path:
-    cycle = " -> ".join([*call_path, activity_id])
-    raise ModelError(
-      f"{hsm.get_activity(activity_id).path}: recursive activity calls: {cycle}"
-    )
-  # Finished activities are already known not to close a cycle.
-  if activity_id not in finished:
-    for called_id in calls[activity_id]:
-      validate_activity_call_path(
-        hsm, calls, finished, called_id, [*call_path, activity_id]
-      )
-    finished.add(activity_id)

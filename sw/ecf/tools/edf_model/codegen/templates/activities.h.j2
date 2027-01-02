@@ -40,15 +40,18 @@
 {% for activity in activities %}
 
 /**
- * @brief Runs the {{ activity.id }} activity to completion.
+ * @brief Activity {{ activity.id }}{{ ", called as a guard" if activity.is_guard }}.
+ *
+ * Implemented by the user.
  *
  * @param[in,out] me Pointer to the active object instance.
- * @param[in] e Pointer to the event being handled, or NULL.
-{% if activity.is_condition %}
- * @return Value of the reached final node.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+{% if activity.is_guard %}
+ * @return Guard result.
 {% endif %}
  */
-{{ activity.return_type }} {{ activity.function }}({{ type }}* me, const EDF_event_t* e);
+{{ "bool" if activity.is_guard else "void" }} {{ activity.name }}({{ type }}* me, const EDF_event_t* e);
 {% endfor %}
 
 #endif /* {{ guard }} */

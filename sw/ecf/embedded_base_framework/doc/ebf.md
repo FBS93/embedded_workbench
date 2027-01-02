@@ -6,6 +6,8 @@ EBF is a lightweight, multi-platform base framework designed to run on both embe
 - Extensible stdin/stdout interfaces using weak functions.
 - Utility functions with hardware-accelerated implementation depending on the selected platform.
 
+On host, the default stdin/stdout implementation uses the ones of the process. On target, the default implementation ignores stdin and rejects any stdout data, so it shall be overridden to use them.
+
 When implementing stdin/stdout interfaces by overriding EBF weak functions, be aware that the resulting I/O behavior is implementation-dependent and may be blocking. Serializing a byte stream without adequate buffering or flow control can cause libraries using stdout to block until all bytes are transmitted. Avoiding TX blocking requires a properly sized transmit buffer and asynchronous transmission. Likewise, RX handling must be designed according to the use case to prevent data loss.
 
 Stdin/stdout can be used from multiple contexts with different priorities (i.e. they act as shared resources). Therefore, all its implementations shall be protected using `EBF_CRITICAL_SECTION_ENTRY()` and `EBF_CRITICAL_SECTION_EXIT()`.

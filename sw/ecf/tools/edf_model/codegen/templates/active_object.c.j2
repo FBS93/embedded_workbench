@@ -22,11 +22,9 @@
  * -------------------------------------------------------------------------- */
 #include "{{ module }}.h"
 #include "{{ events_module }}.h"
-{% if states_use_activities %}
+#include "{{ trace_module }}.h"
+{% if activities_module %}
 #include "{{ activities_module }}.h"
-{% endif %}
-{% if states_use_functions %}
-#include "{{ functions_module }}.h"
 {% endif %}
 
 /*******************************************************************************
@@ -85,7 +83,7 @@ static EDF_hsm_stateReturn_t {{ state.handler }}({{ type }}* me, const EDF_event
 static EDF_hsm_stateReturn_t {{ initial_handler }}({{ type }}* me, const EDF_event_t* e)
 {
   EAF_ASSERT(me != NULL);
-{% if not initial.actions %}
+{% if not initial.activities %}
 
   EMF_UTILS_UNUSED_PARAM(e);
 {% endif %}
@@ -93,7 +91,7 @@ static EDF_hsm_stateReturn_t {{ initial_handler }}({{ type }}* me, const EDF_eve
 {% for signal in subscriptions %}
   EDF_activeObject_subscribe(&me->super, {{ signal }});
 {% endfor %}
-{% for call in initial.actions %}
+{% for call in initial.activities %}
   {{ call }};
 {% endfor %}
 
@@ -109,6 +107,8 @@ static EDF_hsm_stateReturn_t {{ state.handler }}({{ type }}* me, const EDF_event
   EAF_ASSERT_IN_BLOCK(me != NULL);
   EAF_ASSERT_IN_BLOCK(e != NULL);
   EAF_ASSERT_BLOCK_END();
+
+  TRACE_STATE({{ hsm_index }}U, {{ loop.index0 }}U, {{ state.handler }});
 
   // One case per model signal, also when their code is the same.
   // NOLINTBEGIN(bugprone-branch-clone)

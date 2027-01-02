@@ -1,21 +1,21 @@
 # EDF Model overview
 
-EDF Model describes [EDF](../../../event_driven_framework/doc/edf.md) active object behavior as text models (HSMs and activities in YAML) that can be executed, visualized and turned into EDF C code.
+EDF Model describes the behavior of [EDF](../../../event_driven_framework/doc/edf.md) active objects as HSMs written in YAML. It generates their C code and shows the generated program running, on host or on target, while events are injected into it.
 
-The tool is organized in layers, each one depending only on the layers below it:
+The tool is organized in layers:
 
 | Layer | Responsibility |
 |---|---|
 | [Model](../model/doc/model.md) | YAML authoring format, validation and immutable model types. |
 | [Codegen](../codegen/doc/codegen.md) | Generate EDF C code from a model. |
-| [Runtime](../runtime/doc/runtime.md) | Execute the generated C code under gdb, exposing it through a model-level Python API used by the viewer and by automated tests of the model. |
-| [Viewer](../viewer/doc/viewer.md) | Visualize and debug model execution in the browser. |
+| [Link](../link/doc/link.md) | Follow a running program and inject events into it from Python, used by the viewer and by automated tests of the model. |
+| [Viewer](../viewer/doc/viewer.md) | Show the running program and inject events into it from the browser. |
 
 The [examples](../examples/) folder contains example projects, each one with generated code and user code:
 
 | Example | Content |
 |---|---|
-| [elevator](../examples/elevator/project.yaml) | One active object with composite states, guards and nested activities. |
+| [elevator](../examples/elevator/project.yaml) | One active object with composite states and guards. |
 | [ping_pong](../examples/ping_pong/project.yaml) | Two active objects exchanging events, with every transition kind. |
 
 Pending work and possible extensions are tracked in [todo.md](todo.md).
@@ -26,16 +26,30 @@ The [generated code](../codegen/doc/codegen.md#generated-files) is versioned wit
 
 - Generate the code again after each model change.
 - Build the generated code following its [build dependencies](../codegen/doc/codegen.md#build-dependencies), together with the user code below.
-- Link the executable that validates the model without removing unused code, such as with `-Wl,--no-gc-sections`, so that the [runtime](../runtime/doc/runtime.md) can send every event.
-- Implement the user functions declared in `<hsm>_functions.h`. Functions that access the hardware are implemented in their own source files, so that each platform builds its own implementation, as [functions that access the hardware contain no logic](../model/doc/model.md#callables-and-roles).
+- Implement the activities declared in `<hsm>_activities.h`.
 - Provide the user headers declared in the model `includes`, such as the types of the variables.
 - Optionally, implement the callbacks needed by the application, which otherwise keep their default empty implementation: EDF callbacks, such as `EDF_onStartup()` to enable the event sources following the [EDF startup contract](../../../event_driven_framework/doc/edf.md#startup-contract-for-event-sources), and the startup hook of the platform package, such as `System_Init()` in the [STM32F103C8Tx startup](../../../platform/stm32f103c8tx/startup/startup.S).
+
+## Traces
+
+The generated code can send traces of the events received by each HSM and receive injected events. To follow a program with the [link](../link/doc/link.md) or the [viewer](../viewer/doc/viewer.md), the user shall:
+
+- Build all the generated code with `EDF_MODEL_TRACE` defined. Without it, the traces generate no code.
+- On target, link an implementation of the [EBF](../../../embedded_base_framework/doc/ebf.md) standard input and output, such as the [STM32F103C8Tx stdio](../../../platform/stm32f103c8tx/stdio/).
+- Not register another standard input listener with `EBF_setStdinListener()`, as EBF supports only one.
+- Size the event queues and the event pool for the injected events, as EDF asserts when they are full.
+
+Application logs written to the standard output can stay enabled: they are separated from the traces and shown as program output.
+
+Each trace waits until the standard output accepts it, which adds time to every event handled. A program without a standard output implementation asserts at its start.
 
 # Glossary
 
 | Term | Definition |
 |---|---|
-| Model | Tree of YAML documents describing the behavior of [EDF](../../../event_driven_framework/doc/edf.md) active objects. See [model.md](../model/doc/model.md). |
+| Model | YAML documents describing the HSMs of [EDF](../../../event_driven_framework/doc/edf.md) active objects. See [model.md](../model/doc/model.md). |
+| Program | Executable built from the generated code and the user code, running on host or on target. |
+| Trace | Data sent by the program when an HSM receives an event or enters a state. |
 
 # Usage example
 
@@ -53,10 +67,10 @@ python3 -m sw.ecf.tools.edf_model.codegen.codegen -i sw/ecf/tools/edf_model/exam
 cmake --build <build> --target edf_model_elevator_executable
 ```
 
-3. Execute and debug the model in the browser:
+3. Run it on host and open the printed URL in the browser:
 
 ```bash
 python3 -m sw.ecf.tools.edf_model.viewer.server -i sw/ecf/tools/edf_model/examples/elevator/project.yaml -e <executable_path>
 ```
 
-`<executable_path>` is the path of `edf_model_elevator_executable`. To build an application from a model, see [Application integration](#application-integration).
+`<executable_path>` is the path of `edf_model_elevator_executable`. To follow a program on target, see the [viewer usage example](../viewer/doc/viewer.md#usage-example).

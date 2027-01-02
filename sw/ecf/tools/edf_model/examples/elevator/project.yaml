@@ -2,6 +2,7 @@
 kind: project
 id: elevator_system
 includes:
+  - stdbool.h
   - stdint.h
 output: generated
 event_pool_size: 2
@@ -14,6 +15,10 @@ events:
     parameters:
       - name: floor
         type: uint8_t
+  - id: doorway_changed
+    parameters:
+      - name: clear
+        type: bool
   - id: trip_ready
   - id: arrived
   - id: doors_ready

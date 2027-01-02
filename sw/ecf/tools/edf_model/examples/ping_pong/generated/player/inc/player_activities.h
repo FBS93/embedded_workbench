@@ -53,12 +53,170 @@
  ******************************************************************************/
 
 /**
- * @brief Runs the check_score activity to completion.
+ * @brief Activity prepare.
+ *
+ * Implemented by the user.
  *
  * @param[in,out] me Pointer to the active object instance.
- * @param[in] e Pointer to the event being handled, or NULL.
- * @return Value of the reached final node.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_prepare(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity start_playing.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_startPlaying(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity stop_playing.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_stopPlaying(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity toggle_ready.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_toggleReady(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity add_point.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_addPoint(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity start_serving.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_startServing(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity stop_serving.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_stopServing(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity is_ready, called as a guard.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ * @return Guard result.
+ */
+bool playerActivities_isReady(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity start_rallying.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_startRallying(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity stop_rallying.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_stopRallying(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity check_score, called as a guard.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ * @return Guard result.
  */
 bool playerActivities_checkScore(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity start_resting.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_startResting(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity stop_resting.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_stopResting(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity send_ping.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_sendPing(player_t* me, const EDF_event_t* e);
+
+/**
+ * @brief Activity start_stretching.
+ *
+ * Implemented by the user.
+ *
+ * @param[in,out] me Pointer to the active object instance.
+ * @param[in] e Pointer to the event being handled. NULL when called from the
+ * top-level initial transition.
+ */
+void playerActivities_startStretching(player_t* me, const EDF_event_t* e);
 
 #endif /* PLAYER_ACTIVITIES_H */

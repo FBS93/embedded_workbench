@@ -361,6 +361,9 @@ static void EDF_hsm_executeTransition(EDF_hsm_t* me,
       (void)DISPATCH_RESERVED_EVENT(me->temp_state, EDF_HSM_EMPTY_SIGNAL);
     }
 
+    // The entry path shall reach the source state within the maximum depth.
+    EAF_ASSERT(me->temp_state == aux_state);
+
     // Execute entry actions.
     while (e_idx >= 0)
     {
@@ -433,6 +436,9 @@ void EDF_hsm_start(EDF_hsm_t* me, const EDF_event_t* e)
     e_idx++;
   }
 
+  // The entry path shall reach the top state within the maximum depth.
+  EAF_ASSERT(me->temp_state == ((EDF_hsm_stateHandler_t)(&EDF_hsm_top)));
+
   // Entry to initial transition target state.
   e_idx--;     // -1: exclude top state.
   x_idx = -1;  // Do not execute any exit action.
@@ -483,6 +489,10 @@ void EDF_hsm_dispatch(EDF_hsm_t* me, const EDF_event_t* e)
       break;  // Stop hierarchical propagation of the event.
     }
   }
+
+  // The event shall be handled or reach the top state within the maximum depth.
+  EAF_ASSERT((state_ret != RET_SUPER) ||
+             (me->temp_state == ((EDF_hsm_stateHandler_t)(&EDF_hsm_top))));
 
   // Transition taken?
   if (state_ret == RET_TRANSITION)

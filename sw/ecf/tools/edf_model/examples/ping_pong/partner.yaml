@@ -8,9 +8,6 @@ includes:
 variables:
   - name: pings
     type: uint8_t
-functions:
-  - id: send_pong
-    role: action
 initial:
   target: waiting
 states:
@@ -18,5 +15,5 @@ states:
     transitions:
       - event: ping
         target: waiting
-        actions:
-          - function: send_pong
+        activities:
+          - send_pong

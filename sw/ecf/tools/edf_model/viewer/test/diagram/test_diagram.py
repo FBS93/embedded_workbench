@@ -29,7 +29,7 @@ from pathlib import Path
 # Project-specific imports
 # ------------------------------------------------------------------------------
 from sw.ecf.tools.edf_model.model.model_loader import load_project
-from sw.ecf.tools.edf_model.viewer.diagram import build_diagrams
+from sw.ecf.tools.edf_model.viewer.diagram import build_diagram
 from sw.ecf.tools.edf_model.viewer.svg import assign_lanes
 from sw.ecf.tools.edf_model.viewer.svg import render_svg
 
@@ -54,25 +54,28 @@ ELEVATOR_PROJECT_PATH = (
 
 
 ##
-# @brief Get the diagrams of the elevator example by identifier.
+# @brief Build the diagram of the elevator example.
 #
-# @return Diagrams by identifier.
+# @return Diagram rows.
 ##
-def get_elevator_diagrams():
-  project = load_project(ELEVATOR_PROJECT_PATH)
-  return {diagram.id: diagram for diagram in build_diagrams(project)}
+def build_elevator_diagram():
+  return build_diagram(load_project(ELEVATOR_PROJECT_PATH).hsms[0])
 
 
 ##
-# @brief Verify the HSM rows follow the model structure.
+# @brief Verify the rows follow the model structure.
 ##
-def test_hsm_rows():
-  diagram = get_elevator_diagrams()["elevator"]
-  rows = {row.id: row for row in diagram.rows}
+def test_rows():
+  diagram = build_elevator_diagram()
+  rows = {row.id: row for row in diagram}
 
-  assert diagram.rows[0].id == "elevator/initial"
+  assert diagram[0].id == "elevator/initial"
+  assert diagram[0].target == "elevator/state/operational"
   assert rows["elevator/state/idle"].depth == 1
   assert rows["elevator/state/idle"].has_rail
+  assert rows["elevator/state/planning/entry"].get_text() == (
+    "entry / plan_trip, publish_trip_ready"
+  )
   assert rows["elevator/state/idle/on/request_elevator"].shape == "choice"
 
   then_row = rows["elevator/state/idle/on/request_elevator/then"]
@@ -81,37 +84,8 @@ def test_hsm_rows():
   )
   assert then_row.target == "elevator/state/doors"
 
-  internal = rows[
-    "elevator/state/awaiting_destination/on/select_destination/then"
-  ]
+  internal = rows["elevator/state/operational/on/doorway_changed"]
   assert internal.is_internal and internal.target is None
-
-  assert diagram.targets["elevator/state/planning/entry/call/0"] == (
-    "elevator: planning entry · plan_trip"
-  )
-
-
-##
-# @brief Verify the activity rows and the fall-through to the following row.
-##
-def test_activity_rows():
-  diagram = get_elevator_diagrams()["elevator/operate_doors"]
-  rows = {row.id: row for row in diagram.rows}
-  prefix = "elevator/operate_doors/node"
-
-  assert [row.id for row in diagram.rows if row.depth == 0] == [
-    "elevator/operate_doors/initial",
-    f"{prefix}/doorway_is_clear",
-    f"{prefix}/open_doors",
-    f"{prefix}/doors_blocked",
-    f"{prefix}/close_doors",
-    f"{prefix}/doors_closed",
-  ]
-
-  # open_doors skips doors_blocked, so its link is drawn, while close_doors
-  # flows to the following row.
-  assert rows[f"{prefix}/open_doors/next"].target == f"{prefix}/close_doors"
-  assert rows[f"{prefix}/close_doors/next"].target is None
 
 
 ##
@@ -124,19 +98,17 @@ def test_assign_lanes():
 
 
 ##
-# @brief Verify the SVG documents are valid, deterministic and hold every
-# row and breakpoint target identifier once.
+# @brief Verify the SVG document is valid, deterministic and holds every row
+# identifier once.
 ##
 def test_svg():
-  for diagram in get_elevator_diagrams().values():
-    text = render_svg(diagram)
-    assert text == render_svg(diagram)
+  diagram = build_elevator_diagram()
+  text = render_svg(diagram)
+  assert text == render_svg(diagram)
 
-    ids = [
-      node.get("id")
-      for node in ElementTree.fromstring(text).iter()
-      if node.get("id") is not None
-    ]
-    assert len(ids) == len(set(ids))
-    assert {row.id for row in diagram.rows} <= set(ids)
-    assert set(diagram.targets) <= set(ids)
+  ids = [
+    node.get("id")
+    for node in ElementTree.fromstring(text).iter()
+    if node.get("id") is not None
+  ]
+  assert ids == [row.id for row in diagram]

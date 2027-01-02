@@ -3,9 +3,9 @@
 # ==============================================================================
 # @brief EDF C code generator for EDF Model projects.
 #
-# Generates, from a validated project, the event module of the project, the
-# active object, activities and user function modules of each HSM and the
-# main module. Generated files are formatted with the workspace
+# Generates, from a validated project, the event and trace modules of the
+# project, the active object and activities modules of each HSM and the main
+# module. Generated files are formatted with the workspace
 # clang-format configuration.
 #
 # Usage:
@@ -54,10 +54,6 @@ import jinja2
 from sw.ecf.tools.edf_model.codegen import naming
 from sw.ecf.tools.edf_model.model.model_loader import ModelError
 from sw.ecf.tools.edf_model.model.model_loader import load_project
-from sw.ecf.tools.edf_model.model.model_types import ActionNode
-from sw.ecf.tools.edf_model.model.model_types import ActivityRef
-from sw.ecf.tools.edf_model.model.model_types import DecisionNode
-from sw.ecf.tools.edf_model.model.model_types import FunctionRef
 
 # ==============================================================================
 # CONSTANTS
@@ -105,9 +101,9 @@ class CodegenError(Exception):
 ##
 # @brief Render the code of a project.
 #
-# The main module goes to the root of the output directory, and the event
-# module and the modules of each HSM to their own directory, with headers in
-# @c inc and sources in @c src.
+# The main module goes to the root of the output directory. The event module,
+# the trace module and the modules of each HSM go to their own directory, with
+# headers in @c inc and sources in @c src.
 #
 # @param[in] project Validated project.
 # @return Formatted file texts by path relative to the output directory.
@@ -134,8 +130,18 @@ def render(project):
     events_context,
   )
 
-  for hsm in project.hsms:
-    context = build_hsm_context(project, hsm)
+  add_module(
+    files,
+    environment,
+    naming.TRACE_MODULE,
+    naming.TRACE_MODULE,
+    f"Trace and event injection of the {project.id} project.",
+    (("h", "trace.h.j2"), ("c", "trace.c.j2")),
+    {**events_context, "signature": f"0x{project.get_signature():08X}U"},
+  )
+
+  for hsm_index, hsm in enumerate(project.hsms):
+    context = build_hsm_context(project, hsm, hsm_index)
     directory = hsm.id
     add_module(
       files,
@@ -153,17 +159,7 @@ def render(project):
         directory,
         context["activities_module"],
         f"Activities of the {hsm.id} active object.",
-        (("h", "activities.h.j2"), ("c", "activities.c.j2")),
-        context,
-      )
-    if context["functions_module"]:
-      add_module(
-        files,
-        environment,
-        directory,
-        context["functions_module"],
-        f"User functions of the {hsm.id} active object.",
-        (("h", "functions.h.j2"),),
+        (("h", "activities.h.j2"),),
         context,
       )
 
@@ -314,6 +310,18 @@ def build_declaration(type_text, name):
 
 
 ##
+# @brief Build a C expression of the first element of a named element.
+#
+# @param[in] type_text Type text, possibly with array dimensions.
+# @param[in] name Element name.
+# @return C expression: the element itself if its type has no array dimensions.
+##
+def build_element(type_text, name):
+  match = ARRAY_TYPE_PATTERN.match(type_text.strip())
+  return name if match is None else name + "[0]" * match["dims"].count("[")
+
+
+##
 # @brief Build the header guard of a module.
 #
 # @param[in] module Module name.
@@ -335,18 +343,22 @@ def build_events_context(project):
     "events_module": naming.EVENTS_MODULE,
     "project_id": project.id,
     "includes": project.includes,
+    "has_parameters": any(event.parameters for event in project.events),
     "signal_type": naming.get_signal_type(),
     "last_signal": naming.get_last_signal(),
+    "storage_type": naming.get_event_storage_type(),
     "events": [
       {
         "id": event.id,
         "signal": naming.get_signal(event.id),
         "type": naming.get_event_type(event.id),
         "instance": naming.get_event_instance(event.id),
+        "member": naming.get_event_storage_member(event.id),
         "parameters": [
           {
             "name": parameter.name,
             "declaration": build_declaration(parameter.type, parameter.name),
+            "element": build_element(parameter.type, parameter.name),
           }
           for parameter in event.parameters
         ],
@@ -368,11 +380,11 @@ def build_main_context(project, events_context):
     "source": project.path.name,
     "project_id": project.id,
     "events_module": events_context["events_module"],
+    "trace_module": naming.TRACE_MODULE,
     "last_signal": events_context["last_signal"],
+    "storage_type": events_context["storage_type"],
+    "has_parameters": events_context["has_parameters"],
     "event_pool_size": project.event_pool_size,
-    "mutable_events": [
-      event for event in events_context["events"] if event["parameters"]
-    ],
     "hsms": [
       {
         "id": hsm.id,
@@ -391,17 +403,14 @@ def build_main_context(project, events_context):
 
 
 ##
-# @brief Build the C call of a function or activity.
+# @brief Build the C call of an activity.
 #
-# @param[in] hsm HSM owning the callable.
-# @param[in] call Function or activity reference.
+# @param[in] hsm HSM calling the activity.
+# @param[in] activity_id Activity identifier.
 # @return C call expression.
 ##
-def build_call(hsm, call):
-  if isinstance(call, FunctionRef):
-    function = naming.get_user_function(hsm.id, call.id)
-  else:
-    function = naming.get_activity_function(hsm.id, call.id)
+def build_call(hsm, activity_id):
+  function = naming.get_activity_function(hsm.id, activity_id)
   return f"{function}({naming.ACTIVE_OBJECT_ARGUMENT}, {naming.EVENT_ARGUMENT})"
 
 
@@ -423,7 +432,7 @@ def build_state_return(value):
 # @return C statements.
 ##
 def build_branch_body(hsm, branch):
-  lines = [f"{build_call(hsm, action)};" for action in branch.actions]
+  lines = [f"{build_call(hsm, activity)};" for activity in branch.activities]
   if branch.target is None:
     lines.append(build_state_return("EDF_HSM_RET_HANDLED()"))
   else:
@@ -433,16 +442,16 @@ def build_branch_body(hsm, branch):
 
 
 ##
-# @brief Build the switch case of a state handler that runs actions.
+# @brief Build the switch case of a state handler that runs activities.
 #
 # @param[in] hsm HSM owning the state.
 # @param[in] signal Signal of the case.
-# @param[in] actions Calls run by the case.
-# @param[in] final_statement Statement after the actions.
+# @param[in] activities Activities called by the case.
+# @param[in] final_statement Statement after the activities.
 # @return Case as a (signal, body) dictionary.
 ##
-def build_action_case(hsm, signal, actions, final_statement):
-  lines = [f"{build_call(hsm, action)};" for action in actions]
+def build_activity_case(hsm, signal, activities, final_statement):
+  lines = [f"{build_call(hsm, activity)};" for activity in activities]
   lines.append(final_statement)
   return {"signal": signal, "body": "\n".join(lines)}
 
@@ -460,7 +469,7 @@ def build_state_cases(hsm, state, parent_handler):
 
   if state.on_entry:
     cases.append(
-      build_action_case(
+      build_activity_case(
         hsm,
         "EDF_HSM_ENTRY_SIGNAL",
         state.on_entry,
@@ -469,7 +478,7 @@ def build_state_cases(hsm, state, parent_handler):
     )
   if state.on_exit:
     cases.append(
-      build_action_case(
+      build_activity_case(
         hsm,
         "EDF_HSM_EXIT_SIGNAL",
         state.on_exit,
@@ -479,10 +488,10 @@ def build_state_cases(hsm, state, parent_handler):
   if state.initial is not None:
     target = naming.get_state_handler(state.initial.target)
     cases.append(
-      build_action_case(
+      build_activity_case(
         hsm,
         "EDF_HSM_INIT_SIGNAL",
-        state.initial.actions,
+        state.initial.activities,
         build_state_return(f"EDF_HSM_RET_TRAN({target})"),
       )
     )
@@ -508,43 +517,15 @@ def build_state_cases(hsm, state, parent_handler):
 
 
 ##
-# @brief Build the C statements of an activity node.
-#
-# @param[in] hsm HSM owning the activity.
-# @param[in] activity Activity.
-# @param[in] node Action, decision or final node.
-# @return C statements.
-##
-def build_node_body(hsm, activity, node):
-  variable = naming.ACTIVITY_NODE_VARIABLE
-  if isinstance(node, ActionNode):
-    next_node = naming.get_activity_node(activity.id, node.next)
-    return f"{build_call(hsm, node.action)};\n{variable} = {next_node};"
-  if isinstance(node, DecisionNode):
-    true_node = naming.get_activity_node(activity.id, node.if_true)
-    false_node = naming.get_activity_node(activity.id, node.if_false)
-    return (
-      f"if ({build_call(hsm, node.condition)})\n{{\n"
-      f"{variable} = {true_node};\n}}\nelse\n{{\n"
-      f"{variable} = {false_node};\n}}"
-    )
-  lines = [f"{naming.ACTIVITY_RUNNING_VARIABLE} = false;"]
-  if activity.is_condition:
-    result = "true" if node.returns else "false"
-    lines.insert(0, f"{naming.ACTIVITY_RESULT_VARIABLE} = {result};")
-  return "\n".join(lines)
-
-
-##
 # @brief Build the template context of one HSM.
 #
 # @param[in] project Validated project.
 # @param[in] hsm HSM.
+# @param[in] hsm_index Position of the HSM in the project.
 # @return Template context.
 ##
-def build_hsm_context(project, hsm):
-  activities_module = naming.get_activities_module(hsm.id)
-  functions_module = naming.get_functions_module(hsm.id)
+def build_hsm_context(project, hsm, hsm_index):
+  activities = hsm.get_activities()
 
   states = []
   for state, parent in hsm.iter_states():
@@ -569,65 +550,25 @@ def build_hsm_context(project, hsm):
     for transition in state.transitions
   }
 
-  activities = []
-  for activity in hsm.activities:
-    nodes = activity.get_flow_ordered_nodes()
-    activities.append(
-      {
-        "id": activity.id,
-        "function": naming.get_activity_function(hsm.id, activity.id),
-        "is_condition": activity.is_condition,
-        "return_type": "bool" if activity.is_condition else "void",
-        "node_type": naming.get_activity_node_type(activity.id),
-        "initial": naming.get_activity_node(activity.id, activity.initial),
-        # Only action and decision nodes call callables, receiving the event.
-        "uses_event": bool(activity.action_nodes or activity.decision_nodes),
-        "nodes": [
-          {
-            "id": node.id,
-            "enumerator": naming.get_activity_node(activity.id, node.id),
-            "body": build_node_body(hsm, activity, node),
-          }
-          for node in nodes
-        ],
-      }
-    )
-
-  # Select the includes of the generated modules.
-  state_calls = [call for call, _, _ in hsm.iter_state_callables()]
-  activity_calls = [
-    call
-    for activity in hsm.activities
-    for call, _, _ in activity.iter_callables()
-  ]
-
   return {
     "source": hsm.path.name,
     "hsm_id": hsm.id,
+    "hsm_index": hsm_index,
     "ao_module": naming.get_active_object_module(hsm.id),
     "events_module": naming.EVENTS_MODULE,
-    "activities_module": activities_module if activities else None,
-    "functions_module": functions_module if hsm.functions else None,
+    "trace_module": naming.TRACE_MODULE,
+    "activities_module": (
+      naming.get_activities_module(hsm.id) if activities else None
+    ),
     "includes": hsm.includes,
     "type": naming.get_active_object_type(hsm.id),
     "init_function": naming.get_init_function(hsm.id),
     "initial_handler": naming.get_initial_handler(),
-    "states_use_activities": any(
-      isinstance(call, ActivityRef) for call in state_calls
-    ),
-    "states_use_functions": any(
-      isinstance(call, FunctionRef) for call in state_calls
-    ),
-    "activities_use_functions": any(
-      isinstance(call, FunctionRef) for call in activity_calls
-    ),
-    # Activities ignoring the event mark it unused with EMF.
-    "activities_use_emf": any(
-      not activity["uses_event"] for activity in activities
-    ),
     "initial": {
       "target": naming.get_state_handler(hsm.initial.target),
-      "actions": [build_call(hsm, action) for action in hsm.initial.actions],
+      "activities": [
+        build_call(hsm, activity) for activity in hsm.initial.activities
+      ],
     },
     "subscriptions": [
       naming.get_signal(event.id)
@@ -647,15 +588,13 @@ def build_hsm_context(project, hsm):
       if variable.default_value is not None
     ],
     "states": states,
-    "activities": activities,
-    "functions": [
+    "activities": [
       {
-        "id": function.id,
-        "name": naming.get_user_function(hsm.id, function.id),
-        "role": "condition" if function.is_condition else "action",
-        "return_type": "bool" if function.is_condition else "void",
+        "id": activity.id,
+        "name": naming.get_activity_function(hsm.id, activity.id),
+        "is_guard": activity.is_guard,
       }
-      for function in hsm.functions
+      for activity in activities
     ],
   }
 

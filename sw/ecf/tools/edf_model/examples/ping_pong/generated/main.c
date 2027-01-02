@@ -32,6 +32,7 @@
  * Project-specific headers
  * -------------------------------------------------------------------------- */
 #include "events.h"
+#include "trace.h"
 #include "player.h"
 #include "partner.h"
 
@@ -58,14 +59,6 @@
  * PRIVATE TYPEDEFS
  ******************************************************************************/
 
-/**
- * @brief Any mutable event, used to size the event pool blocks.
- */
-typedef union
-{
-  events_swapEvent_t swap;  //!< swap event.
-} mutableEvent_t;
-
 /*******************************************************************************
  * PRIVATE VARIABLES
  ******************************************************************************/
@@ -78,7 +71,7 @@ static EDF_activeObject_bitmask_t subscriberList[EVENTS_LAST_SIG];
 /**
  * @brief Mutable event pool storage.
  */
-static EMF_UTILS_MEM_ALIGNED_SLOT(sizeof(mutableEvent_t))
+static EMF_UTILS_MEM_ALIGNED_SLOT(sizeof(events_storage_t))
   poolStorage[EVENT_POOL_SIZE];
 
 /**
@@ -89,7 +82,7 @@ static EDF_event_ptr playerQueueStorage[PLAYER_QUEUE_LENGTH];
 /**
  * @brief player active object.
  */
-static player_t player;
+static player_t playerActiveObject;
 
 /**
  * @brief Event queue storage of the partner active object.
@@ -99,7 +92,7 @@ static EDF_event_ptr partnerQueueStorage[PARTNER_QUEUE_LENGTH];
 /**
  * @brief partner active object.
  */
-static partner_t partner;
+static partner_t partnerActiveObject;
 
 /*******************************************************************************
  * PUBLIC VARIABLES
@@ -129,13 +122,22 @@ static partner_t partner;
 int main(void)
 {
   EDF_init();
+  TRACE_START();
+
   EDF_activeObject_pubSubInit(subscriberList,
                               (EDF_event_signal_t)EVENTS_LAST_SIG);
   EDF_pool_init(poolStorage,
                 sizeof(poolStorage),
                 (EDF_pool_blockSize_t)sizeof(poolStorage[0]));
-  player_init(&player, 1U, playerQueueStorage, PLAYER_QUEUE_LENGTH, NULL, 0U);
-  partner_init(
-    &partner, 2U, partnerQueueStorage, PARTNER_QUEUE_LENGTH, NULL, 0U);
+  player_init(
+    &playerActiveObject, 1U, playerQueueStorage, PLAYER_QUEUE_LENGTH, NULL, 0U);
+  partner_init(&partnerActiveObject,
+               2U,
+               partnerQueueStorage,
+               PARTNER_QUEUE_LENGTH,
+               NULL,
+               0U);
+
+  TRACE_READY();
   return EDF_run();
 }

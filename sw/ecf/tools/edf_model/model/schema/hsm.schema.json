@@ -29,20 +29,6 @@
         "required": ["name", "type"]
       }
     },
-    "functions": {
-      "description": "User functions implemented in C, called by the states and activities.",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "id": { "$ref": "common.schema.json#/$defs/identifier" },
-          "role": { "$ref": "common.schema.json#/$defs/role" }
-        },
-        "required": ["id", "role"]
-      }
-    },
-    "activities": { "$ref": "common.schema.json#/$defs/paths", "description": "Activity documents called by this HSM." },
     "initial": { "$ref": "#/$defs/initial" },
     "states": {
       "type": "array",
@@ -58,7 +44,7 @@
       "additionalProperties": false,
       "properties": {
         "target": { "$ref": "common.schema.json#/$defs/identifier" },
-        "actions": { "$ref": "common.schema.json#/$defs/callables" }
+        "activities": { "$ref": "common.schema.json#/$defs/activities" }
       },
       "required": ["target"]
     },
@@ -67,7 +53,7 @@
       "additionalProperties": false,
       "properties": {
         "target": { "$ref": "common.schema.json#/$defs/identifier" },
-        "actions": { "$ref": "common.schema.json#/$defs/callables" }
+        "activities": { "$ref": "common.schema.json#/$defs/activities" }
       }
     },
     "transition": {
@@ -75,9 +61,9 @@
       "additionalProperties": false,
       "properties": {
         "event": { "$ref": "common.schema.json#/$defs/identifier" },
-        "guard": { "$ref": "common.schema.json#/$defs/callable" },
+        "guard": { "$ref": "common.schema.json#/$defs/identifier", "description": "Activity selecting the branch by its boolean value." },
         "target": { "$ref": "common.schema.json#/$defs/identifier", "description": "Target state. Omitted for an internal transition." },
-        "actions": { "$ref": "common.schema.json#/$defs/callables" },
+        "activities": { "$ref": "common.schema.json#/$defs/activities" },
         "else": { "$ref": "#/$defs/branch", "description": "Branch taken when the guard is false. Omitted, the event propagates to the parent state." }
       },
       "required": ["event"],
@@ -90,8 +76,8 @@
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/identifier" },
-        "on_entry": { "$ref": "common.schema.json#/$defs/callables" },
-        "on_exit": { "$ref": "common.schema.json#/$defs/callables" },
+        "on_entry": { "$ref": "common.schema.json#/$defs/activities" },
+        "on_exit": { "$ref": "common.schema.json#/$defs/activities" },
         "initial": { "$ref": "#/$defs/initial" },
         "transitions": {
           "type": "array",

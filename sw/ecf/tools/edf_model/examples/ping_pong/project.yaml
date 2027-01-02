@@ -10,6 +10,10 @@ events:
     parameters:
       - name: points
         type: uint8_t
+      - name: offset
+        type: int16_t
+      - name: factors
+        type: float[2]
   - id: ping
   - id: pong
   - id: hit

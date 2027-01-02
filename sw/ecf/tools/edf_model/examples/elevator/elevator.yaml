@@ -25,56 +25,10 @@ variables:
   - name: doorway_clear
     type: bool
     default_value: true
-  - name: doors_open
-    type: bool
+  - name: door_cycles
+    type: uint8_t
   - name: emergency_active
     type: bool
-functions:
-  - id: activate_emergency
-    role: action
-  - id: requested_floor_is_current
-    role: condition
-  - id: capture_pickup_floor
-    role: action
-  - id: set_pickup_phase
-    role: action
-  - id: publish_trip_ready
-    role: action
-  - id: publish_arrived
-    role: action
-  - id: publish_door_result
-    role: action
-  - id: is_pickup_phase
-    role: condition
-  - id: capture_destination_floor
-    role: action
-  - id: set_delivery_phase
-    role: action
-  - id: clear_emergency
-    role: action
-  - id: set_direction_up
-    role: action
-  - id: set_direction_down
-    role: action
-  - id: target_is_above_current
-    role: condition
-  - id: move_to_target_floor
-    role: action
-  - id: is_emergency_active
-    role: condition
-  - id: open_doors
-    role: action
-  - id: close_doors
-    role: action
-  - id: is_doorway_clear
-    role: condition
-activities:
-  - plan_trip.yaml
-  - choose_direction.yaml
-  - travel_to_target.yaml
-  - check_car_clearance.yaml
-  - operate_doors.yaml
-  - check_doorway_clearance.yaml
 initial:
   target: operational
 states:
@@ -84,49 +38,50 @@ states:
     transitions:
       - event: emergency_stop
         target: emergency
-        actions:
-          - function: activate_emergency
+        activities:
+          - activate_emergency
+      - event: doorway_changed
+        activities:
+          - update_doorway
     states:
       - id: idle
         transitions:
           - event: request_elevator
-            guard:
-              function: requested_floor_is_current
+            guard: requested_floor_is_current
             target: doors
-            actions:
-              - function: capture_pickup_floor
-              - function: set_pickup_phase
+            activities:
+              - capture_pickup_floor
+              - set_pickup_phase
             else:
               target: servicing
-              actions:
-                - function: capture_pickup_floor
-                - function: set_pickup_phase
+              activities:
+                - capture_pickup_floor
+                - set_pickup_phase
       - id: servicing
         initial:
           target: planning
         states:
           - id: planning
             on_entry:
-              - activity: plan_trip
-              - function: publish_trip_ready
+              - plan_trip
+              - publish_trip_ready
             transitions:
               - event: trip_ready
                 target: travelling
           - id: travelling
             on_entry:
-              - activity: travel_to_target
-              - function: publish_arrived
+              - travel_to_target
+              - publish_arrived
             transitions:
               - event: arrived
                 target: doors
           - id: doors
             on_entry:
-              - activity: operate_doors
-              - function: publish_door_result
+              - operate_doors
+              - publish_door_result
             transitions:
               - event: doors_ready
-                guard:
-                  function: is_pickup_phase
+                guard: is_pickup_phase
                 target: awaiting_destination
                 else:
                   target: idle
@@ -135,16 +90,15 @@ states:
       - id: awaiting_destination
         transitions:
           - event: select_destination
-            guard:
-              function: requested_floor_is_current
-            actions:
-              - function: capture_destination_floor
-              - function: set_delivery_phase
+            guard: requested_floor_is_current
+            activities:
+              - capture_destination_floor
+              - set_delivery_phase
             else:
               target: servicing
-              actions:
-                - function: capture_destination_floor
-                - function: set_delivery_phase
+              activities:
+                - capture_destination_floor
+                - set_delivery_phase
       - id: blocked
         transitions:
           - event: reset
@@ -153,5 +107,5 @@ states:
     transitions:
       - event: reset
         target: idle
-        actions:
-          - function: clear_emergency
+        activities:
+          - clear_emergency

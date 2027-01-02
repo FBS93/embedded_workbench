@@ -54,6 +54,18 @@ typedef struct
 {% endfor %}
 } {{ event.type }};
 {% endfor %}
+{% if has_parameters %}
+
+/**
+ * @brief Storage of any event with parameters.
+ */
+typedef union
+{
+{% for event in events if event.parameters %}
+  {{ event.type }} {{ event.member }}; //!< {{ event.id }} event.
+{% endfor %}
+} {{ storage_type }};
+{% endif %}
 
 /*******************************************************************************
  * PUBLIC VARIABLES

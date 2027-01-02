@@ -65,7 +65,17 @@ typedef struct
 {
   EDF_event_t super;  //!< Base event.
   uint8_t points;     //!< points parameter.
+  int16_t offset;     //!< offset parameter.
+  float factors[2];   //!< factors parameter.
 } events_swapEvent_t;
+
+/**
+ * @brief Storage of any event with parameters.
+ */
+typedef union
+{
+  events_swapEvent_t swap_event;  //!< swap event.
+} events_storage_t;
 
 /*******************************************************************************
  * PUBLIC VARIABLES

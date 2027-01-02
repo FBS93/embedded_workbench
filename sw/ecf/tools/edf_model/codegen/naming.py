@@ -44,6 +44,11 @@
 EVENTS_MODULE = "events"
 
 ##
+# @brief Trace module name.
+##
+TRACE_MODULE = "trace"
+
+##
 # @brief Header directory of a module, relative to the module directory.
 ##
 INC_DIR = "inc"
@@ -59,7 +64,7 @@ SRC_DIR = "src"
 MAIN_FILE = "main.c"
 
 ##
-# @brief Active object argument of handlers, activities and user functions.
+# @brief Active object argument of handlers and activities.
 #
 # @note The names of the generated C elements written in the templates shall
 # match the argument and variable names of this module.
@@ -67,7 +72,7 @@ MAIN_FILE = "main.c"
 ACTIVE_OBJECT_ARGUMENT = "me"
 
 ##
-# @brief Event argument of handlers, activities and user functions.
+# @brief Event argument of handlers and activities.
 ##
 EVENT_ARGUMENT = "e"
 
@@ -75,21 +80,6 @@ EVENT_ARGUMENT = "e"
 # @brief Local variable of a state handler holding its return value.
 ##
 STATE_RETURN_VARIABLE = "state"
-
-##
-# @brief Local variable of an activity function holding its current node.
-##
-ACTIVITY_NODE_VARIABLE = "node"
-
-##
-# @brief Local variable of an activity function that keeps its loop running.
-##
-ACTIVITY_RUNNING_VARIABLE = "running"
-
-##
-# @brief Local variable of a condition activity function holding its result.
-##
-ACTIVITY_RESULT_VARIABLE = "result"
 
 # ==============================================================================
 # CLASSES
@@ -150,6 +140,15 @@ def get_signal_type():
 
 
 ##
+# @brief Get the typedef of the storage of any event with parameters.
+#
+# @return Event storage typedef name.
+##
+def get_event_storage_type():
+  return f"{to_lower_camel(EVENTS_MODULE)}_storage_t"
+
+
+##
 # @brief Get the typedef of an event with parameters.
 #
 # @param[in] event_id Event identifier.
@@ -172,6 +171,16 @@ def get_event_instance(event_id):
 
 
 ##
+# @brief Get the member of the event storage holding an event.
+#
+# @param[in] event_id Event identifier.
+# @return Member name.
+##
+def get_event_storage_member(event_id):
+  return f"{event_id}_event"
+
+
+##
 # @brief Get the active object module name of an HSM.
 #
 # @param[in] hsm_id HSM identifier.
@@ -182,16 +191,6 @@ def get_active_object_module(hsm_id):
 
 
 ##
-# @brief Get the source file of the active object module of an HSM.
-#
-# @param[in] hsm_id HSM identifier.
-# @return File name.
-##
-def get_active_object_source(hsm_id):
-  return f"{get_active_object_module(hsm_id)}.c"
-
-
-##
 # @brief Get the activities module name of an HSM.
 #
 # @param[in] hsm_id HSM identifier.
@@ -199,16 +198,6 @@ def get_active_object_source(hsm_id):
 ##
 def get_activities_module(hsm_id):
   return f"{hsm_id}_activities"
-
-
-##
-# @brief Get the user functions module name of an HSM.
-#
-# @param[in] hsm_id HSM identifier.
-# @return Module name, used as base name of its files.
-##
-def get_functions_module(hsm_id):
-  return f"{hsm_id}_functions"
 
 
 ##
@@ -251,7 +240,7 @@ def get_state_handler(state_id):
 
 
 ##
-# @brief Get the function implementing an activity.
+# @brief Get the C name of an activity.
 #
 # @param[in] hsm_id HSM identifier.
 # @param[in] activity_id Activity identifier.
@@ -263,46 +252,13 @@ def get_activity_function(hsm_id, activity_id):
 
 
 ##
-# @brief Get the module-scope node typedef of an activity.
-#
-# @param[in] activity_id Activity identifier.
-# @return Node typedef name.
-##
-def get_activity_node_type(activity_id):
-  return f"{to_lower_camel(activity_id)}Node_t"
-
-
-##
-# @brief Get the module-scope enumerator of an activity node.
-#
-# @param[in] activity_id Activity identifier.
-# @param[in] node_id Node identifier.
-# @return Enumerator name.
-##
-def get_activity_node(activity_id, node_id):
-  return f"{to_upper(activity_id)}_{to_upper(node_id)}"
-
-
-##
-# @brief Get the user function name of a function reference.
-#
-# @param[in] hsm_id HSM identifier.
-# @param[in] function_id Function identifier.
-# @return Function name.
-##
-def get_user_function(hsm_id, function_id):
-  prefix = to_lower_camel(get_functions_module(hsm_id))
-  return f"{prefix}_{to_lower_camel(function_id)}"
-
-
-##
 # @brief Get the instance of an active object, defined in the main module.
 #
 # @param[in] hsm_id HSM identifier.
 # @return Variable name.
 ##
 def get_active_object_instance(hsm_id):
-  return to_lower_camel(hsm_id)
+  return f"{to_lower_camel(hsm_id)}ActiveObject"
 
 
 ##

@@ -11,99 +11,64 @@ variables:
     type: uint8_t
   - name: ready
     type: bool
-functions:
-  - id: prepare
-    role: action
-  - id: start_playing
-    role: action
-  - id: stop_playing
-    role: action
-  - id: start_serving
-    role: action
-  - id: stop_serving
-    role: action
-  - id: start_rallying
-    role: action
-  - id: stop_rallying
-    role: action
-  - id: start_resting
-    role: action
-  - id: stop_resting
-    role: action
-  - id: start_stretching
-    role: action
-  - id: toggle_ready
-    role: action
-  - id: add_point
-    role: action
-  - id: send_ping
-    role: action
-  - id: is_ready
-    role: condition
-  - id: is_score_even
-    role: condition
-activities:
-  - check_score.yaml
 initial:
   target: playing
-  actions:
-    - function: prepare
+  activities:
+    - prepare
 states:
   - id: playing
     on_entry:
-      - function: start_playing
+      - start_playing
     on_exit:
-      - function: stop_playing
+      - stop_playing
     initial:
       target: serving
-      actions:
-        - function: toggle_ready
+      activities:
+        - toggle_ready
     transitions:
       - event: swap
         target: resting
-        actions:
-          - function: add_point
+        activities:
+          - add_point
       - event: pause
         target: resting
     states:
       - id: serving
         on_entry:
-          - function: start_serving
+          - start_serving
         on_exit:
-          - function: stop_serving
+          - stop_serving
         transitions:
           - event: hit
             target: rallying
           - event: retry
             target: serving
           - event: pause
-            guard:
-              function: is_ready
+            guard: is_ready
             target: rallying
       - id: rallying
         on_entry:
-          - function: start_rallying
+          - start_rallying
         on_exit:
-          - function: stop_rallying
+          - stop_rallying
         transitions:
           - event: reset
             target: playing
           - event: pong
-            actions:
-              - function: add_point
+            activities:
+              - add_point
           - event: hit
-            guard:
-              activity: check_score
+            guard: check_score
             target: serving
             else:
               target: rallying
-              actions:
-                - function: toggle_ready
+              activities:
+                - toggle_ready
   - id: resting
     on_entry:
-      - function: start_resting
+      - start_resting
     on_exit:
-      - function: stop_resting
+      - stop_resting
     initial:
       target: stretching
     transitions:
@@ -111,12 +76,12 @@ states:
         target: stretching
       - event: swap
         target: rallying
-        actions:
-          - function: send_ping
+        activities:
+          - send_ping
     states:
       - id: stretching
         on_entry:
-          - function: start_stretching
+          - start_stretching
         transitions:
           - event: pause
             target: resting

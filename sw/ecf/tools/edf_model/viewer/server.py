@@ -3,17 +3,18 @@
 # ==============================================================================
 # @brief HTTP server of the EDF Model viewer.
 #
-# Serves the browser page and exposes the debugging session as a JSON API. The
-# server handles one request at a time, so the session is never accessed
-# concurrently.
+# Serves the browser page and exposes the link with the program as a JSON API.
 #
 # Usage:
 #   python3 -m sw.ecf.tools.edf_model.viewer.server -i <project_path>
-#     -e <executable_path> [-p <port>]
+#     (-e <executable_path> | -t <log_host>:<log_port> <gdb_host>:<gdb_port>)
+#     [-p <port>]
 #
 # Parameters:
 #   -i Path to the project YAML file.
-#   -e Path to the executable generated from the project.
+#   -e Path to the executable generated from the project, run on host.
+#   -t Addresses of the logging and GDB servers of the target, already flashed
+#      with the project.
 #   -p Optional local port; by default a free port is chosen.
 #
 # @copyright
@@ -36,11 +37,14 @@
 # ------------------------------------------------------------------------------
 import argparse
 import json
+import signal
 import sys
+from functools import partial
 from http.server import BaseHTTPRequestHandler
 from http.server import ThreadingHTTPServer
 from pathlib import Path
-from threading import Lock
+from urllib.parse import parse_qs
+from urllib.parse import urlsplit
 
 # ------------------------------------------------------------------------------
 # External library imports
@@ -48,11 +52,15 @@ from threading import Lock
 # ------------------------------------------------------------------------------
 # Project-specific imports
 # ------------------------------------------------------------------------------
+from sw.ecf.tools.edf_model.link.channel import ProcessChannel
+from sw.ecf.tools.edf_model.link.channel import TargetChannel
+from sw.ecf.tools.edf_model.link.link import Link
+from sw.ecf.tools.edf_model.link.link import LinkError
 from sw.ecf.tools.edf_model.model.model_loader import ModelError
 from sw.ecf.tools.edf_model.model.model_loader import load_project
-from sw.ecf.tools.edf_model.runtime.runtime import ExecutionError
-from sw.ecf.tools.edf_model.viewer.session import Session
-from sw.ecf.tools.edf_model.viewer.session import SessionError
+from sw.ecf.tools.edf_model.viewer.diagram import build_diagram
+from sw.ecf.tools.edf_model.viewer.diagram import get_state_row_id
+from sw.ecf.tools.edf_model.viewer.svg import render_svg
 
 # ==============================================================================
 # CONSTANTS
@@ -73,22 +81,14 @@ STATIC_FILES = {
 }
 
 ##
-# @brief Session commands by request path, with their argument names.
+# @brief Number of log entries shown.
 ##
-COMMANDS = {
-  "/api/reset": ("reset", ()),
-  "/api/play": ("play", ()),
-  "/api/pause": ("pause", ()),
-  "/api/step_into": ("step_into", ()),
-  "/api/step_over": ("step_over", ()),
-  "/api/step_out": ("step_out", ()),
-  "/api/send_event": ("send_event", ("event_id", "parameters")),
-  "/api/set_variable": ("set_variable", ("hsm_id", "name", "value")),
-  "/api/toggle_breakpoint": ("toggle_breakpoint", ("id",)),
-  "/api/remove_breakpoint": ("remove_breakpoint", ("id",)),
-  "/api/enable_breakpoint": ("enable_breakpoint", ("id", "enabled")),
-  "/api/move_breakpoint": ("move_breakpoint", ("id", "index")),
-}
+LOG_SIZE = 500
+
+##
+# @brief Maximum time a state request waits for a change, in seconds.
+##
+STATE_TIMEOUT_S = 5
 
 # ==============================================================================
 # CLASSES
@@ -100,42 +100,52 @@ COMMANDS = {
 ##
 class RequestHandler(BaseHTTPRequestHandler):
   ##
-  # @brief Serve the browser page, the project data and the session state.
+  # @brief Handle a connection.
+  ##
+  def handle(self):
+    try:
+      super().handle()
+    except OSError:
+      pass  # The page or the server was closed.
+
+  ##
+  # @brief Serve the browser page, the project and the program state.
   ##
   def do_GET(self):
-    session = self.server.session
-    if self.path in STATIC_FILES:
-      file_name, content_type = STATIC_FILES[self.path]
+    link = self.server.link
+    url = urlsplit(self.path)
+    if url.path in STATIC_FILES:
+      file_name, content_type = STATIC_FILES[url.path]
       self.send(200, (STATIC_DIR / file_name).read_bytes(), content_type)
-    elif self.path == "/api/project":
-      self.send_json(200, session.get_project())
-    elif self.path == "/api/session":
-      with self.server.lock:
-        state = session.get_state()
-      self.send_json(200, state)
+    elif url.path == "/api/project":
+      self.send_json(200, build_project(link.project))
+    elif url.path == "/api/state":
+      # Wait for a version other than the one known by the page.
+      version = parse_qs(url.query).get("version", [""])[0]
+      link.wait(lambda: str(link.version) != version, STATE_TIMEOUT_S)
+      self.send_json(200, build_state(link))
     else:
-      self.send_json(404, {"error": f"unknown path {self.path}"})
+      self.send_json(404, {"error": f"unknown path {url.path}"})
 
   ##
-  # @brief Run a session command and return the new session state.
+  # @brief Run a command.
   ##
   def do_POST(self):
-    session = self.server.session
-    if self.path not in COMMANDS:
-      self.send_json(404, {"error": f"unknown path {self.path}"})
-      return
-
-    method, names = COMMANDS[self.path]
+    link = self.server.link
     length = int(self.headers.get("Content-Length", 0))
     try:
       body = json.loads(self.rfile.read(length) or b"{}")
-      with self.server.lock:
-        getattr(session, method)(*(body.get(name) for name in names))
-        state = session.get_state()
-    except (ExecutionError, SessionError, TypeError, ValueError) as error:
+      if self.path == "/api/send_event":
+        link.send_event(body["event_id"], body.get("parameters"))
+      elif self.path == "/api/restart":
+        link.restart()
+      else:
+        self.send_json(404, {"error": f"unknown path {self.path}"})
+        return
+    except (KeyError, LinkError, TypeError, ValueError) as error:
       self.send_json(400, {"error": str(error)})
       return
-    self.send_json(200, state)
+    self.send_json(200, {})
 
   ##
   # @brief Send a JSON response.
@@ -171,22 +181,18 @@ class RequestHandler(BaseHTTPRequestHandler):
 
 
 ##
-# @brief HTTP server holding the debugging session.
-#
-# Connections are served in parallel, as browsers keep idle ones open, and the
-# session is used by one request at a time.
+# @brief HTTP server holding the link with the program.
 ##
 class ViewerServer(ThreadingHTTPServer):
   ##
   # @brief Create a server bound to a local port.
   #
-  # @param[in] session Debugging session.
+  # @param[in] link Link with the program.
   # @param[in] port Local port, or 0 for a free port.
   ##
-  def __init__(self, session, port=0):
+  def __init__(self, link, port=0):
     super().__init__(("127.0.0.1", port), RequestHandler)
-    self.session = session
-    self.lock = Lock()
+    self.link = link
 
   ##
   # @brief Get the page URL.
@@ -203,18 +209,141 @@ class ViewerServer(ThreadingHTTPServer):
 
 
 ##
+# @brief Build the project data shown by the viewer, which does not change.
+#
+# @param[in] project Validated project.
+# @return Diagram of each HSM and event catalog.
+##
+def build_project(project):
+  return {
+    "diagrams": [
+      {"id": hsm.id, "svg": render_svg(build_diagram(hsm))}
+      for hsm in project.hsms
+    ],
+    "events": [
+      {
+        "id": event.id,
+        "parameters": [
+          {"name": parameter.name, "type": parameter.type}
+          for parameter in event.parameters
+        ],
+      }
+      for event in project.events
+    ],
+  }
+
+
+##
+# @brief Build the program state shown by the viewer.
+#
+# @param[in] link Link with the program.
+# @return JSON-serializable state.
+##
+def build_state(link):
+  # The version is read first, so later changes are requested again.
+  version = link.version
+  status, error = link.get_status()
+  states = {hsm.id: link.get_state(hsm.id) for hsm in link.project.hsms}
+  return {
+    "version": version,
+    "status": status,
+    "error": error,
+    "states": states,
+    "active": [
+      get_state_row_id(hsm.id, state_id)
+      for hsm in link.project.hsms
+      for state_id in get_active_states(hsm, states[hsm.id])
+    ],
+    "log": [
+      {
+        "hsm_id": entry.hsm_id,
+        "event": describe_event(entry),
+        "is_injected": entry.is_injected,
+        "transition": describe_transition(entry),
+        "row": entry.target and get_state_row_id(entry.hsm_id, entry.target),
+      }
+      for entry in link.get_log()[-LOG_SIZE:]
+    ],
+    "output": link.get_output(),
+  }
+
+
+##
+# @brief Get the active states of an HSM.
+#
+# @param[in] hsm HSM.
+# @param[in] state_id Innermost active state, or @c None if it is not known.
+# @return State identifiers from the innermost to the top-level one.
+##
+def get_active_states(hsm, state_id):
+  parents = hsm.get_state_parents()
+  active = []
+  while state_id is not None:
+    active.append(state_id)
+    state_id = parents[state_id]
+  return active
+
+
+##
+# @brief Describe the event of a log entry.
+#
+# @param[in] entry Log entry.
+# @return Text.
+##
+def describe_event(entry):
+  if entry.event_id is None:
+    return "start"
+  parameters = ", ".join(
+    f"{name}={json.dumps(value)}" for name, value in entry.parameters.items()
+  )
+  return f"{entry.event_id}({parameters})" if parameters else entry.event_id
+
+
+##
+# @brief Describe the state change of a log entry.
+#
+# @param[in] entry Log entry.
+# @return Text.
+##
+def describe_transition(entry):
+  if entry.source == entry.target:
+    return f"{entry.hsm_id}: {entry.target or ''}"
+  source = f"{entry.source} → " if entry.source else "→ "
+  return f"{entry.hsm_id}: {source}{entry.target}"
+
+
+##
 # @brief Parse command-line arguments.
 #
 # @return Parsed arguments.
 ##
 def parse_arguments():
   parser = argparse.ArgumentParser(
-    description="Debug an EDF Model project running under gdb."
+    description="View a running EDF Model project and inject events into it."
   )
   parser.add_argument("-i", required=True, help="Path to the project file.")
-  parser.add_argument("-e", required=True, help="Path to the executable.")
+  program = parser.add_mutually_exclusive_group(required=True)
+  program.add_argument("-e", help="Path to the executable, run on host.")
+  program.add_argument(
+    "-t",
+    nargs=2,
+    type=parse_address,
+    metavar=("LOG", "GDB"),
+    help="Logging and GDB servers of the target, as <host>:<port>.",
+  )
   parser.add_argument("-p", type=int, default=0, help="Local port.")
   return parser.parse_args()
+
+
+##
+# @brief Parse a network address.
+#
+# @param[in] text Address, as host and port separated by a colon.
+# @return Host and port.
+##
+def parse_address(text):
+  host, _, port = text.rpartition(":")
+  return host, int(port)
 
 
 ##
@@ -224,21 +353,28 @@ def parse_arguments():
 ##
 def main():
   arguments = parse_arguments()
+  # Close the program also when the viewer is terminated.
+  signal.signal(signal.SIGTERM, signal.default_int_handler)
+  if arguments.e is not None:
+    open_channel = partial(ProcessChannel, arguments.e)
+  else:
+    open_channel = partial(TargetChannel, *arguments.t)
+
   try:
-    session = Session(load_project(arguments.i), arguments.e)
-  except (ModelError, ExecutionError) as error:
+    link = Link(load_project(arguments.i), open_channel)
+  except (ModelError, LinkError) as error:
     print(f"❌ Error: {error}", file=sys.stderr)
     return 1
 
-  server = ViewerServer(session, arguments.p)
-  print(f"EDF Model viewer: {server.get_url()}")
+  server = ViewerServer(link, arguments.p)
+  print(f"EDF Model viewer: {server.get_url()}", flush=True)
   try:
     server.serve_forever()
   except KeyboardInterrupt:
     pass
   finally:
     server.server_close()
-    session.close()
+    link.close()
   return 0
 
 

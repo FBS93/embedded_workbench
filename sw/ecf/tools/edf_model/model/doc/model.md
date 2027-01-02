@@ -6,13 +6,12 @@ The model layer defines the YAML authoring format of an [EDF Model](../../doc/ed
 
 ## Documents
 
-A project is a tree of YAML documents rooted at the project document. Each document is identified by its `kind`, and its schema defines its fields:
+A project is a project document and the HSM documents it references. Each document is identified by its `kind`, and its schema defines its fields:
 
 | Kind | Content | Schema |
 |---|---|---|
 | `project` | Event catalog shared by all HSMs, generated code settings and its HSMs. | [project.schema.json](../schema/project.schema.json) |
-| `hsm` | One active object HSM: execution settings, variables, activities and state hierarchy. | [hsm.schema.json](../schema/hsm.schema.json) |
-| `activity` | Role and flow of action, decision and final nodes. | [activity.schema.json](../schema/activity.schema.json) |
+| `hsm` | One active object HSM: execution settings, variables and state hierarchy. | [hsm.schema.json](../schema/hsm.schema.json) |
 
 Shared definitions live in [common.schema.json](../schema/common.schema.json). Paths are relative to the referencing document. Adding `# yaml-language-server: $schema=<schema path>` as the first line of a document enables editor validation and completion.
 
@@ -20,34 +19,17 @@ Types and default values are not interpreted: they are written as is in the [gen
 
 ## Naming rules
 
-- Every identifier uses lower_snake_case (`^[a-z][a-z0-9]*(_[a-z0-9]+)*$`).
-- Identifiers are not C names: the generated C names are derived from them following the [embedded C coding guidelines](../../../../../../doc/development_methodology/software_domain/resources/embedded_c_coding_guidelines.md).
+- Every identifier uses lower_snake_case, with each word starting with a letter (`^[a-z][a-z0-9]*(_[a-z][a-z0-9]*)*$`), so that different identifiers have different C names.
+- Identifiers are not C names: the generated C names are derived from them following the [embedded C coding guidelines](../../../../../../doc/development_methodology/software_domain/resources/embedded_c_coding_guidelines.md). Only variables and event parameters keep their name, so they cannot be C keywords, `bool`, `true`, `false` or `super`.
 - Identifiers shall be unique within their scope, separately for each kind of identifier:
 
 | Identifier | Scope |
 |---|---|
 | Event, HSM | Project |
 | Event parameter | Event |
-| State, variable, function, activity | HSM |
-| Activity node | Activity |
+| State, variable | HSM |
 
-## Callables and roles
-
-HSMs and activities call two kinds of callables:
-- Another activity: modeled in its own document, called with `activity: <id>`.
-- Function: written by hand in C, called with `function: <id>`.
-
-Every callable has one of two roles:
-- Condition: returns a boolean value. Called by a transition `guard` and by an activity decision node `condition`.
-- Action: returns nothing. Called by every other element: `on_entry`, `on_exit`, `initial` and transition `actions`, and activity action nodes (`action`).
-
-Every callable declares its role and every call shall match it:
-- An activity declares its `role` in its document.
-- A function is declared with its `role` in the `functions` of its HSM.
-
-Every declared function and activity shall be called.
-
-The logic shall be modeled with HSMs and activities. Functions that access the hardware (drivers, peripherals) shall contain no logic, so that they can be replaced on host by implementations that do not use the hardware.
+- An HSM gives its name to a header, so it shall not match the name of any other header of the application, such as the generated `events` and `trace`.
 
 ## Project rules
 
@@ -57,30 +39,28 @@ The logic shall be modeled with HSMs and activities. Functions that access the h
 
 ## HSM rules
 
-- A state may define `on_entry` and `on_exit` actions, child `states`, an `initial` transition into one of its substates and event `transitions`.
+- A state may define `on_entry` and `on_exit` activities, child `states`, an `initial` transition into one of its substates and event `transitions`.
+- Every state shall be entered by some path of transitions from the initial state.
 - Transitions reference events of the project event catalog.
 - A state defines at most one transition per event.
 - A transition without `target` is internal: it consumes the event without changing the active state.
-- A transition with `guard` takes its `target` and `actions` when the guard is true and its `else` branch when it is false. Without `else`, a false guard leaves the event unhandled, so it propagates to the parent state.
+- A transition with `guard` takes its `target` and `activities` when the guard is true and its `else` branch when it is false. Without `else`, a false guard leaves the event unhandled, so it propagates to the parent state.
 
-## Activity rules
+## Activities
 
-- Every node shall be reachable from `initial` and shall reach a final node, so an activity cannot loop forever.
-- Every final node of a condition activity defines what the activity `returns` (true or false) when it ends there. Final nodes of an action activity return nothing.
-- Activities shall not call each other recursively.
+`on_entry`, `on_exit`, `activities` and `guard` are the names of [activities](../../codegen/doc/codegen.md#generated-behavior), functions written in C by the user. A guard returns a boolean value and any other activity returns nothing, so an activity cannot be used as both.
+
+Activities that access the hardware should be implemented in their own source files, without logic, so that they can be replaced on host.
 
 # Glossary
 
 | Term | Definition |
 |---|---|
-| Project | Tree of documents describing the event catalog and the HSMs of a model. |
+| Project | Documents describing the event catalog and the HSMs of an application. |
 | Event catalog | Events shared by all HSMs of a project. |
-| HSM | Hierarchical state machine of one active object, with its variables and activities. |
-| Activity | Callable modeled as a flow of nodes, from `initial` to a final node, run to completion when called. |
-| Callable | Activity or function called by an HSM or activity element. |
-| Function | User function written in C, declared by its HSM. |
-| Condition | Callable role that returns a boolean value. |
-| Action | Callable role that returns nothing. |
+| HSM | Hierarchical state machine of one active object, with its variables. |
+| Activity | User function called by an HSM when a state is entered or left, or when a transition is evaluated or taken. |
+| Guard | Activity selecting the branch of a transition. |
 
 # Usage example
 
@@ -93,7 +73,6 @@ from sw.ecf.tools.edf_model.model.model_loader import ModelError
 from sw.ecf.tools.edf_model.model.model_loader import load_project
 
 try:
-  # The elevator example covers all document kinds.
   project = load_project("sw/ecf/tools/edf_model/examples/elevator/project.yaml")
 except ModelError as error:
   print(error)  # First schema or semantic rule violated.

@@ -22,39 +22,12 @@
   <body>
     <header>
       <strong>EDF Model</strong>
-      <div class="controls">
-        <button class="icon reset" data-command="reset" title="Restart the execution">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 15A9 9 0 1 0 5.6 5.6L1.5 10M1.5 4v6h6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="icon play" data-command="play" title="Play: run until idle or a breakpoint, also for the events sent later">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12 8l-7 4.5Z" fill="currentColor"/></svg>
-        </button>
-        <button class="icon pause" data-command="pause" title="Pause: events sent later stop at their first step">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.5" width="2.5" height="9" rx="0.8" fill="currentColor"/><rect x="9.25" y="3.5" width="2.5" height="9" rx="0.8" fill="currentColor"/></svg>
-        </button>
-        <button class="icon step" data-command="step_into" title="Step into: execute the next step">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v5m-3.5 0 3.5 4 3.5-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="icon step" data-command="step_over" title="Step over: execute the next step, running called activities">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h5m0-3.5 4 3.5-4 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="icon step" data-command="step_out" title="Step out: run until the active activity returns">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.5v-5m-3.5 0 3.5-4 3.5 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-      <label>View
-        <select id="view-mode">
-          <option value="normal">Normal</option>
-          <option value="state">Current state</option>
-          <option value="trace">Last trace</option>
-        </select>
-      </label>
+      <button id="restart" title="Restart the program and discard its log">Restart</button>
       <span class="controls" title="Diagram zoom">
         <button id="zoom-out">−</button>
         <button id="zoom-fit">Fit</button>
         <button id="zoom-in">+</button>
       </span>
-      <label><input id="follow" type="checkbox" checked> Follow step</label>
       <span id="status"></span>
       <span id="error"></span>
       <button id="toggle-aside" title="Show or hide the side panel">Side panel</button>
@@ -72,17 +45,16 @@
           </form>
         </section>
         <section>
-          <h2>Call stack</h2>
-          <ol id="call-stack"></ol>
-        </section>
-        <div id="hsms"></div>
-        <section>
-          <h2>Breakpoints</h2>
-          <ul id="breakpoints"></ul>
+          <h2>Active states</h2>
+          <ul id="states"></ul>
         </section>
         <section>
-          <h2>Log</h2>
-          <div id="log"></div>
+          <h2>Events</h2>
+          <ol id="log"></ol>
+        </section>
+        <section>
+          <h2>Program output</h2>
+          <pre id="output"></pre>
         </section>
       </aside>
     </main>

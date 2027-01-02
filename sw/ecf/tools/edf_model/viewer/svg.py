@@ -14,7 +14,7 @@
 #
 # Parameters:
 #   -i Path to the project YAML file.
-#   -o Path to the output directory where one SVG file per diagram is stored.
+#   -o Path to the output directory where one SVG file per HSM is stored.
 #
 # @copyright
 # Copyright (c) 2026 FBS93.
@@ -48,7 +48,7 @@ from xml.sax.saxutils import quoteattr
 # ------------------------------------------------------------------------------
 from sw.ecf.tools.edf_model.model.model_loader import ModelError
 from sw.ecf.tools.edf_model.model.model_loader import load_project
-from sw.ecf.tools.edf_model.viewer.diagram import build_diagrams
+from sw.ecf.tools.edf_model.viewer.diagram import build_diagram
 
 # ==============================================================================
 # CONSTANTS
@@ -78,11 +78,6 @@ INDENT = 20
 # @brief Space around the drawing.
 ##
 MARGIN = 12
-
-##
-# @brief Width of the left gutter holding the breakpoint markers.
-##
-GUTTER = 16
 
 ##
 # @brief Width reserved for the leading shape of a row.
@@ -126,23 +121,17 @@ FONT_FAMILY = (
 STYLE = """
 .edf-model-diagram text { fill: #1f2328; white-space: pre; }
 .edf-model-diagram .row-bg { fill: transparent; mix-blend-mode: multiply; }
-.edf-model-diagram .marker { fill: transparent; }
 .edf-model-diagram .state { font-weight: 600; }
-.edf-model-diagram .node { font-weight: 600; }
 .edf-model-diagram .keyword { fill: #6e7781; }
 .edf-model-diagram .trigger { fill: #0550ae; font-weight: 600; }
 .edf-model-diagram .guard { fill: #8250df; }
 .edf-model-diagram .call { fill: #1a7f37; }
-.edf-model-diagram .activity { text-decoration: underline; }
-.edf-model-diagram .value { fill: #953800; }
 .edf-model-diagram .rail { stroke: #cf222e; stroke-width: 1.5; }
 .edf-model-diagram .guide { stroke: #d0d7de; stroke-width: 1; }
 .edf-model-diagram .link { stroke: #57606a; stroke-width: 1.2; fill: none; }
 .edf-model-diagram .arrow { fill: #57606a; }
 .edf-model-diagram .internal { fill: #57606a; }
 .edf-model-diagram .shape { fill: #57606a; }
-.edf-model-diagram .shape-final { fill: none; stroke: #57606a;
-  stroke-width: 1.5; }
 """
 
 # ==============================================================================
@@ -203,11 +192,10 @@ def get_row_center_y(index):
 ##
 # @brief Render a diagram as an SVG document.
 #
-# @param[in] diagram Diagram.
+# @param[in] rows Diagram rows.
 # @return SVG text.
 ##
-def render_svg(diagram):
-  rows = diagram.rows
+def render_svg(rows):
   index_of = {row.id: index for index, row in enumerate(rows)}
   links = [
     (index, index_of[row.target])
@@ -218,7 +206,7 @@ def render_svg(diagram):
 
   # Lanes start right of the longest text, so links never cross a label.
   text_x = [
-    MARGIN + GUTTER + row.depth * INDENT + (SHAPE_WIDTH if row.shape else 0)
+    MARGIN + row.depth * INDENT + (SHAPE_WIDTH if row.shape else 0)
     for row in rows
   ]
   label_end = [
@@ -239,22 +227,15 @@ def render_svg(diagram):
 
   for index, row in enumerate(rows):
     y = get_row_center_y(index)
-    classes = ["row"]
-    if row.id in diagram.targets:
-      classes.append("target")
-    attributes = f'id={quoteattr(row.id)} class="{" ".join(classes)}"'
+    attributes = f'id={quoteattr(row.id)} class="row"'
     if row.target is not None:
       attributes += f" data-target={quoteattr(row.target)}"
     parts.append(f"<g {attributes}>")
 
-    # Background and gutter marker, styled by the page for highlights and
-    # breakpoints.
+    # Background styled by the page to highlight the row.
     parts.append(
       f'<rect class="row-bg" x="0" y="{y - ROW_HEIGHT / 2:g}" '
       f'width="{width:g}" height="{ROW_HEIGHT}"/>'
-    )
-    parts.append(
-      f'<circle class="marker" cx="{MARGIN + GUTTER / 2:g}" cy="{y:g}" r="4"/>'
     )
     if row.shape is not None:
       parts.append(render_shape(row.shape, text_x[index] - SHAPE_WIDTH, y))
@@ -300,7 +281,7 @@ def render_guides(rows):
     while last + 1 < len(rows) and rows[last + 1].depth > row.depth:
       last += 1
     if last > index:
-      x = MARGIN + GUTTER + row.depth * INDENT + 5
+      x = MARGIN + row.depth * INDENT + 5
       elements.append(
         f'<line class="guide" x1="{x:g}" y1="{get_row_center_y(index) + 6:g}" '
         f'x2="{x:g}" y2="{get_row_center_y(last):g}"/>'
@@ -329,7 +310,7 @@ def render_arrow(x, y, is_down):
 ##
 # @brief Render the leading shape of a row.
 #
-# @param[in] shape Shape name: initial, choice or final.
+# @param[in] shape Shape name: initial or choice.
 # @param[in] x Left position of the shape area.
 # @param[in] y Vertical center of the row.
 # @return SVG element.
@@ -338,14 +319,9 @@ def render_shape(shape, x, y):
   cx = x + 5
   if shape == "initial":
     return f'<circle class="shape" cx="{cx:g}" cy="{y:g}" r="4"/>'
-  if shape == "choice":
-    return (
-      f'<polygon class="shape" points="{cx:g},{y - 5:g} {cx + 5:g},{y:g} '
-      f'{cx:g},{y + 5:g} {cx - 5:g},{y:g}"/>'
-    )
   return (
-    f'<circle class="shape-final" cx="{cx:g}" cy="{y:g}" r="5"/>'
-    f'<circle class="shape" cx="{cx:g}" cy="{y:g}" r="2.5"/>'
+    f'<polygon class="shape" points="{cx:g},{y - 5:g} {cx + 5:g},{y:g} '
+    f'{cx:g},{y + 5:g} {cx - 5:g},{y:g}"/>'
   )
 
 
@@ -361,14 +337,10 @@ def render_shape(shape, x, y):
 # @return SVG element.
 ##
 def render_text(row, x, y):
-  spans = []
-  for segment in row.segments:
-    attributes = f'class="{segment.style}"'
-    if segment.id is not None:
-      attributes += f" id={quoteattr(segment.id)}"
-    if segment.link is not None:
-      attributes += f" data-diagram={quoteattr(segment.link)}"
-    spans.append(f"<tspan {attributes}>{escape(segment.text)}</tspan>")
+  spans = [
+    f'<tspan class="{segment.style}">{escape(segment.text)}</tspan>'
+    for segment in row.segments
+  ]
   length = len(row.get_text()) * CHAR_WIDTH
   return (
     f'<text x="{x:g}" y="{y + 4:g}" textLength="{length:g}" '
@@ -405,9 +377,9 @@ def main():
 
   output_path = Path(arguments.o)
   output_path.mkdir(parents=True, exist_ok=True)
-  for diagram in build_diagrams(project):
-    file_name = f"{diagram.id.replace('/', '.')}.svg"
-    (output_path / file_name).write_text(render_svg(diagram), encoding="utf-8")
+  for hsm in project.hsms:
+    text = render_svg(build_diagram(hsm))
+    (output_path / f"{hsm.id}.svg").write_text(text, encoding="utf-8")
   return 0
 
 

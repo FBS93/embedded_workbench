@@ -11,6 +11,7 @@
     "event_pool_size": { "$ref": "common.schema.json#/$defs/count", "description": "Blocks of the pool allocating the events with parameters. Required if any event has parameters." },
     "events": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -33,5 +34,5 @@
       ]
     }
   },
-  "required": ["kind", "id", "output", "hsms"]
+  "required": ["kind", "id", "output", "events", "hsms"]
 }

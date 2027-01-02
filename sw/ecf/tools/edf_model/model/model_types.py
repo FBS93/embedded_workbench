@@ -22,6 +22,8 @@
 # ------------------------------------------------------------------------------
 # Standard library imports
 # ------------------------------------------------------------------------------
+import json
+import zlib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -43,40 +45,18 @@ from pathlib import Path
 
 
 ##
-# @brief Reference to a user-implemented function.
+# @brief Activity called by an HSM: a user function implemented in C.
 ##
 @dataclass(frozen=True)
-class FunctionRef:
+class Activity:
   ##
-  # @brief Function identifier.
-  ##
-  id: str
-
-
-##
-# @brief Reference to an activity of the same project.
-##
-@dataclass(frozen=True)
-class ActivityRef:
-  ##
-  # @brief Activity identifier.
-  ##
-  id: str
-
-
-##
-# @brief User function implemented in C, declared by its HSM with its role.
-##
-@dataclass(frozen=True)
-class Function:
-  ##
-  # @brief Function identifier, unique within the HSM.
+  # @brief Activity identifier, unique within the HSM.
   ##
   id: str
   ##
-  # @brief Whether the function is a condition, otherwise an action.
+  # @brief Whether the activity is a guard, which returns a boolean value.
   ##
-  is_condition: bool
+  is_guard: bool
 
 
 ##
@@ -138,9 +118,9 @@ class InitialTransition:
   ##
   target: str
   ##
-  # @brief Callables run before entering the target.
+  # @brief Activities run before entering the target.
   ##
-  actions: tuple[FunctionRef | ActivityRef, ...]
+  activities: tuple[str, ...]
 
 
 ##
@@ -156,9 +136,9 @@ class Branch:
   ##
   target: str | None
   ##
-  # @brief Callables run when the branch is taken.
+  # @brief Activities run when the branch is taken.
   ##
-  actions: tuple[FunctionRef | ActivityRef, ...]
+  activities: tuple[str, ...]
 
 
 ##
@@ -176,9 +156,9 @@ class Transition:
   ##
   event: str
   ##
-  # @brief Condition selecting the branch, or @c None.
+  # @brief Guard selecting the branch, or @c None.
   ##
-  guard: FunctionRef | ActivityRef | None
+  guard: str | None
   ##
   # @brief Branch taken without guard or when the guard is true.
   ##
@@ -199,13 +179,13 @@ class State:
   ##
   id: str
   ##
-  # @brief Callables run when the state is entered.
+  # @brief Activities run when the state is entered.
   ##
-  on_entry: tuple[FunctionRef | ActivityRef, ...]
+  on_entry: tuple[str, ...]
   ##
-  # @brief Callables run when the state is exited.
+  # @brief Activities run when the state is exited.
   ##
-  on_exit: tuple[FunctionRef | ActivityRef, ...]
+  on_exit: tuple[str, ...]
   ##
   # @brief Initial transition into a child state, or @c None.
   ##
@@ -218,137 +198,6 @@ class State:
   # @brief Child states.
   ##
   states: tuple["State", ...]
-
-
-##
-# @brief Activity action node.
-##
-@dataclass(frozen=True)
-class ActionNode:
-  ##
-  # @brief Node identifier, unique within the activity.
-  ##
-  id: str
-  ##
-  # @brief Action called by the node.
-  ##
-  action: FunctionRef | ActivityRef
-  ##
-  # @brief Next node identifier.
-  ##
-  next: str
-
-
-##
-# @brief Activity decision node.
-##
-@dataclass(frozen=True)
-class DecisionNode:
-  ##
-  # @brief Node identifier, unique within the activity.
-  ##
-  id: str
-  ##
-  # @brief Condition selecting the next node.
-  ##
-  condition: FunctionRef | ActivityRef
-  ##
-  # @brief Next node identifier when the condition is true.
-  ##
-  if_true: str
-  ##
-  # @brief Next node identifier when the condition is false.
-  ##
-  if_false: str
-
-
-##
-# @brief Activity final node.
-##
-@dataclass(frozen=True)
-class FinalNode:
-  ##
-  # @brief Node identifier, unique within the activity.
-  ##
-  id: str
-  ##
-  # @brief Returned value of a condition activity, otherwise @c None.
-  ##
-  returns: bool | None
-
-
-##
-# @brief Activity flow run to completion when called.
-##
-@dataclass(frozen=True)
-class Activity:
-  ##
-  # @brief Activity identifier, unique within its HSM.
-  ##
-  id: str
-  ##
-  # @brief Activity file path.
-  ##
-  path: Path
-  ##
-  # @brief Whether the activity is a condition, otherwise an action.
-  ##
-  is_condition: bool
-  ##
-  # @brief First node identifier.
-  ##
-  initial: str
-  ##
-  # @brief Action nodes.
-  ##
-  action_nodes: tuple[ActionNode, ...]
-  ##
-  # @brief Decision nodes.
-  ##
-  decision_nodes: tuple[DecisionNode, ...]
-  ##
-  # @brief Final nodes.
-  ##
-  final_nodes: tuple[FinalNode, ...]
-
-  ##
-  # @brief Get all the nodes.
-  #
-  # @return Action, decision and final nodes.
-  ##
-  def get_nodes(self):
-    return (*self.action_nodes, *self.decision_nodes, *self.final_nodes)
-
-  ##
-  # @brief Get the nodes in flow order from the initial node.
-  #
-  # @return Nodes ordered by first reach in a breadth-first traversal.
-  ##
-  def get_flow_ordered_nodes(self):
-    nodes = {node.id: node for node in self.get_nodes()}
-    ordered = []
-    pending = [self.initial]
-    while pending:
-      node = nodes[pending.pop(0)]
-      if node in ordered:
-        continue
-      ordered.append(node)
-      if isinstance(node, ActionNode):
-        pending.append(node.next)
-      elif isinstance(node, DecisionNode):
-        pending.extend((node.if_true, node.if_false))
-    return ordered
-
-  ##
-  # @brief Iterate the callables called by the activity nodes.
-  #
-  # @return Generator of (call, is condition, location) tuples.
-  ##
-  def iter_callables(self):
-    for node in self.action_nodes:
-      yield node.action, False, f"node '{node.id}'"
-    for decision in self.decision_nodes:
-      yield decision.condition, True, f"node '{decision.id}'"
 
 
 ##
@@ -380,14 +229,6 @@ class Hsm:
   # @brief Active object variables.
   ##
   variables: tuple[Variable, ...]
-  ##
-  # @brief User functions called by the HSM and its activities.
-  ##
-  functions: tuple[Function, ...]
-  ##
-  # @brief Activities of the HSM.
-  ##
-  activities: tuple[Activity, ...]
   ##
   # @brief Top-level initial transition.
   ##
@@ -422,68 +263,40 @@ class Hsm:
     }
 
   ##
-  # @brief Iterate the callables called by the states.
+  # @brief Iterate the calls to activities made by the HSM.
   #
-  # @return Generator of (call, is condition, location) tuples.
+  # @return Generator of (activity, location) pairs, in model order.
   ##
-  def iter_state_callables(self):
-    for call in self.initial.actions:
-      yield call, False, "initial"
+  def iter_calls(self):
+    for activity in self.initial.activities:
+      yield Activity(activity, False), "initial"
 
     for state, _ in self.iter_states():
       location = f"state '{state.id}'"
-      for call in state.on_entry:
-        yield call, False, f"{location} on_entry"
-      for call in state.on_exit:
-        yield call, False, f"{location} on_exit"
+      for activity in state.on_entry:
+        yield Activity(activity, False), f"{location} on_entry"
+      for activity in state.on_exit:
+        yield Activity(activity, False), f"{location} on_exit"
       if state.initial is not None:
-        for call in state.initial.actions:
-          yield call, False, f"{location} initial"
+        for activity in state.initial.activities:
+          yield Activity(activity, False), f"{location} initial"
       for transition in state.transitions:
-        transition_location = f"{location} transition '{transition.event}'"
+        location = f"state '{state.id}' transition '{transition.event}'"
         if transition.guard is not None:
-          yield transition.guard, True, f"{transition_location} guard"
-        for call in transition.then_branch.actions:
-          yield call, False, transition_location
+          yield Activity(transition.guard, True), f"{location} guard"
+        for activity in transition.then_branch.activities:
+          yield Activity(activity, False), location
         if transition.else_branch is not None:
-          for call in transition.else_branch.actions:
-            yield call, False, f"{transition_location} else"
+          for activity in transition.else_branch.activities:
+            yield Activity(activity, False), f"{location} else"
 
   ##
-  # @brief Iterate the callables called by the states and by the activities.
+  # @brief Get the activities called by the HSM.
   #
-  # @return Generator of (file path, call, is condition, location) tuples.
+  # @return Activities in the order of their first call.
   ##
-  def iter_callables(self):
-    for item in self.iter_state_callables():
-      yield self.path, *item
-    for activity in self.activities:
-      for item in activity.iter_callables():
-        yield activity.path, *item
-
-  ##
-  # @brief Get a user function by identifier.
-  #
-  # @param[in] function_id Function identifier.
-  # @return Function, or @c None if it is not declared.
-  ##
-  def get_function(self, function_id):
-    for function in self.functions:
-      if function.id == function_id:
-        return function
-    return None
-
-  ##
-  # @brief Get an activity by identifier.
-  #
-  # @param[in] activity_id Activity identifier.
-  # @return Activity, or @c None if it does not exist.
-  ##
-  def get_activity(self, activity_id):
-    for activity in self.activities:
-      if activity.id == activity_id:
-        return activity
-    return None
+  def get_activities(self):
+    return tuple(dict.fromkeys(activity for activity, _ in self.iter_calls()))
 
 
 ##
@@ -522,28 +335,23 @@ class Project:
   hsms: tuple[Hsm, ...]
 
   ##
-  # @brief Get an HSM by identifier.
+  # @brief Get the signature of the elements identified by their position in the
+  # traces of the generated code.
   #
-  # @param[in] hsm_id HSM identifier.
-  # @return HSM, or @c None if it does not exist.
+  # @return 32-bit checksum of the events, HSMs and states.
   ##
-  def get_hsm(self, hsm_id):
-    for hsm in self.hsms:
-      if hsm.id == hsm_id:
-        return hsm
-    return None
-
-  ##
-  # @brief Get an event of the event catalog by identifier.
-  #
-  # @param[in] event_id Event identifier.
-  # @return Event, or @c None if it does not exist.
-  ##
-  def get_event(self, event_id):
-    for event in self.events:
-      if event.id == event_id:
-        return event
-    return None
+  def get_signature(self):
+    elements = [
+      [
+        [event.id, [[item.name, item.type] for item in event.parameters]]
+        for event in self.events
+      ],
+      [
+        [hsm.id, [state.id for state, _ in hsm.iter_states()]]
+        for hsm in self.hsms
+      ],
+    ]
+    return zlib.crc32(json.dumps(elements).encode("utf-8"))
 
 
 # ==============================================================================

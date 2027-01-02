@@ -160,7 +160,7 @@ EDF_TEST_CASE_VERIFY(pickup, e)
   EDF_TEST_VERIFY(elevator.direction == ELEVATOR_TYPES_DIRECTION_UP);
   EDF_TEST_VERIFY(elevator.service_phase ==
                   ELEVATOR_TYPES_SERVICE_PHASE_PICKUP);
-  EDF_TEST_VERIFY(!elevator.doors_open);
+  EDF_TEST_VERIFY(elevator.door_cycles == 1U);
 }
 
 EDF_TEST_CASE(delivery, EVENTS_DOORS_READY_SIG)
@@ -215,10 +215,27 @@ EDF_TEST_CASE_VERIFY(reset_emergency, e)
   EDF_TEST_VERIFY(!elevator.emergency_active);
 }
 
+EDF_TEST_CASE(doorway_changed, EVENTS_DOORWAY_CHANGED_SIG)
+EDF_TEST_CASE_INIT(doorway_changed)
+{
+  events_doorwayChangedEvent_t* e;
+
+  e = (events_doorwayChangedEvent_t*)EDF_event_initMutable(
+    sizeof(*e), EVENTS_DOORWAY_CHANGED_SIG);
+  e->clear = false;
+
+  EDF_activeObject_publish(&e->super);
+}
+EDF_TEST_CASE_VERIFY(doorway_changed, e)
+{
+  EMF_UTILS_UNUSED_PARAM(e);
+
+  EDF_TEST_VERIFY(!elevator.doorway_clear);
+}
+
 EDF_TEST_CASE(doorway_blocked, EVENTS_DOORWAY_BLOCKED_SIG)
 EDF_TEST_CASE_INIT(doorway_blocked)
 {
-  elevator.doorway_clear = false;
   publishFloorRequest(EVENTS_REQUEST_ELEVATOR_SIG, 4U);
 }
 EDF_TEST_CASE_VERIFY(doorway_blocked, e)
@@ -226,7 +243,7 @@ EDF_TEST_CASE_VERIFY(doorway_blocked, e)
   EMF_UTILS_UNUSED_PARAM(e);
 
   EDF_TEST_VERIFY(elevator.current_floor == 4U);
-  EDF_TEST_VERIFY(!elevator.doors_open);
+  EDF_TEST_VERIFY(elevator.door_cycles == 2U);
 }
 
 EDF_TEST_SUITE(EDF_TEST_RUN(pickup),
@@ -234,4 +251,5 @@ EDF_TEST_SUITE(EDF_TEST_RUN(pickup),
                EDF_TEST_RUN(emergency_stop),
                EDF_TEST_RUN(request_ignored_in_emergency),
                EDF_TEST_RUN(reset_emergency),
+               EDF_TEST_RUN(doorway_changed),
                EDF_TEST_RUN(doorway_blocked))

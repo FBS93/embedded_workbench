@@ -35,7 +35,6 @@ RUN python -m pip install --break-system-packages \
     jsonschema==4.26.0 \
     markdown-it-py==4.0.0 \
     mdit-py-plugins==0.5.0 \
-    pygdbmi==0.11.0.0 \
     pytest==9.1.1 \
     PyYAML==6.0.4 \
     ruff==0.15.20

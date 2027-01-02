@@ -32,6 +32,7 @@
  * Project-specific headers
  * -------------------------------------------------------------------------- */
 #include "events.h"
+#include "trace.h"
 #include "elevator.h"
 
 /*******************************************************************************
@@ -52,16 +53,6 @@
  * PRIVATE TYPEDEFS
  ******************************************************************************/
 
-/**
- * @brief Any mutable event, used to size the event pool blocks.
- */
-typedef union
-{
-  events_requestElevatorEvent_t request_elevator;  //!< request_elevator event.
-  events_selectDestinationEvent_t
-    select_destination;  //!< select_destination event.
-} mutableEvent_t;
-
 /*******************************************************************************
  * PRIVATE VARIABLES
  ******************************************************************************/
@@ -74,7 +65,7 @@ static EDF_activeObject_bitmask_t subscriberList[EVENTS_LAST_SIG];
 /**
  * @brief Mutable event pool storage.
  */
-static EMF_UTILS_MEM_ALIGNED_SLOT(sizeof(mutableEvent_t))
+static EMF_UTILS_MEM_ALIGNED_SLOT(sizeof(events_storage_t))
   poolStorage[EVENT_POOL_SIZE];
 
 /**
@@ -85,7 +76,7 @@ static EDF_event_ptr elevatorQueueStorage[ELEVATOR_QUEUE_LENGTH];
 /**
  * @brief elevator active object.
  */
-static elevator_t elevator;
+static elevator_t elevatorActiveObject;
 
 /*******************************************************************************
  * PUBLIC VARIABLES
@@ -115,12 +106,20 @@ static elevator_t elevator;
 int main(void)
 {
   EDF_init();
+  TRACE_START();
+
   EDF_activeObject_pubSubInit(subscriberList,
                               (EDF_event_signal_t)EVENTS_LAST_SIG);
   EDF_pool_init(poolStorage,
                 sizeof(poolStorage),
                 (EDF_pool_blockSize_t)sizeof(poolStorage[0]));
-  elevator_init(
-    &elevator, 1U, elevatorQueueStorage, ELEVATOR_QUEUE_LENGTH, NULL, 0U);
+  elevator_init(&elevatorActiveObject,
+                1U,
+                elevatorQueueStorage,
+                ELEVATOR_QUEUE_LENGTH,
+                NULL,
+                0U);
+
+  TRACE_READY();
   return EDF_run();
 }

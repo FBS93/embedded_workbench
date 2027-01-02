@@ -29,6 +29,7 @@
  * External library headers
  * -------------------------------------------------------------------------- */
 #include "edf.h"
+#include "stdbool.h"
 #include "stdint.h"
 
 /* -----------------------------------------------------------------------------
@@ -51,6 +52,7 @@ typedef enum
   EVENTS_REQUEST_ELEVATOR_SIG =
     EDF_HSM_USER_SIGNAL,          //!< request_elevator event.
   EVENTS_SELECT_DESTINATION_SIG,  //!< select_destination event.
+  EVENTS_DOORWAY_CHANGED_SIG,     //!< doorway_changed event.
   EVENTS_TRIP_READY_SIG,          //!< trip_ready event.
   EVENTS_ARRIVED_SIG,             //!< arrived event.
   EVENTS_DOORS_READY_SIG,         //!< doors_ready event.
@@ -77,6 +79,28 @@ typedef struct
   EDF_event_t super;  //!< Base event.
   uint8_t floor;      //!< floor parameter.
 } events_selectDestinationEvent_t;
+
+/**
+ * @brief Parameters of the doorway_changed event.
+ */
+typedef struct
+{
+  EDF_event_t super;  //!< Base event.
+  bool clear;         //!< clear parameter.
+} events_doorwayChangedEvent_t;
+
+/**
+ * @brief Storage of any event with parameters.
+ */
+typedef union
+{
+  events_requestElevatorEvent_t
+    request_elevator_event;  //!< request_elevator event.
+  events_selectDestinationEvent_t
+    select_destination_event;  //!< select_destination event.
+  events_doorwayChangedEvent_t
+    doorway_changed_event;  //!< doorway_changed event.
+} events_storage_t;
 
 /*******************************************************************************
  * PUBLIC VARIABLES
